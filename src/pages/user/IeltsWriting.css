@@ -1,0 +1,226 @@
+.writing-page {
+  min-height: 100vh;
+  color: #172033;
+  background:
+    radial-gradient(circle at 8% 0%, rgba(37, 99, 235, 0.1), transparent 28rem),
+    #f6f8fc;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.writing-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: 18px max(24px, calc((100% - 1320px) / 2));
+  background: rgba(255, 255, 255, 0.88) !important;
+  border-bottom: 1px solid #e8edf5 !important;
+  box-shadow: 0 8px 30px rgba(27, 48, 84, 0.06);
+  backdrop-filter: blur(14px);
+}
+
+.writing-header h1 {
+  margin: 0 !important;
+  color: #172033 !important;
+  font-size: 20px !important;
+  letter-spacing: -0.02em;
+}
+
+.writing-header h1::before {
+  content: "✦";
+  display: inline-grid;
+  width: 30px;
+  height: 30px;
+  margin-right: 10px;
+  place-items: center;
+  color: #fff;
+  font-size: 15px;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  border-radius: 9px;
+  vertical-align: -2px;
+}
+
+.writing-header button {
+  color: #526078 !important;
+  background: #fff !important;
+  border: 1px solid #dfe6f1 !important;
+  border-radius: 10px !important;
+  transition: .2s ease;
+}
+
+.writing-header button:hover {
+  color: #2563eb !important;
+  border-color: #b7c8ee !important;
+  background: #f5f8ff !important;
+}
+
+.writing-workspace {
+  align-items: stretch;
+  max-width: 1320px !important;
+  gap: 22px !important;
+  padding: 34px 24px 22px !important;
+}
+
+.writing-pane,
+.writing-history {
+  border: 1px solid #e8edf5 !important;
+  border-radius: 18px !important;
+  box-shadow: 0 14px 36px rgba(34, 54, 91, 0.07) !important;
+}
+
+.writing-pane {
+  min-width: 0;
+  padding: 28px !important;
+}
+
+.writing-form-pane {
+  flex: 1.08 !important;
+}
+
+.writing-result-pane {
+  flex: .92 !important;
+}
+
+.writing-pane h2,
+.writing-history h2 {
+  color: #172033 !important;
+  font-size: 18px !important;
+  letter-spacing: -.02em;
+  border-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.writing-pane h2::after,
+.writing-history h2::after {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 3px;
+  margin-top: 10px;
+  background: #2563eb;
+  border-radius: 99px;
+}
+
+.writing-pane label {
+  color: #43516a !important;
+  font-size: 13px !important;
+  letter-spacing: .01em;
+}
+
+.writing-pane textarea {
+  color: #172033;
+  background: #fbfcfe;
+  border: 1px solid #dce4ef !important;
+  border-radius: 11px !important;
+  outline: 0;
+  transition: .2s ease;
+}
+
+.writing-pane textarea:focus {
+  background: #fff;
+  border-color: #6d8fe7 !important;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, .1);
+}
+
+.writing-pane textarea::placeholder {
+  color: #9aa7bb;
+}
+
+.writing-pane input[type="radio"] {
+  accent-color: #2563eb;
+}
+
+.writing-pane form > button {
+  background: linear-gradient(135deg, #2563eb, #4f46e5) !important;
+  border-radius: 11px !important;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, .22);
+  transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+}
+
+.writing-pane form > button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(37, 99, 235, .3);
+}
+
+.writing-pane form > button:disabled {
+  opacity: .7;
+  cursor: wait !important;
+}
+
+.writing-result-pane {
+  min-height: 540px;
+}
+
+.writing-result-pane > div:last-child {
+  min-height: 0;
+}
+
+.writing-result-card {
+  flex: 1;
+}
+
+.writing-result-card [style*="background"] {
+  border-radius: 14px !important;
+}
+
+.writing-history {
+  max-width: 1272px !important;
+  margin: 0 auto 34px !important;
+  padding: 28px !important;
+}
+
+.writing-history [style*="border: 1px solid"] {
+  border-color: #e8edf5 !important;
+  border-radius: 12px !important;
+  transition: .2s ease;
+}
+
+.writing-history [style*="border: 1px solid"]:hover {
+  border-color: #b9c9ed !important;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 820px) {
+  .writing-header {
+    padding: 16px 18px;
+  }
+
+  .writing-workspace {
+    flex-direction: column !important;
+    padding: 24px 16px 16px !important;
+  }
+
+  .writing-pane {
+    flex: none !important;
+    padding: 22px !important;
+  }
+
+  .writing-result-pane {
+    min-height: 420px;
+  }
+
+  .writing-history {
+    margin: 0 16px 24px !important;
+    padding: 22px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .writing-header h1 {
+    font-size: 16px !important;
+  }
+
+  .writing-header h1::before {
+    width: 26px;
+    height: 26px;
+    margin-right: 7px;
+  }
+
+  .writing-header button {
+    padding: 7px 10px !important;
+    font-size: 12px;
+  }
+
+  .writing-pane {
+    padding: 18px !important;
+  }
+}

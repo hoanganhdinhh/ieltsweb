@@ -1,0 +1,173 @@
+/* --- 1. TOAN BO TRANG MENU (PHONG CACH not GIAN CHIEU SAU) --- */
+.menu-page {
+  background: #0a0b10;
+  /* create dai sang mau tim/xanh neon huyen ao o goc screen */
+  background-image: 
+    radial-gradient(circle at 50% 0%, rgba(0, 242, 254, 0.12) 0%, transparent 50%),
+    radial-gradient(circle at 100% 100%, rgba(157, 78, 221, 0.08) 0%, transparent 40%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: #ffffff;
+}
+
+/* --- 2. TIEU DE CHU PHAT SANG (NEON GLOW) --- */
+.menu-title {
+  margin-bottom: 40px;
+  font-size: 2.8rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  /* Hieu ung mau gradient chay doc chu */
+  background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 15px rgba(0, 242, 254, 0.4));
+}
+
+/* --- 3. LUOI correct CARDS (CO DINH 4 COT TREN PC) --- */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* Khoa cung chuan 4 cot */
+  gap: 24px;
+  width: 100%;
+  max-width: 1200px;
+}
+
+/* --- 4. SIEU PHAM game CARD (GLASSMORPHISM CAO CAP) --- */
+.game-card {
+  position: relative;
+  background: rgba(18, 20, 32, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  aspect-ratio: 4 / 3; /* Giu ty le vang */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  /* Chuyen dong muot ma bang ham cubic-bezier chuyen nghiep */
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.2, 1);
+}
+
+/* Hieu ung luong sang guong quet cheo qua mat kinh khi hover */
+.game-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -150%;
+  width: 50%; height: 100%;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.08), transparent);
+  transform: skewX(-25deg);
+  transition: 0.7s;
+  z-index: 3;
+}
+
+/* Khi di chuot vao Card */
+.game-card:hover {
+  transform: translateY(-8px); /* Nhac card len cao han */
+  border-color: rgba(0, 242, 254, 0.4);
+  /* Bong do sau ket hop quang sang xanh duoi gam card */
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.5),
+    0 0 25px rgba(0, 242, 254, 0.15);
+  background: rgba(22, 25, 41, 0.8);
+}
+
+.game-card:hover::before {
+  left: 150%;
+}
+
+/* --- 5. area not yet ICON (HINH ANH MINH HOA) --- */
+.game-thumbnail {
+  width: 100%;
+  height: 65%;
+  /* Hieu ung tan sang tron lam noi bat Emoji */
+  background: radial-gradient(circle at center, rgba(30, 35, 54, 0.5) 0%, transparent 70%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.5rem;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.2, 1);
+  user-select: none;
+}
+
+/* Khi hover, bieu tuong phong to nhe va phat sang ra xung quanh */
+.game-card:hover .game-thumbnail {
+  transform: scale(1.12);
+}
+
+.game-thumbnail {
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3));
+}
+
+.game-card:hover .game-thumbnail {
+  filter: drop-shadow(0 0 15px rgba(0, 242, 254, 0.6));
+}
+
+/* --- 6. TAG status (HOT/NEW) KHUNG GOC --- */
+.game-tag {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  z-index: 5;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* --- 7. area information CHAN THUC BEN DUOI --- */
+.game-info {
+  padding: 0 20px;
+  height: 35%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: rgba(10, 11, 18, 0.85);
+  border-top: 1px solid rgba(255, 255, 255, 0.02);
+}
+
+.game-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.3s ease;
+}
+
+/* Ten game chuyen sang mau xanh ngoc khi hover */
+.game-card:hover .game-title {
+  color: #00f2fe;
+}
+
+.game-desc {
+  font-size: 0.78rem;
+  color: #64748b;
+  margin-top: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* --- 8. TU DONG THU GON THEO KICH CO screen (RESPONSIVE) --- */
+@media (max-width: 1024px) {
+  .menu-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+}
+@media (max-width: 768px) {
+  .menu-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .menu-title { font-size: 2.2rem; }
+}
+@media (max-width: 480px) {
+  .menu-grid { grid-template-columns: 1fr; }
+}

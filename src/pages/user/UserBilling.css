@@ -1,0 +1,44 @@
+.user-billing { min-height: calc(100vh - 72px); padding: 48px 24px 72px; background: #f7f9fc; color: #172033; text-align: left; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.user-billing__header,.user-plan-grid,.user-transactions__panel,.user-billing__alert { max-width: 1160px; margin-left: auto; margin-right: auto; }
+.user-billing__header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 30px; }.user-billing__eyebrow { color: #2563eb; font-size: 11px; font-weight: 800; letter-spacing: 1.1px; }.user-billing h1 { margin: 8px 0 8px; color: #172033; font-size: 32px; font-weight: 800; letter-spacing: -.8px; }.user-billing__header p { color: #64748b; font-size: 15px; }.user-billing__history-link,.user-billing__refresh,.user-billing__back { display: inline-flex; align-items: center; gap: 7px; border: 0; color: #2563eb; background: transparent; cursor: pointer; font-size: 14px; font-weight: 700; }.user-billing__refresh { padding: 10px 14px; border: 1px solid #dbe4f0; border-radius: 8px; background: #fff; }.user-billing__refresh:disabled { opacity: .6; cursor: wait; }.user-billing__back { margin-bottom: 12px; padding: 0; font-weight: 600; }.user-billing__alert { padding: 13px 16px; margin-bottom: 20px; border-radius: 9px; font-size: 14px; }.user-billing__alert--success { color: #166534; border: 1px solid #bbf7d0; background: #f0fdf4; }.user-billing__alert--error { color: #b91c1c; border: 1px solid #fecaca; background: #fef2f2; }
+.user-plan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }.user-plan-card { position: relative; display: flex; flex-direction: column; padding: 28px 24px 24px; border: 1px solid #e4eaf3; border-radius: 16px; background: #fff; box-shadow: 0 8px 24px rgba(30, 55, 90, .04); }.user-plan-card.is-popular { border: 2px solid #2563eb; padding: 27px 23px 23px; }.user-plan-card__popular { position: absolute; top: -12px; left: 22px; padding: 5px 10px; border-radius: 20px; color: #fff; background: #2563eb; font-size: 9px; font-weight: 800; letter-spacing: .6px; }.user-plan-card__icon { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 20px; border-radius: 12px; color: #2563eb; background: #eff6ff; }.user-plan-card--slate .user-plan-card__icon { color: #64748b; background: #f1f5f9; }.user-plan-card--violet .user-plan-card__icon { color: #7c3aed; background: #f5f3ff; }.user-plan-card h2 { margin: 0 0 7px; color: #172033; font-size: 21px; font-weight: 800; }.user-plan-card__description { min-height: 43px; color: #64748b; font-size: 13px; line-height: 1.55; }.user-plan-card__price { margin: 20px 0 21px; color: #172033; font-size: 25px; font-weight: 800; }.user-plan-card__price small { margin-left: 5px; color: #94a3b8; font-size: 12px; font-weight: 500; }.user-plan-card ul { display: grid; gap: 12px; min-height: 124px; margin: 0 0 24px; padding: 0; list-style: none; }.user-plan-card li { display: flex; align-items: flex-start; gap: 8px; color: #475569; font-size: 13px; line-height: 1.4; }.user-plan-card li svg { flex: 0 0 auto; color: #22c55e; }.user-plan-card__button,.user-billing__primary-button,.user-billing__secondary-button { width: 100%; padding: 11px 16px; border: 0; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 700; }.user-plan-card__button,.user-billing__primary-button { color: #fff; background: #2563eb; }.user-plan-card--slate .user-plan-card__button,.user-billing__secondary-button { color: #334155; background: #f1f5f9; }.user-plan-card__button:hover,.user-billing__primary-button:hover { background: #1d4ed8; }
+.user-billing__modal-backdrop { position: fixed; z-index: 1100; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(15, 23, 42, .45); }.user-billing__modal { position: relative; width: min(440px, 100%); padding: 30px; border-radius: 16px; background: #fff; box-shadow: 0 20px 50px rgba(15, 23, 42, .2); }.user-billing__modal h2 { margin: 9px 0; color: #172033; font-size: 24px; }.user-billing__modal p { color: #64748b; font-size: 14px; line-height: 1.6; }.user-billing__modal p strong { color: #172033; }.user-billing__modal-close { position: absolute; top: 12px; right: 15px; border: 0; color: #94a3b8; background: transparent; cursor: pointer; font-size: 25px; }.user-billing__demo-note { margin: 18px 0; padding: 12px; border-radius: 8px; color: #92400e; background: #fffbeb; font-size: 12px; line-height: 1.5; }.user-billing__modal-actions { display: flex; gap: 10px; margin-top: 24px; }.user-billing__modal-actions button { flex: 1; }
+.user-transactions__panel { overflow: hidden; border: 1px solid #e4eaf3; border-radius: 14px; background: #fff; }.user-transactions__panel-heading { padding: 20px 22px; border-bottom: 1px solid #edf1f6; }.user-transactions__title { display: flex; align-items: center; gap: 11px; color: #2563eb; }.user-transactions__title h2 { margin: 0 0 3px; color: #172033; font-size: 17px; }.user-transactions__title p { color: #94a3b8; font-size: 12px; }.user-transactions__state { padding: 45px; color: #64748b; text-align: center; }.user-transactions__table-wrap { overflow-x: auto; }.user-transactions__table { width: 100%; border-collapse: collapse; min-width: 680px; }.user-transactions__table th,.user-transactions__table td { padding: 15px 20px; border-bottom: 1px solid #f1f5f9; color: #64748b; font-size: 13px; text-align: left; white-space: nowrap; }.user-transactions__table th { color: #94a3b8; background: #fbfcfe; font-size: 11px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; }.user-transactions__table td strong { color: #172033; }.user-transactions__table tr:last-child td { border-bottom: 0; }.user-transactions__id { color: #64748b; font-family: ui-monospace, Consolas, monospace; }.user-transactions__amount { color: #172033 !important; font-weight: 700; }.user-transactions__status { display: inline-block; padding: 5px 9px; border-radius: 20px; font-size: 11px; font-weight: 700; }.user-transactions__status--paid { color: #15803d; background: #dcfce7; }.user-transactions__status--pending { color: #92400e; background: #fef3c7; }.user-transactions__empty { padding: 60px 20px; text-align: center; }.user-transactions__empty span { font-size: 32px; }.user-transactions__empty h3 { margin: 14px 0 6px; color: #172033; font-size: 17px; }.user-transactions__empty p { color: #64748b; font-size: 13px; }.user-transactions__empty button { margin-top: 20px; padding: 10px 15px; border: 0; border-radius: 8px; color: #fff; background: #2563eb; cursor: pointer; font-weight: 700; }
+@media (max-width: 800px) { .user-plan-grid { grid-template-columns: 1fr; max-width: 500px; }.user-billing__header { align-items: flex-start; flex-direction: column; }.user-billing { padding: 35px 16px 55px; }.user-billing h1 { font-size: 27px; } }
+
+.user-billing__modal-backdrop {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.user-billing__modal {
+  box-sizing: border-box;
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.user-billing__qr-box img {
+  display: block;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+@media (max-width: 520px) {
+  .user-billing__modal-backdrop {
+    display: block;
+    padding: 12px;
+  }
+
+  .user-billing__modal {
+    width: 100%;
+    max-height: calc(100dvh - 24px);
+    padding: 24px 20px;
+    margin: 0 auto;
+  }
+
+  .user-billing__bank-table {
+    font-size: 13px !important;
+  }
+}
