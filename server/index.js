@@ -53,7 +53,7 @@ async function sendOtpEmail(email, otp) {
       Messages: [{
         From: { Email: MAILJET_FROM_EMAIL, Name: MAILJET_FROM_NAME },
         To: [{ Email: email }],
-        Subject: 'Your IELTS Practice verification code',
+        Subject: 'Your IELTS Engine verification code',
         TextPart: `Your verification code is ${otp}. It expires in 5 minutes.`,
         HTMLPart: `<h2>Email verification</h2><p>Your verification code is <strong>${otp}</strong>.</p><p>This code expires in 5 minutes.</p>`,
       }],

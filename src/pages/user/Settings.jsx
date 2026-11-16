@@ -154,17 +154,17 @@ export default function Settings() {
       return;
     }
 
-    if (newPasswor?.length < 8) {
+    if (newPassword.length < 8) {
       showAlert('New password must be at least 8 characters please!', 'error');
       return;
     }
 
     setPasswordLoading(true);
     try {
-      await updatePasswor(currentUser, newPassword);
+      await updatePassword(currentUser, newPassword);
       showAlert('Password updated successfully!', 'success');
-      setNewPasswor('');
-      setConfirmPasswor('');
+      setNewPassword('');
+      setConfirmPassword('');
     } catch (error) {
       // Firebase request sign in lai gan day (Recent Login) neu doi password nhay cam
       if (error.code === 'auth/requires-recent-login') {
@@ -241,12 +241,12 @@ export default function Settings() {
           <form onSubmit={handleUpdatePassword}>
             <div style={styles.inputGroup}>
               <label style={styles.label}>New password</label>
-              <input type="password" placeholder="••••••••" value={newPassword} onChange={(e) => setNewPasswor(e.target.value)} style={styles.input} required />
+              <input type="password" placeholder="••••••••" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} style={styles.input} required />
             </div>
 
             <div style={styles.inputGroup}>
               <label style={styles.label}>Comfirming new password</label>
-              <input type="password" placeholder="••••••••" value={confirmPassword} onChange={(e) => setConfirmPasswor(e.target.value)} style={styles.input} required />
+              <input type="password" placeholder="••••••••" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} style={styles.input} required />
             </div>
 
             <button type="submit" disabled={passwordLoading} style={{ ...styles.saveBtn, backgroundColor: '#23272f' }}>

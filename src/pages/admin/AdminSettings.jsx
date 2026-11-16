@@ -48,14 +48,14 @@ export default function AdminSettings() {
       setError('Passwords do not match.');
       return;
     }
-    setSavingPasswor(true);
+    setSavingPassword(true);
     try {
       const credential = EmailAuthProvider.credential(user.email, currentPassword);
       await reauthenticateWithCredential(user, credential);
-      await updatePasswor(user, newPassword);
-      setCurrentPasswor('');
-      setNewPasswor('');
-      setConfirmPasswor('');
+      await updatePassword(user, newPassword);
+      setCurrentPassword('');
+      setNewPassword('');
+      setConfirmPassword('');
       setNotice('Password changed successfully.');
     } catch (passwordError) {
       console.error('Update password error:', passwordError);

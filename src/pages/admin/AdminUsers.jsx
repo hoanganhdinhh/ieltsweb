@@ -85,7 +85,7 @@ export default function AdminUsers() {
     setError('');
     setNotice('');
     try {
-      const credential = await createUserWithEmailAndPasswor(adminCreatorAuth, newAdmin.email.trim(), newAdmin.password);
+      const credential = await createUserWithEmailAndPassword(adminCreatorAuth, newAdmin.email.trim(), newAdmin.password);
       await setDoc(doc(db, 'users', credential.user.uid), {
         email: newAdmin.email.trim(),
         fullName: newAdmin.name.trim() || 'Administrator',

@@ -1,54 +1,3 @@
-// import React from 'react';
-// import { Link } from 'react-router-dom';
-
-// export default function SignUp() {
-//   return (
-//     <div style={styles.wrapper}>
-//       <div style={styles.card}>
-//         <h2 style={styles.title}>Sign up for IELTS Scoring</h2>
-//         <p style={styles.subtitle}>Create an account to start scoring your essays with AI</p>
-        
-//         <form style={styles.form} onSubmit={(e) => e.preventDefault()}>
-//           <div style={styles.inputGroup}>
-//             <label style={styles.label}>Full Name</label>
-//             <input type="text" placeholder="Alan" style={styles.input} />
-//           </div>
-//           <div style={styles.inputGroup}>
-//             <label style={styles.label}>Email</label>
-//             <input type="email" placeholder="example@gmail.com" style={styles.input} />
-//           </div>
-//           <div style={styles.inputGroup}>
-//             <label style={styles.label}>Password</label>
-//             <input type="password" placeholder="••••••••" style={styles.input} />
-//           </div>
-//           <button type="submit" style={styles.button}>Sign up</button>
-//         </form>
-
-//         <p style={styles.footerText}>
-//           Don't have an accountd <Link to="/login" style={styles.link}>Login</Link>
-//         </p>
-//         <p style={{marginTop: '15px'}}><Link to="/" style={styles.link}>← Back to home</Link></p>
-//       </div>
-//     </div>
-//   );
-// }
-
-// const styles = {
-//   wrapper: { display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh', backgroundColor: '#f6f8fa', fontFamily: '-apple-system, system-ui, sans-serif' },
-//   card: { background: '#fff', padding: '40px', borderRadius: '12px', boxShadow: '0 4px 24px rgba(0,0,0,0.06)', width: '100%', maxWidth: '400px', textAlign: 'center' },
-//   title: { fontSize: '24px', fontWeight: '700', color: '#23272f', marginBottom: '8px' },
-//   subtitle: { color: '#57606a', fontSize: '14px', marginBottom: '24px' },
-//   form: { textAlign: 'left' },
-//   inputGroup: { marginBottom: '16px' },
-//   label: { display: 'block', fontSize: '14px', fontWeight: '600', marginBottom: '6px', color: '#23272f' },
-//   input: { width: '100%', padding: '10px 12px', borderRadius: '6px', border: '1px solid #e1e4e8', fontSize: '14px' },
-//   button: { width: '100%', padding: '12px', background: '#087ea4', color: '#fff', border: 'none', borderRadius: '24px', fontSize: '16px', fontWeight: '600', cursor: 'pointer', marginTop: '10px' },
-//   footerText: { marginTop: '20px', fontSize: '14px', color: '#57606a' },
-//   link: { color: '#087ea4', textDecoration: 'none', fontWeight: '500' }
-// };
-
-
-
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { auth, db } from '../firebase';
@@ -65,14 +14,14 @@ export default function SignUp() {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  // sign up bang Email + Password (Can OTP)
+  // Sign up with email and password, then send OTP to email
   const handleSignUp = async (e) => {
     e.preventDefault();
     setError('');
     setLoading(true);
     try {
       // 1. create account Firebase Auth
-      const userCredential = await createUserWithEmailAndPasswor(auth, email, password);
+      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
       const user = userCredential.user;
 
       // 2. create ma OTP random 6 so
@@ -181,7 +130,7 @@ export default function SignUp() {
           </div>
           <div style={styles.inputGroup}>
             <label style={styles.label}>Password</label>
-            <input type="password" placeholder="••••••••" style={styles.input} value={password} onChange={e => setPasswor(e.target.value)} required />
+            <input type="password" placeholder="••••••••" style={styles.input} value={password} onChange={e => setPassword(e.target.value)} required />
           </div>
           <button type="submit" disabled={loading} style={styles.button}>
             {loading ? 'Processing...' : 'Sign up'}
@@ -191,7 +140,7 @@ export default function SignUp() {
         {error && <p style={{ color: 'red', fontSize: '14px', marginTop: '10px' }}>{error}</p>}
 
         <p style={styles.footerText}>
-          Already have an accountd <Link to="/login" style={styles.link}>Login</Link>
+          Already have an account? <Link to="/login" style={styles.link}>Login</Link>
         </p>
         <p style={{ marginTop: '15px' }}><Link to="/" style={styles.link}>← Back to home</Link></p>
       </div>

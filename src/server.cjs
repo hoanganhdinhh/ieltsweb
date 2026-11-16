@@ -17,12 +17,12 @@ const io = new Server(server, {
 
 // Lắng nghe các kết nối từ Client (cả User lẫn Admin)
 io.on('connection', (socket) => {
-  console.log(`Người dùng kết nối: ${socket.id}`);
+  console.log(`User connected: ${socket.id}`);
 
   // Khi một client tham gia vào một phòng chat cụ thể (Ví dụ: phòng theo userId)
   socket.on('join_room', (roomId) => {
     socket.join(roomId);
-    console.log(`User/Admin tham gia vào phòng: ${roomId}`);
+    console.log(`User joined room: ${roomId}`);
   });
 
   // Lắng nghe tin nhắn từ Client gửi lên
@@ -36,10 +36,10 @@ io.on('connection', (socket) => {
   });
 
   socket.on('disconnect', () => {
-    console.log(`Người dùng ngắt kết nối: ${socket.id}`);
+    console.log(`User disconnected: ${socket.id}`);
   });
 });
 
 server.listen(5001, () => {
-  console.log("SERVER CHAT currently CHẠY Ở PORT 5001");
+  console.log("SERVER CHAT RUNNING ON PORT 5001");
 });

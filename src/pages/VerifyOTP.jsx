@@ -1,82 +1,3 @@
-// import React, { useState } from 'react';
-// import { useLocation, useNavigate } from 'react-router-dom';
-// import { db } from '../firebase';
-// import { doc, getDoc, updateDoc } from 'firebase/firestore';
-
-// export default function VerifyOTP() {
-//   const [otp, setOtp] = useState('');
-//   const [error, setError] = useState('');
-//   const location = useLocation();
-//   const navigate = useNavigate();
-  
-//   // Lay information email va uid tu trang Signup chuyen qua
-//   const { email, uid } = location.state || {};
-
-//   const handleVerify = async (e) => {
-//     e.preventDefault();
-//     if (!uid) {
-//       setError("Thieu information xac thuc. please please sign up lai.");
-//       return;
-//     }
-
-//     try {
-//       // 1. Doc ma OTP da save trong Firestore cua User nay
-//       const docRef = doc(db, "otp_verifications", uid);
-//       const docSnap = await getDoc(docRef);
-
-//       if (docSnap.exists()) {
-//         const data = docSnap.data();
-
-//         // 2. check view OTP co het han not yet
-//         if (Date.now() > data.expiresAt) {
-//           setError("Ma OTP da het han. please please request send lai ma.");
-//           return;
-//         }
-
-//         // 3. check tinh correct cua OTP
-//         if (data.otp === otp) {
-//           // Xac thuc successful: update status trong database
-//           await updateDoc(docRef, { verified: true });
-          
-//           alert("Xac thuc email successful! you co the sign in.");
-//           navigate('/login'); // Chuyen sang trang sign in
-//         } else {
-//           setError("Ma OTP not correct.");
-//         }
-//       } else {
-//         setError("not tim thay data request xac thuc.");
-//       }
-//     } catch (err) {
-//       setError("Co error xay ra: " + err.message);
-//     }
-//   };
-
-//   return (
-//     <div style={{ maxWidth: '400px', margin: '50px auto', textAlign: 'center' }}>
-//       <h2>Xac thuc account</h2>
-//       <p>enter ma OTP 6 so da duoc send den: <b>{email}</b></p>
-      
-//       <form onSubmit={handleVerify}>
-//         <input 
-//           type="text" 
-//           maxLength="6" 
-//           placeholder="Ma OTP" 
-//           value={otp} 
-//           onChange={e => setOtp(e.target.value)}
-//           style={{ padding: '10px', fontSize: '18px', letterSpacing: '4px', textAlign: 'center', width: '80%' }}
-//           required 
-//         />
-//         <br /><br />
-//         <button type="submit" style={{ padding: '10px 20px', background: 'green', color: '#fff', border: 'none' }}>
-//           Xac receive
-//         </button>
-//       </form>
-//       {error && <p style={{ color: 'red', marginTop: '10px' }}>{error}</p>}
-//     </div>
-//   );
-// }
-
-
 import React, { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { db } from '../firebase';
@@ -161,7 +82,7 @@ export default function VerifyOTP() {
         {error && <p style={{ color: 'red', fontSize: '14px', marginTop: '15px' }}>{error}</p>}
         
         <p style={styles.footerText}>
-          Didn't receive coded <span style={{ ...styles.link, cursor: 'pointer' }} onClick={() => alert('OTP Resent!')}>Resend code</span>
+          Didn't receive code? <span style={{ ...styles.link, cursor: 'pointer' }} onClick={() => alert('OTP Resent!')}>Resend code</span>
         </p>
       </div>
     </div>
