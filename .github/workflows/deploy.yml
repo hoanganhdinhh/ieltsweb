@@ -22,7 +22,7 @@ on:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: hoanganhdinhh/ieltsstudyingweb
+  IMAGE_NAME: hoanganhdinhh/ieltsweb
 
 jobs:
   build-and-push:
