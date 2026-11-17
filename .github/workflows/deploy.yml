@@ -42,9 +42,12 @@ jobs:
           username: hoanganhdinh
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Set lowercase image name
+        run: echo "IMAGE_NAME=$(echo '${{ github.repository }}' | tr '[:upper:]' 
+
       - name: Build and push Docker image
         uses: docker/build-push-action@v5
         with:
           context: .
           push: true
-          tags: ${{ env.REGISTRY }}/ieltsstudyingweb:latest
+          tags: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
