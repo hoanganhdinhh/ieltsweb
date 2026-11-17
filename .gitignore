@@ -27,8 +27,8 @@ dist-ssr
 *.sw?
 
 README.md
-Dockerfile
-.dockerignore
+
+
 
 
 
