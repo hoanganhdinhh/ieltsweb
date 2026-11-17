@@ -7,23 +7,24 @@ import confetti from 'canvas-confetti';
 const IELTS_SENTENCES = [
   {
     id: 1,
-    type: "Inversion (Dao ngu)",
+    type: "Inversion",
     correctOrder: ["Not only", "did the government", "implement stricter laws,", "but they also", "invested heavily in", "renewable energy sources."],
-    explanation: "structure dao ngu phoi hop structure song song nang score Grammatical Range rat tot trong IELTS Writing Task 2."
+    explanation: "Combining an inversion structure with parallel structure effectively boosts your Grammatical Range score in IELTS Writing Task 2."
   },
   {
     id: 2,
-    type: "Conditional Type 3 (Dieu kien loai 3)",
+    type: "Conditional Type 3",
     correctOrder: ["Had the local council", "allocated more funds", "to public infrastructure,", "the traffic congestion", "would have been", "mitigated significantly."],
-    explanation: "Dao ngu question dieu kien loai 3 (Had + S + V3) the hien tu duy lap luan gia dinh sac ben."
+    explanation: "Inverting a third conditional sentence (Had + S + V3) demonstrates sharp hypothetical reasoning."
   },
   {
     id: 3,
-    type: "Relative Clause (Menh de quan he phuc hop)",
+    type: "Complex Relative Clause",
     correctOrder: ["Rapid urbanization,", "which is driven by", "economic opportunities,", "poses a severe threat", "to the natural habitats", "surrounding major cities."],
-    explanation: "Su correct menh de quan he not xac dinh (non-defining relative clause) de chen add information Explanation."
+    explanation: "Using a non-defining relative clause to seamlessly embed additional explanatory information."
   }
 ];
+
 
 // Ham tron random mang
 const shuffleArray = (array) => {

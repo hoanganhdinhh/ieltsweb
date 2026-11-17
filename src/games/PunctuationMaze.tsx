@@ -15,43 +15,43 @@ type Question = {
   skill_tip: string;
 };
 
-// data question question chuan IELTS
+// data questions for the Punctuation Maze game
 const questionsData: Question[] = [
   {
     id: 1,
     sentence_runon: "The government increased taxes on sugary drinks consumer behavior did not change immediately.",
     options: [
-      { id: 'A', text: ", but", correct: true, explanation: "correct dau phay + lien tu ket hop (but) de noi hai menh de doc lap co quan he doi lap." },
-      { id: 'B', text: ";", correct: true, explanation: "correct dau cham phay de noi hai menh de doc lap co lien quan chat che ve nghia ma not can lien tu." },
-      { id: 'C', text: ".", correct: true, explanation: "Tach bar hai question don hoan chinh la cach ro rang nhat de edit error run-on." },
-      { id: 'D', text: ", hence", correct: false, explanation: "'Hence' la trang tu lien ket (conjunctive adverb), not the correct sau dau phay de noi hai menh de doc lap (error Comma Splice)." }
+      { id: 'A', text: ", but", correct: true, explanation: "Use a comma + coordinating conjunction ('but') to connect two contrasting independent clauses." },
+      { id: 'B', text: ";", correct: true, explanation: "Use a semicolon to join two closely related independent clauses without a conjunction." },
+      { id: 'C', text: ".", correct: true, explanation: "Separating them into two complete simple sentences is the clearest way to fix a run-on sentence." },
+      { id: 'D', text: ", hence", correct: false, explanation: "'Hence' is a conjunctive adverb and cannot follow a comma to join two independent clauses (Comma Splice error)." }
     ],
     target_blank: "drinks [ ... ] consumer",
-    skill_tip: "Trong IELTS Writing, tranh correct dau phay de noi hai menh de doc lap neu not co lien tu (and, but, so, yet...)."
+    skill_tip: "In IELTS Writing, avoid using only a comma to join two independent clauses without a coordinating conjunction (and, but, so, yet...)."
   },
   {
     id: 2,
     sentence_runon: "Online learning offers flexibility students often lack the self-discipline required to succeed.",
     options: [
-      { id: 'A', text: ", however,", correct: false, explanation: "'However' not the correct dau phay forward de noi hai menh de doc lap. Phai correct dau cham hoac cham phay." },
-      { id: 'B', text: "; however,", correct: true, explanation: "correct structure! Dau cham phay ngan cach 2 menh de, 'however' di kem dau phay de chi su doi lap." },
-      { id: 'C', text: ". However,", correct: true, explanation: "Tach lam hai question rieng biet voi 'However' mo dau question thu hai la cach viet trang trong, rat an score IELTS." },
-      { id: 'D', text: ", but", correct: true, explanation: "Su correct dau phay va lien tu 'but' de noi hai menh de doc lap mot cach hop le." }
+      { id: 'A', text: ", however,", correct: false, explanation: "'However' cannot be preceded by a comma to join two independent clauses. You must use a period or a semicolon." },
+      { id: 'B', text: "; however,", correct: true, explanation: "Correct structure! A semicolon separates the two clauses, and 'however' is followed by a comma to show contrast." },
+      { id: 'C', text: ". However,", correct: true, explanation: "Splitting into two separate sentences with 'However' starting the second sentence is a formal, high-scoring approach in IELTS." },
+      { id: 'D', text: ", but", correct: true, explanation: "Properly uses a comma and the coordinating conjunction 'but' to connect two independent clauses." }
     ],
     target_blank: "flexibility [ ... ] students",
-    skill_tip: "Cac trang tu nhu 'however', 'therefore', 'furthermore' can co dau cham phay forward hoac correct dau question new de tranh error system."
+    skill_tip: "Conjunctive adverbs like 'however', 'therefore', and 'furthermore' require a semicolon before them or must start a new sentence to avoid punctuation errors."
   },
   {
     id: 3,
     sentence_runon: "Automation reduces production costs it also eliminates many entry-level jobs.",
     options: [
-      { id: 'A', text: ";", correct: true, explanation: "Hai menh de can bang va bo sung y nghia cho nhau, correct dau cham phay la lua select nang cao rat tot." },
-      { id: 'B', text: ", and it", correct: true, explanation: "correct dau phay + lien tu ket hop bo sung information." },
-      { id: 'C', text: ",", correct: false, explanation: "Chi correct dau phay don thuan giua hai menh de doc lap create ra error Comma Splice cuc nghiem trong trong IELTS." },
-      { id: 'D', text: ". In addition, it", correct: true, explanation: "Tach question va su correct trang tu lien ket de start Next question." }
+      { id: 'A', text: ";", correct: true, explanation: "Since the two clauses are balanced and complementary in meaning, using a semicolon is a strong, advanced choice." },
+      { id: 'B', text: ", and it", correct: true, explanation: "Uses a comma + coordinating conjunction to add supplementary information." },
+      { id: 'C', text: ",", correct: false, explanation: "Using only a comma between two independent clauses creates a serious Comma Splice error in IELTS." },
+      { id: 'D', text: ". In addition, it", correct: true, explanation: "Separates the sentences and uses a conjunctive adverb to introduce the next idea." }
     ],
     target_blank: "costs [ ... ] it",
-    skill_tip: "De dat Band 7.0+ Grammatical Range, please su correct linh hoat dau cham phay (;) cho cac question co quan he nguyen receive - result hoac doi xung."
+    skill_tip: "To achieve Band 7.0+ in Grammatical Range, use semicolons (;) flexibly for sentences with cause-and-effect or parallel relationships."
   }
 ];
 

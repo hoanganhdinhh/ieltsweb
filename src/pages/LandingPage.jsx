@@ -148,7 +148,7 @@ export default function LandingPage() {
             {/* plan Co you */}
             <div className="pricing-card" style={styles.pricingCard}>
               <div style={styles.pricingName}>Basic (Free)</div>
-              <div style={styles.pricingPrice}>0$ <span style={styles.pricingPriceSpan}>/ Month</span></div>
+              <div style={styles.pricingPrice}>0d <span style={styles.pricingPriceSpan}>/ Month</span></div>
               <ul style={styles.pricingFeatures}>
                 <li style={styles.pricingFeaturesLi}>Scoring writing up to 3 times / day</li>
                 <li style={styles.pricingFeaturesLi}>Scoring speaking up to 1 time / day</li>
@@ -164,7 +164,7 @@ export default function LandingPage() {
             <div className="pricing-card" style={{...styles.pricingCard, ...styles.pricingCardPopular}}>
               <div style={styles.badgePopular}>Suggested</div>
               <div style={styles.pricingName}>Premium</div>
-              <div style={styles.pricingPrice}>2.99$ <span style={styles.pricingPriceSpan}>/ Month</span></div>
+              <div style={styles.pricingPrice}>199.000d <span style={styles.pricingPriceSpan}>/ Month</span></div>
               <ul style={styles.pricingFeatures}>
                 <li style={styles.pricingFeaturesLi}>Unlimited scoring for Writing</li>
                 <li style={styles.pricingFeaturesLi}>Free access to all features</li>
@@ -181,9 +181,9 @@ export default function LandingPage() {
       </section>
 
       {/* Chat widget for visitors and signed-in users */}
-      {guestUser && (
+      {/* {guestUser && (
         <FloatingChat userId={guestUser.id} userName={guestUser.name} localOnly />
-      )}
+      )} */}
 
       {/* 5. CHAN TRANG (FOOTER) */}
       {/* <footer style={styles.footer}>

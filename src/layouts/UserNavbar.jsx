@@ -30,7 +30,7 @@ const UserNavbar = () => {
       await logout();
       setIsDropdownOpen(false);
       setIsMobileMenuOpen(false);
-      navigate('/login', { replace: true });
+      navigate('/', { replace: true });
     } catch (error) {
       console.error('Error logging out:', error);
     }

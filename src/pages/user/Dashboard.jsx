@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
-export default function Dashboar() {
+export default function Dashboard() {
   const navigate = useNavigate();
 
   // Gia lap data tien trinh learn cua User (Thuc te se plan tu Firebase/API)

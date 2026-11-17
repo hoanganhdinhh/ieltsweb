@@ -44,7 +44,7 @@ export default function AdminLayout() {
   const handleLogout = async () => {
     try {
       await logout();
-      navigate('/login', { replace: true });
+      navigate('/', { replace: true });
     } catch (error) {
       console.error('error currently xuat admin:', error);
     }
@@ -77,7 +77,7 @@ export default function AdminLayout() {
         </div>
 
         <nav className="admin-nav" aria-label="Admin navigation">
-          {/* <p className="admin-nav__label">Management</p> */}
+          <p className="admin-nav__label">Management</p>
           {navigationItems.map(({ to, label, icon: Icon, end }) => (
             <NavLink
               key={to}

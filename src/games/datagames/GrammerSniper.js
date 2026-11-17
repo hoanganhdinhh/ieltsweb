@@ -17,7 +17,7 @@ export const GrammarSniper_DATA = [
     id: 2,
     sentence: [
       { id: 1, text: "Many", isWrong: false },
-      { id: 2, text: "childs", isWrong: true, correctText: "children", errorType: "noun so nhieu bat quy tac" },
+      { id: 2, text: "childs", isWrong: true, correctText: "children", errorType: "Non countable noun" },
       { id: 3, text: "nowadays", isWrong: false },
       { id: 4, text: "spends", isWrong: true, correctText: "spend", errorType: "Chia verb (subject so nhieu)" },
       { id: 5, text: "too", isWrong: false },

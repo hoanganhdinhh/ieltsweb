@@ -1,4 +1,4 @@
-const QUESTIONS_BANK = [
+const LinkerChainQuestions = [
   {
     id: 1,
     topic: "Technology in Education",
@@ -45,3 +45,17 @@ const QUESTIONS_BANK = [
     ]
   }
 ];
+
+export const seedQuestions = async () => {
+  try {
+    const querySnapshot = await getDocs(collection(db, "LinkerChainQuestions"));
+    if (!querySnapshot.empty) return; // If questions already exist, do not seed again
+    
+    for (const q of LinkerChainQuestions) {
+      await addDoc(collection(db, "LinkerChainQuestions"), q);
+    }
+    console.log("Successfully seeded Linker Chain questions to Firestore!");
+  } catch (error) {
+    console.error("Error seeding Linker Chain questions:", error);
+  }
+};

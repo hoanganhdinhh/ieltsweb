@@ -10,10 +10,10 @@ const QUESTIONS_BANK = [
       "_______, the lack of face-to-face interaction can sometimes lead to feelings of isolation and a drop in motivation."
     ],
     options: ["Furthermore", "However", "Consequently"],
-    correctAnswers: ["Furthermore", "However"], // Dap an theo thu tu tu tren xuong
+    correctAnswers: ["Furthermore", "However"], // Answers in order from top to bottom
     explanations: [
-      "Bo sung add mot error ich tuong dong voi question truoc (flexibility -> study at their own pace).",
-      "Mo dau mot menh de tuong part, chuyen sang mat han che cua online learning."
+      "Adds another similar benefit to the previous sentence (flexibility -> study at their own pace).",
+      "Introduces a contrasting clause, shifting to the drawbacks of online learning."
     ]
   },
   {
@@ -27,8 +27,8 @@ const QUESTIONS_BANK = [
     options: ["Consequently", "Therefore", "However"],
     correctAnswers: ["Consequently", "Therefore"],
     explanations: [
-      "Chi ra he qua truc continue cua viec tang nhiet do toan question (rising temperatures -> extreme weather).",
-      "Dua ra ket luan hoac giai phap can thuc hien dua tren he qua vua neu."
+      "Indicates a direct consequence of rising global temperatures (rising temperatures -> extreme weather).",
+      "Presents a logical conclusion or necessary solution based on the consequence just stated."
     ]
   },
   {
@@ -42,8 +42,8 @@ const QUESTIONS_BANK = [
     options: ["In addition", "On the other hand", "Therefore"],
     correctAnswers: ["In addition", "On the other hand"],
     explanations: [
-      "Bo sung mot score tich cuc khac cua sac thue nay (generate revenue -> discourage consumption).",
-      "correct de re huong sang goc nhin doi lap tu phia chu cua hang nho."
+      "Adds another positive aspect of this tax policy (generate revenue -> discourage consumption).",
+      "Used to pivot to an opposing perspective from small business owners."
     ]
   }
 ];

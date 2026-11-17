@@ -32,7 +32,7 @@ const QUESTIONS_DATABASE: Question[] = [
       { text: "reveals the figures of human visiting", isCorrect: false, band: "6.0" },
       { text: "maps out the quantity of people arriving", isCorrect: false, band: "6.5" }
     ],
-    explanation: "'Illustrates the influx of travellers to' la structure nang cao, thay the hoan hao cho cum tu chi so luong nguoi ghe tham."
+    explanation: "'Illustrates the influx of travellers to' is an advanced structure that serves as a sophisticated replacement for phrases indicating the number of visitors."
   },
   {
     id: 2,
@@ -44,7 +44,7 @@ const QUESTIONS_DATABASE: Question[] = [
       { text: "are finishing their amounts", isCorrect: false, band: "5.5" },
       { text: "go down to zero", isCorrect: false, band: "4.5" }
     ],
-    explanation: "'Depleted' (can kiet) la vocabulary learn thuat ghi score cao trong Task 2 thay vi cac cum tu thong thuong."
+    explanation: "'Depleted' is a high-scoring academic vocabulary item for Task 2 compared to everyday phrasal verbs like 'run out'."
   },
   {
     id: 3,
@@ -56,7 +56,7 @@ const QUESTIONS_DATABASE: Question[] = [
       { text: "experienced a small rise", isCorrect: false, band: "6.0" },
       { text: "climbed step by step", isCorrect: false, band: "5.5" }
     ],
-    explanation: "Chuyen doi structure tu [Verb + Adverb] sang [Noun + Adjective] ('saw a dramatic growth') la ky thuat paraphrase kinh dien trong Task 1."
+    explanation: "Transforming a [Verb + Adverb] structure into a [Verb + Adjective + Noun] phrase ('saw a dramatic growth') is a classic paraphrasing technique in Task 1."
   },
   {
     id: 4,
@@ -68,9 +68,10 @@ const QUESTIONS_DATABASE: Question[] = [
       { text: "adopt immediate measures to address", isCorrect: true, band: "8.0" },
       { text: "do something with", isCorrect: false, band: "4.5" }
     ],
-    explanation: "'Adopt immediate measures to address' upgrade hoan toan tu duy nghi luan, chuyen tu verb don gian sang collocation learn thuat."
+    explanation: "'Adopt immediate measures to address' elevates argumentative writing by upgrading a simple verb into a formal academic collocation."
   }
 ];
+
 
 export default function ParaphraseSprint() {
   const [gameState, setGameState] = useState<GameState>('START');

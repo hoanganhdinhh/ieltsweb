@@ -168,7 +168,7 @@ export default function AdminGameQuestions() {
           <label className="admin-questions__search"><IconSearch size={16} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Tim question question..." /></label>
           {error && <p className="admin-users__error">{error}</p>}
           {notice && <p className="admin-questions__notice">{notice}</p>}
-          {loading ? <p className="admin-users__state">Currently loading questions...</p> : visibleQuestions.length === 0 ? <p className="admin-users__state">not yet co question question cho game nay.</p> : (
+          {loading ? <p className="admin-users__state">Currently loading questions...</p> : visibleQuestions.length === 0 ? <p className="admin-users__state">No questions available for this game.</p> : (
             <div className="admin-questions__list">
               {visibleQuestions.map((question, index) => (
                 <article className={`admin-question-row ${editingId === question.id ? 'is-selected' : ''}`} key={question.id}>

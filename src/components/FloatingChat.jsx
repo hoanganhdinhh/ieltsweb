@@ -112,7 +112,7 @@ export default function FloatingChat({ userId, userName, localOnly = false }) {
           </header>
           <div className="floating-chat__welcome">
             <strong>Hello{userName ? `, ${userName.split(' ')[0]}` : ''}! </strong>
-            <span>How can we help you todayd</span>
+            <span>How can we help you today?</span>
           </div>
           {error && <p className="floating-chat__error">{error}</p>}
           <div className="floating-chat__messages">

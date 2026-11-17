@@ -44,7 +44,7 @@ const DataPickerGame = () => {
     const q = query(collection(db, "leaderboard"), orderBy("score", "desc"), limit(5));
     const unsubscribe = onSnapshot(q, (snapshot) => {
       const records = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-      setLeaderboar(records);
+      setLeaderboard(records);
     });
     return () => unsubscribe();
   }, [isFinished]);
@@ -115,7 +115,7 @@ const DataPickerGame = () => {
         score: score,
         createdAt: serverTimestamp()
       });
-      setIsSave(true);
+      setIsSaved(true);
     } catch (error) {
       console.error(error);
     }
@@ -125,7 +125,7 @@ const DataPickerGame = () => {
     <div style={{ width: '100%', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#f1f5f9', padding: '20px', boxSizing: 'border-box' }}>
       <div style={{ width: '100%', maxWidth: '600px', backgroundColor: '#ffffff', borderRadius: '12px', border: '3px solid red', overflow: 'hidden', padding: '15px' }}>
         
-        {/* Khoi Header */}
+        {/* Header */}
         <div style={{ backgroundColor: '#0f172a', color: '#ffffff', padding: '12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderRadius: '8px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <Award style={{ color: '#fbbf24', width: '20px', height: '20px' }} />
@@ -145,7 +145,7 @@ const DataPickerGame = () => {
         ) : (
           <div style={{ marginTop: '15px', display: 'flex', flexDirection: 'column', gap: '15px' }}>
             
-            {/* Bo Dem Gio */}
+            {/* Timer */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <Timer style={{ width: '18px', height: '18px' }} />
               <div style={{ width: '100%', backgroundColor: '#e2e8f0', height: '8px', borderRadius: '4px', overflow: 'hidden' }}>
@@ -154,7 +154,7 @@ const DataPickerGame = () => {
               <span style={{ fontWeight: 'bold', fontSize: '14px' }}>{timeLeft}s</span>
             </div>
 
-            {/* Khoi Bieu Do */}
+            {/* Chart */}
             <div style={{ border: '2px dashed blue', padding: '10px', backgroundColor: '#f8fafc', borderRadius: '8px', position: 'relative' }}>
               <span style={{ position: 'absolute', top: '5px', right: '5px', backgroundColor: '#fef3c7', fontSize: '11px', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold' }}>
                 Don vi: {currentQ.unit}
@@ -167,13 +167,13 @@ const DataPickerGame = () => {
               </div>
             </div>
 
-            {/* Khoi receive Dinh */}
+            {/* Statement */}
             <div style={{ backgroundColor: '#eff6ff', borderLeft: '4px solid #3b82f6', padding: '12px', borderRadius: '4px' }}>
-              <strong style={{ fontSize: '12px', color: '#1e3a8a', display: 'block' }}>receive DINH system:</strong>
+              <strong style={{ fontSize: '12px', color: '#1e3a8a', display: 'block' }}>Statement:</strong>
               <p style={{ margin: '5px 0 0 0', fontStyle: 'italic', fontWeight: '600' }}>"{currentQ.statement}"</p>
             </div>
 
-            {/* Khoi button */}
+            {/* Button */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
               <button disabled={selectedAnswer !== null} onClick={() => handleChoice(true)} style={{ padding: '12px', fontWeight: 'bold', borderRadius: '8px', border: '1px solid #a7f3d0', backgroundColor: '#ecfdf5', color: '#047857', cursor: 'pointer' }}>
                 correct (True)
@@ -183,7 +183,7 @@ const DataPickerGame = () => {
               </button>
             </div>
 
-            {/* Khoi explanation */}
+            {/* Explanation */}
             {selectedAnswer !== null && (
               <div style={{ padding: '12px', borderRadius: '8px', border: '1px solid #cbd5e1', backgroundColor: '#f8fafc' }}>
                 <p style={{ margin: '0 0 10px 0', fontSize: '14px' }}><strong>explanation:</strong> {currentQ.explanation}</p>
