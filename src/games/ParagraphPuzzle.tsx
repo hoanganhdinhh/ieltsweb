@@ -1,5 +1,7 @@
-import React, { useState } from 'react';
-
+import React, { useEffect, useState } from 'react';
+import { db } from '../firebase';
+import { seedQuestions } from './datagames/ParagraphPuzzle';
+import { collection, getDocs } from 'firebase/firestore';
 // Dinh nghia kieu data cho mot question
 interface SentenceItem {
   id: string;
@@ -15,46 +17,38 @@ interface PuzzleData {
   correctOrderIds: string[];
 }
 
-// data mau (you co the add nhieu question khac vao day)
-const SAMPLE_PUZZLES: PuzzleData[] = [
-  {
-    id: 1,
-    topic: 'IELTS Writing Task 2 - Technology',
-    shuffledSentences: [
-      {
-        id: 's3',
-        text: 'For instance, a survey by TechDaily showed that 70% of remote workers experience burnout due to constant connectivity.',
-        role: 'Example',
-      },
-      {
-        id: 's1',
-        text: 'While digital devices enhance communication, they can paradoxically lead to social isolation.',
-        role: 'Topic Sentence',
-      },
-      {
-        id: 's4',
-        text: 'Consequently, individuals often feel more lonely despite having hundreds of online friends.',
-        role: 'Result',
-      },
-      {
-        id: 's2',
-        text: 'This happens because people replace face-to-face interactions with superficial screen time.',
-        role: 'Explanation',
-      },
-    ],
-    correctOrderIds: ['s1', 's2', 's3', 's4'], // Topic -> Explanation -> Example -> Result
-  },
-];
-
 export const ParagraphPuzzle: React.FC = () => {
+  const [puzzles, setPuzzles] = useState<PuzzleData[]>([]);
   const [currentPuzzleIndex, setCurrentPuzzleIndex] = useState(0);
-  const [sentences, setSentences] = useState<SentenceItem[]>(
-    SAMPLE_PUZZLES[0].shuffledSentences
-  );
+  const [sentences, setSentences] = useState<SentenceItem[]>([]);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isCorrect, setIsCorrect] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
 
-  const currentPuzzle = SAMPLE_PUZZLES[currentPuzzleIndex];
+  useEffect(() => {
+    const initGame = async () => {
+      try {
+        await seedQuestions();
+        const snapshot = await getDocs(collection(db, 'ParagraphPuzzleGame'));
+        const data = snapshot.docs
+          .map((item) => ({ id: Number(item.data().id), ...item.data() } as PuzzleData))
+          .sort((first, second) => first.id - second.id);
+
+        setPuzzles(data);
+        setSentences(data[0]?.shuffledSentences || []);
+      } catch (error) {
+        console.error('Error loading Paragraph Puzzle questions from Firebase:', error);
+        setLoadError('Unable to load Paragraph Puzzle questions from Firebase.');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    initGame();
+  }, []);
+
+  const currentPuzzle = puzzles[currentPuzzleIndex];
 
   // Ham di chuyen question len/xuong hoac keo tha don gian bang button
   const moveSentence = (index: number, direction: 'up' | 'down') => {
@@ -77,6 +71,22 @@ export const ParagraphPuzzle: React.FC = () => {
     setIsSubmitted(true);
     setIsCorrect(correct);
   };
+
+  const handleNextPuzzle = () => {
+    const nextIndex = (currentPuzzleIndex + 1) % puzzles.length;
+    setCurrentPuzzleIndex(nextIndex);
+    setSentences(puzzles[nextIndex].shuffledSentences);
+    setIsSubmitted(false);
+    setIsCorrect(false);
+  };
+
+  if (loading) {
+    return <div style={{ maxWidth: '600px', margin: '20px auto', textAlign: 'center', padding: '20px', fontFamily: 'sans-serif' }}>Currently loading puzzles from Firebase...</div>;
+  }
+
+  if (loadError || !currentPuzzle) {
+    return <div style={{ maxWidth: '600px', margin: '20px auto', textAlign: 'center', color: 'red', padding: '20px', fontFamily: 'sans-serif' }}>{loadError || 'No Paragraph Puzzle questions found in Firebase.'}</div>;
+  }
 
   return (
     <div style={{ maxWidth: '600px', margin: '20px auto', fontFamily: 'sans-serif', padding: '20px', border: '1px solid #ccc', borderRadius: '8px' }}>
@@ -102,7 +112,7 @@ export const ParagraphPuzzle: React.FC = () => {
           >
             <div style={{ flex: 1, marginRight: '10px' }}>
               <span style={{ fontSize: '12px', fontWeight: 'bold', color: '#0066cc', display: 'block', marginBottom: '4px' }}>
-                question #{index + 1}
+                Question #{index + 1}
               </span>
               <span>{item.text}</span>
             </div>
@@ -147,6 +157,24 @@ export const ParagraphPuzzle: React.FC = () => {
             ? '🎉 Correct! You have arranged the sentences in the correct structure.'
             : '❌ Incorrect. Please arrange the sentences in the correct structure.'}
         </div>
+      )}
+
+      {isSubmitted && isCorrect && puzzles.length > 1 && (
+        <button
+          onClick={handleNextPuzzle}
+          style={{
+            marginTop: '10px',
+            padding: '10px 20px',
+            backgroundColor: '#16a34a',
+            color: 'white',
+            border: 'none',
+            borderRadius: '6px',
+            cursor: 'pointer',
+            fontWeight: 'bold',
+          }}
+        >
+          Next Puzzle
+        </button>
       )}
     </div>
   );
