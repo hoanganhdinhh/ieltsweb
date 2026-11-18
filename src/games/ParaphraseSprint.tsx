@@ -179,9 +179,9 @@ export default function ParaphraseSprint() {
       {/* HEADER BAR */}
       <header className="w-full max-w-4xl bg-slate-800 rounded-2xl p-4 shadow-xl border border-slate-700 flex justify-between items-center mt-2">
         <div className="flex items-center gap-3">
-          <Zap className="text-amber-400 animate-pulse" size={32} />
+          {/* <Zap className="text-amber-400 animate-pulse" size={32} /> */}
           <div>
-            <h1 className="text-xl font-black uppercase tracking-wider bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">
+            <h1 className="text-xl font-black uppercase tracking-wider !text-white">
               Paraphrase Sprint
             </h1>
             <p className="text-xs text-slate-400 font-semibold tracking-wide">IELTS LEXICAL RESOURCE SPEEDRUN</p>
@@ -242,8 +242,8 @@ export default function ParaphraseSprint() {
             <Trophy className="mx-auto text-amber-500 mb-4" size={56} />
             <h2 className="text-3xl font-black text-indigo-700 mb-3">PARAPHRASE SPRINT</h2>
             <p className="max-w-2xl mx-auto text-slate-600 leading-relaxed">
-              Tang toc do part xa tim cum tu paraphrase nang cao theo tieu chi Lexical Resource IELTS.
-              please ve dich truoc doi thu AI!
+              Speedrun your paraphrasing skills in this IELTS-themed game! 
+              Compete against an AI opponent by selecting the best paraphrased option for each underlined phrase. The faster and more accurate you are, the better your score and band prediction will be.
             </p>
             <div className="max-w-xl mx-auto mt-6 p-5 rounded-xl bg-indigo-50 text-left text-sm text-slate-700 space-y-2">
               <p className="font-bold text-indigo-800">🏁 Rules:</p>
@@ -309,8 +309,8 @@ export default function ParaphraseSprint() {
               }`}>
                 <p className="font-bold">
                   {feedback === 'CORRECT'
-                    ? '✅ Excellent! Your car is speeding up.'
-                    : '❌ Incorrect! Your car is stopped.'}
+                    ? ' Excellent! Your car is speeding up.'
+                    : ' Incorrect! Your car is stopped.'}
                 </p>
                 <p className="text-sm">{currentQuestion.explanation}</p>
                 <button
@@ -344,7 +344,7 @@ export default function ParaphraseSprint() {
             </p>
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               <div className="rounded-xl bg-slate-100 p-4">
-                <span className="block text-sm text-slate-500">Do correct</span>
+                <span className="block text-sm text-slate-500">Correct percentage</span>
                 <strong className="text-2xl text-indigo-700">
                   {Math.round((score / QUESTIONS_DATABASE.length) * 100)}%
                 </strong>

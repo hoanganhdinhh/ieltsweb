@@ -81,7 +81,7 @@ export default function LinkerChainGame() {
     setIsChecke(true);
   };
 
-  // Chuyen Next question
+  // Next question or finish game
   const handleNext = () => {
     setIsChecked(false);
     setSelectedAnswers({});
@@ -93,7 +93,7 @@ export default function LinkerChainGame() {
     }
   };
 
-  // play lai tu dau
+  // Play again
   const handleRestart = () => {
     setCurrentIdx(0);
     setSelectedAnswers({});
