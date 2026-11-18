@@ -1,7 +1,19 @@
 import React from 'react';
+import { resetCookieConsentValue } from 'react-cookie-consent';
 
-export default function Footer() {
+export default function Footer({ onOpenCookieSettings } = {}) {
   const currentYear = new Date().getFullYear();
+  const COOKIE_NAME = 'myAwesomeCookieName';
+
+  const handleCookieSettings = () => {
+    if (typeof onOpenCookieSettings === 'function') {
+      onOpenCookieSettings();
+      return;
+    }
+
+    resetCookieConsentValue(COOKIE_NAME);
+    window.dispatchEvent(new CustomEvent('open-cookie-settings'));
+  };
 
   return (
     <footer className="bg-slate-900 text-slate-300 pt-12 pb-6 px-6 font-sans">
@@ -63,8 +75,14 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto mt-12 pt-6 border-t border-slate-800 text-center text-xs text-slate-500 flex flex-col sm:flex-row justify-between items-center gap-4">
         <p>&copy; {currentYear} Ielts Scoring AI Platform. All rights reserved.</p>
         <div className="flex space-x-6">
-          <a href="#" className="hover:text-slate-400">Terms of Service</a>
-          <a href="#" className="hover:text-slate-400">Cookie Settings</a>
+          <a href="/terms-of-service" className="hover:text-slate-400">Terms of Service</a>
+          <button
+            type="button"
+            className="border-0 bg-transparent p-0 text-inherit hover:text-slate-400"
+            onClick={handleCookieSettings}
+          >
+            Cookie Settings
+          </button>
         </div>
       </div>
     </footer>

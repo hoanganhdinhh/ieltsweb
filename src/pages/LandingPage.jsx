@@ -113,7 +113,7 @@ export default function LandingPage() {
       <section id="features" style={{...styles.section, ...styles.sectionBg}}>
         <div style={styles.container}>
           <div style={styles.sectionTitle}>
-            <h2 style={styles.sectionTitleH2}>Featured Features</h2>
+            <h2 style={styles.sectionTitleH2}>Features</h2>
             <p style={styles.sectionTitleP}>Everything you need to improve your IELTS writing and speaking skills</p>
           </div>
           <div className="grid-features" style={styles.gridFeatures}>

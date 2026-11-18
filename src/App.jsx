@@ -1,5 +1,5 @@
-import React, { useEffect } from 'react';
-import CookieConsent from "react-cookie-consent";
+import React, { useEffect, useState } from 'react';
+import CookieConsent, { resetCookieConsentValue } from "react-cookie-consent";
 import { BrowserRouter as Router, Routes, Route, Outlet } from 'react-router-dom';
 import './App.css'
 
@@ -53,23 +53,10 @@ import AdminListening from './pages/admin/AdminListening';
 import AdminManageChats from './pages/admin/AdminManageChats';
 import AdminSettings from './pages/admin/AdminSettings';
 
-
+//Route protection components
 import { AdminRoute } from './components/AdminRoute';
 import PremiumRoute from './components/PremiumRoute';
 import UpgradePage from './components/UpgradePage';
-
-
-// Layout chung cho area User sau khi sign in
-// const UserLayout = () => {
-//   return (
-//     <>
-//       <UserNavbar /> 
-//       <div className="main-content">
-//         <Outlet /> 
-//       </div>
-//     </>
-//   );
-// };
 
 // Layout chung cho area User sau khi sign in
 const UserLayout = () => {
@@ -84,12 +71,16 @@ const UserLayout = () => {
   );
 };
 
-// const Settings = () => <div style={{ padding: '24px' }}><h2>Giao dien Cai dat account</h2></div>;
+// const Settings = () => <div style={{ padding: '24px' }}><h2>Setting page</h2></div>;
 
 export default function App() {
+  const COOKIE_NAME = "myAwesomeCookieName";
+  const [bannerKey, setBannerKey] = useState(0);
+
    // Initialize tracking when the app loads
   useEffect(() => {
-    const hasConsented = document.cookie.includes('myAwesomeCookieName=true');
+    // const hasConsented = document.cookie.includes('myAwesomeCookieName=true');
+    const hasConsented = document.cookie.includes(`${COOKIE_NAME}=true`);
     // Hoặc dùng localStorage.getItem('cookie_consent') === 'accepted' nếu tự viết banner
     
     if (hasConsented) {
@@ -97,12 +88,29 @@ export default function App() {
     }
   }, []);
 
+  useEffect(() => {
+    const openCookieSettings = () => {
+      handleOpenCookieSettings();
+    };
+
+    window.addEventListener('open-cookie-settings', openCookieSettings);
+    return () => window.removeEventListener('open-cookie-settings', openCookieSettings);
+  }, []);
+
+  // Function to reset cookie consent and show the banner again
+  const handleOpenCookieSettings = () => {
+    // 1. Delete the cookie consent value to force the banner to reappear
+    resetCookieConsentValue(COOKIE_NAME);
+    // 2. Thay đổi key để banner hiện lại trên màn hình
+    setBannerKey(prevKey => prevKey + 1);
+  };
+
   return (
     <AuthProvider> {/* BAT BUOC PHAI BOC AUTH_PROVIDER O DAY */}
       <WritingHistoryProvider>
         <Router>
           <Routes>
-          {/* === NHOM 1: CAC TRANG not display NAVBAR === */}
+          {/* === Group 1: Pages not display NAVBAR === */}
           <Route path="/" element={<LandingPage />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<SignUp />} />
@@ -110,7 +118,7 @@ export default function App() {
           <Route path="/terms-of-service" element={<TermsOfService />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
 
-          {/* === NHOM 2:    (CO NAVBAR) === */}
+          {/* === Group 2:    (NAVBAR) === */}
           <Route element={<UserLayout />}>
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/writing" element={<IeltsWriting />} />
@@ -119,7 +127,7 @@ export default function App() {
             <Route path="/reading" element={<IeltsReading />} />
             <Route path="/listening" element={<IeltsListening />} />
             <Route path="/upgrade" element={<UpgradePage />} />
-            {/* MENU game */}
+            {/* MENU games */}
             <Route path="/games" element={<PremiumRoute><GameMenu /></PremiumRoute>} />
             
             {/* Integration of game Detail pages based on dynamic ID */}
@@ -166,26 +174,34 @@ export default function App() {
         </Router>
       </WritingHistoryProvider>
 
+      {/* Truyền hàm mở lại Cookie xuống Footer */}
+      {/* <Footer onOpenCookieSettings={handleOpenCookieSettings} /> */}
+
       {/* Thanh thông báo Cookie */}
       <CookieConsent
+        key={bannerKey} // Quan trọng: Giúp banner hiển thị lại khi bấm nút ở Footer
         location="bottom"
         buttonText="Accept"
         declineButtonText="Decline"
         enableDeclineButton
-        cookieName="myAwesomeCookieName"
+        // cookieName="myAwesomeCookieName"
+        cookieName={COOKIE_NAME}
         style={{ background: "#2B373B", fontSize: "14px" }}
         buttonStyle={{ background: "#4e503b", color: "#fff", fontSize: "13px", borderRadius: "5px" }}
         declineButtonStyle={{ background: "#c12a2a", color: "#fff", fontSize: "13px", borderRadius: "5px" }}
         expires={150} // Number of days until the cookie expires
         onAccept={() => {
-          // Chạy code kích hoạt Google Analytics, Pixel quảng cáo tại đây
+          startTracking();
           console.log("Người dùng đã đồng ý cookie!");
         }}
-        onDecline={() => {
+        onDecline={() => {// Nếu trước đó khách đã lỡ đồng ý mà giờ đổi sang từ chối, tải lại trang để ngắt script
+          if (window.gtag || window.fbq) {
+            window.location.reload();
+          }
           console.log("Người dùng đã từ chối cookie.");
         }}
       >
-        Trang web này sử dụng cookie để cải thiện trải nghiệm người dùng.{" "}
+        We use cookies to enhance your browsing experience and analyze our traffic. Read our{" "}
         <a href="/privacy-policy" style={{ color: "#f1d600" }}>
           Privacy Policy
         </a>
