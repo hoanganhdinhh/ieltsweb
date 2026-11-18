@@ -7,9 +7,9 @@ export default function Footer() {
     <footer className="bg-slate-900 text-slate-300 pt-12 pb-6 px-6 font-sans">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
         
-        {/* Cot 1: information thuong hieu */}
+        {/* Cot 1: Information about the brand */}
         <div className="space-y-4">
-          <h2 className="text-white text-xl font-bold tracking-wider">Ielts Scoring</h2>
+          <h2 className="text-white text-xl font-bold tracking-wider">Ielts Engine</h2>
           <p className="text-sm text-slate-400 leading-relaxed">
             Ielts Scoring is an AI-powered platform designed to help learners improve their IELTS skills through interactive games and challenges. Our mission is to make learning engaging, effective, and fun.
           </p>
@@ -40,7 +40,7 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Cot 4: sign up receive tin tuc (Newsletter) */}
+        {/* Signup for Newsletter */}
         <div className="space-y-4">
           <h3 className="text-white text-md font-semibold uppercase tracking-wider">Register for Updates</h3>
           <p className="text-sm text-slate-400">Register to stay updated with the latest news and offers.</p>
@@ -60,7 +60,7 @@ export default function Footer() {
 
       {/* Dong you permission o duoi cung */}
       <div className="max-w-7xl mx-auto mt-12 pt-6 border-t border-slate-800 text-center text-xs text-slate-500 flex flex-col sm:flex-row justify-between items-center gap-4">
-        <p>&copy; {currentYear} Ielts Scoring AI Platform. All rights reserve?.</p>
+        <p>&copy; {currentYear} Ielts Scoring AI Platform. All rights reserved.</p>
         <div className="flex space-x-6">
           <a href="#" className="hover:text-slate-400">Terms of Service</a>
           <a href="#" className="hover:text-slate-400">Cookie Settings</a>

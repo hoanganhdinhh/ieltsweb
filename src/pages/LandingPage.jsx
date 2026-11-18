@@ -49,7 +49,7 @@ export default function LandingPage() {
 
   return (
     <div style={styles.body}>
-      {/* KHAI BAO CAC CSS GLOBAL CHO ANIMATION & RESPONSIVE */}
+      {/* Define CSS GLOBAL CHO ANIMATION & RESPONSIVE */}
       <style>{`
         html { scroll-behavior: smooth; }
         .nav-item:hover { color: #087ea4 !important; }
@@ -64,7 +64,7 @@ export default function LandingPage() {
         }
       `}</style>
 
-      {/* 1. bar DIEU HUONG (HEADER) */}
+      {/* 1. NAVIGATION BAR (HEADER) */}
       <header style={styles.header}>
         <div style={styles.container}>
           <div style={styles.navbar}>
@@ -94,7 +94,7 @@ export default function LandingPage() {
         </div>
       </header>
 
-      {/* 2. KHOI GIOI THIEU CHINH (HERO SECTION) */}
+      {/* 2. Main Introduction (HERO SECTION) */}
       <section id="home" className="hero" style={styles.hero}>
         <div style={styles.container}>
           <span style={styles.heroBadge}>AI scoring</span>
@@ -109,7 +109,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 3. KHOI TINH NANG NOI BAT (FEATURES SECTION) */}
+      {/* 3. Main Features (FEATURES SECTION) */}
       <section id="features" style={{...styles.section, ...styles.sectionBg}}>
         <div style={styles.container}>
           <div style={styles.sectionTitle}>
@@ -136,7 +136,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 4. KHOI BANG GIA (PRICING SECTION) */}
+      {/* 4. Main Pricing (PRICING SECTION) */}
       <section id="pricing" style={styles.section}>
         <div style={styles.container}>
           <div style={styles.sectionTitle}>
@@ -145,7 +145,7 @@ export default function LandingPage() {
           </div>
           <div className="grid-pricing" style={styles.gridPricing}>
             
-            {/* plan Co you */}
+            {/* Plan Basic (Free) */}
             <div className="pricing-card" style={styles.pricingCard}>
               <div style={styles.pricingName}>Basic (Free)</div>
               <div style={styles.pricingPrice}>0d <span style={styles.pricingPriceSpan}>/ Month</span></div>
@@ -160,7 +160,7 @@ export default function LandingPage() {
               </Link>
             </div>
 
-            {/* plan Cao Cap (Khuyen correct) */}
+            {/* Plan Premium (Suggested) */}
             <div className="pricing-card" style={{...styles.pricingCard, ...styles.pricingCardPopular}}>
               <div style={styles.badgePopular}>Suggested</div>
               <div style={styles.pricingName}>Premium</div>
