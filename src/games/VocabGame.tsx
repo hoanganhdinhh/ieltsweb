@@ -1,4 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { db } from '../firebase';
+import { seedQuestions } from './datagames/VocabGame';
+import { collection, getDocs } from 'firebase/firestore';
 
 type VocabType = 'formal' | 'informal';
 
@@ -15,42 +18,44 @@ type Bubble = VocabWord & {
   size: number;
 };
 
-// list vocabulary IELTS Task 2 (Formal vs Informal)
-const VOCAB_BANK: VocabWord[] = [
-  { text: 'Therefore', type: 'formal' },
-  { text: 'Furthermore', type: 'formal' },
-  { text: 'Consequently', type: 'formal' },
-  { text: 'In addition', type: 'formal' },
-  { text: 'Moreover', type: 'formal' },
-  { text: 'However', type: 'formal' },
-  { text: 'Nonetheless', type: 'formal' },
-  { text: 'Substantial', type: 'formal' },
-  { text: 'Implement', type: 'formal' },
-  { text: 'Utilize', type: 'formal' },
-  { text: 'Like', type: 'informal' },
-  { text: 'So', type: 'informal' },
-  { text: 'But', type: 'informal' },
-  { text: 'Kids', type: 'informal' },
-  { text: 'Guys', type: 'informal' },
-  { text: 'Cop', type: 'informal' },
-  { text: 'Cool', type: 'informal' },
-  { text: 'Stuff', type: 'informal' },
-  { text: 'Gonna', type: 'informal' },
-  { text: 'Bad', type: 'informal' },
-];
-
 export default function VocabGame() {
+  const [vocabBank, setVocabBank] = useState<VocabWord[]>([]);
   const [score, setScore] = useState(0);
   const [lives, setLives] = useState(3);
   const [bubbles, setBubbles] = useState<Bubble[]>([]);
   const [gameOver, setGameOver] = useState(false);
   const [gameStarted, setGameStarted] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
   
   const gameAreaRef = useRef<HTMLDivElement | null>(null);
   const bubbleIdRef = useRef(0);
   const animationFrameRef = useRef<number | null>(null);
   const gameOverRef = useRef(false);
   const livesRef = useRef(3);
+
+  useEffect(() => {
+    const initGame = async () => {
+      try {
+        await seedQuestions();
+        const snapshot = await getDocs(collection(db, 'VocabGamequestions'));
+        const data = snapshot.docs
+          .map((item) => item.data())
+          .filter((item): item is VocabWord =>
+            typeof item.text === 'string' &&
+            (item.type === 'formal' || item.type === 'informal'),
+          );
+        setVocabBank(data);
+      } catch (error) {
+        console.error('Error loading Vocab Game questions from Firebase:', error);
+        setLoadError('Unable to load Vocab Game questions from Firebase.');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    initGame();
+  }, []);
 
   const loseLife = () => {
     const nextLives = Math.max(0, livesRef.current - 1);
@@ -65,6 +70,8 @@ export default function VocabGame() {
 
   // Start game
   const startGame = () => {
+    if (vocabBank.length === 0) return;
+
     setScore(0);
     setLives(3);
     livesRef.current = 3;
@@ -76,13 +83,13 @@ export default function VocabGame() {
 
   // Create new bubble every 1.2 seconds
   useEffect(() => {
-    if (!gameStarted || gameOver) return;
+    if (!gameStarted || gameOver || vocabBank.length === 0) return;
 
     const spawnInterval = setInterval(() => {
       if (!gameAreaRef.current) return;
       
       const width = gameAreaRef.current.offsetWidth;
-      const randomWord = VOCAB_BANK[Math.floor(Math.random() * VOCAB_BANK.length)];
+      const randomWord = vocabBank[Math.floor(Math.random() * vocabBank.length)];
       const size = 90 + Math.random() * 30;
 
       const newBubble = {
@@ -96,10 +103,10 @@ export default function VocabGame() {
       };
 
       setBubbles((prev) => [...prev, newBubble]);
-    }, 1200); // Cu 1.2 giay create 1 bong bong new
+    }, 1200); // create new bubble every 1.2 seconds
 
     return () => clearInterval(spawnInterval);
-  }, [gameStarted, gameOver]);
+  }, [gameStarted, gameOver, vocabBank]);
 
   // Vong lap game (Animation Loop de di chuyen bong bong di len)
   useEffect(() => {
@@ -158,10 +165,18 @@ export default function VocabGame() {
     setBubbles((prev) => prev.filter((b) => b.id !== id));
   };
 
+  if (loading) {
+    return <div className="min-h-screen bg-slate-900 text-white flex items-center justify-center p-6">Currently loading vocabulary from Firebase...</div>;
+  }
+
+  if (loadError || vocabBank.length === 0) {
+    return <div className="min-h-screen bg-slate-900 text-red-400 flex items-center justify-center p-6">{loadError || 'No vocabulary found in Firebase.'}</div>;
+  }
+
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-slate-900 text-white font-sans p-4">
-      <h1 className="text-3xl font-extrabold mb-2 text-cyan-400 tracking-wide uppercase">
-        🎈 Academic Vocab Pop
+      <h1 className="text-3xl font-extrabold mb-2 text-cyan-400 tracking-wide uppercase !text-white">
+         Academic Vocab Pop
       </h1>
       <p className="text-sm text-slate-400 mb-6 text-center max-w-md">
         Pop the bubbles with <span className="text-emerald-400 font-bold">Formal/Academic</span> words.
@@ -185,7 +200,7 @@ export default function VocabGame() {
             {gameOver ? (
               <>
                 <h2 className="text-4xl font-black text-rose-500 mb-2">Game Over</h2>
-                <p className="text-xl mb-6">Your score: <span className="text-yellow-400 font-bold">{score} score</span></p>
+                <p className="text-xl mb-6">Your score: <span className="text-yellow-400 font-bold">{score}</span></p>
               </>
             ) : (
               <h2 className="text-xl font-medium mb-6 text-slate-300">Ready to start the game?</h2>

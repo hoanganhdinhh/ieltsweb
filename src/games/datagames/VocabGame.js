@@ -1,8 +1,8 @@
 import { db } from "../../firebase";
-import { collection, addDoc, getDocs } from "firebase/firestore";
-import VocabGame from "../VocabGame";
+import { collection, doc, getDocs, setDoc } from "firebase/firestore";
+
 // list vocabulary IELTS Task 2 (Formal vs Informal)
-const VOCAB_BANK: VocabWord[] = [
+export const VOCAB_BANK = [
   { text: 'Therefore', type: 'formal' },
   { text: 'Furthermore', type: 'formal' },
   { text: 'Consequently', type: 'formal' },
@@ -28,11 +28,13 @@ const VOCAB_BANK: VocabWord[] = [
 export const seedQuestions = async () => {
   try {
     const querySnapshot = await getDocs(collection(db, "VocabGamequestions"));
-    if (!querySnapshot.empty) return; // If questions already exist, do not seed again
-    
-    for (const q of VocabWord) {
-      await addDoc(collection(db, "VocabGamequestions"), q);
-    }
+    if (!querySnapshot.empty) return;
+
+    await Promise.all(
+      VOCAB_BANK.map((word) =>
+        setDoc(doc(db, "VocabGamequestions", `${word.type}-${word.text}`.replace(/\s+/g, "-").toLowerCase()), word),
+      ),
+    );
     console.log("Successfully seeded Vocab Game questions to Firestore!");
   } catch (error) {
     console.error("Error seeding Vocab Game questions:", error);
