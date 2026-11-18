@@ -1,5 +1,5 @@
 import React from 'react';
-import './App.css'
+import CookieConsent from "react-cookie-consent";
 import { BrowserRouter as Router, Routes, Route, Outlet } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext'; //Manage authentication state
 import { WritingHistoryProvider } from './context/WritingHistoryContext';
@@ -7,6 +7,8 @@ import LandingPage from './pages/LandingPage';
 import Login from './pages/Login';
 import SignUp from './pages/Signup';
 import VerifyOTP from './pages/VerifyOTP';
+import PrivacyPolicy from './pages/PrivacyPolicy';
+import './App.css'
 
 //Client side pages
 import Dashboard from './pages/user/Dashboard';
@@ -49,11 +51,9 @@ import AdminManageChats from './pages/admin/AdminManageChats';
 import AdminSettings from './pages/admin/AdminSettings';
 
 
-
 import { AdminRoute } from './components/AdminRoute';
 import PremiumRoute from './components/PremiumRoute';
 import UpgradePage from './components/UpgradePage';
-
 
 
 // Layout chung cho area User sau khi sign in
@@ -81,12 +81,7 @@ const UserLayout = () => {
   );
 };
 
-
-// const IeltsWriting = () => <div style={{ padding: '24px' }}><h2>✍ Giao dien IELTS Writing</h2></div>;
-// const IeltsSpeaking = () => <div style={{ padding: '24px' }}><h2>🗣 Giao dien IELTS Speaking</h2></div>;
-// const Games = () => <div style={{ padding: '24px' }}><h2> Games</h2></div>;
-
-// const Settings = () => <div style={{ padding: '24px' }}><h2>⚙ Giao dien Cai dat account</h2></div>;
+// const Settings = () => <div style={{ padding: '24px' }}><h2>Giao dien Cai dat account</h2></div>;
 
 export default function App() {
   return (
@@ -99,6 +94,7 @@ export default function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<SignUp />} />
           <Route path="/verify-otp" element={<VerifyOTP />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
 
           {/* === NHOM 2: CAC TRANG DANH CHO USER (CO NAVBAR) === */}
           <Route element={<UserLayout />}>
@@ -155,6 +151,31 @@ export default function App() {
           </Routes>
         </Router>
       </WritingHistoryProvider>
+
+      {/* Thanh thông báo Cookie */}
+      <CookieConsent
+        location="bottom"
+        buttonText="Accept"
+        declineButtonText="Decline"
+        enableDeclineButton
+        cookieName="myAwesomeCookieName"
+        style={{ background: "#2B373B", fontSize: "14px" }}
+        buttonStyle={{ background: "#4e503b", color: "#fff", fontSize: "13px", borderRadius: "5px" }}
+        declineButtonStyle={{ background: "#c12a2a", color: "#fff", fontSize: "13px", borderRadius: "5px" }}
+        expires={150} // Number of days until the cookie expires
+        onAccept={() => {
+          // Chạy code kích hoạt Google Analytics, Pixel quảng cáo tại đây
+          console.log("Người dùng đã đồng ý cookie!");
+        }}
+        onDecline={() => {
+          console.log("Người dùng đã từ chối cookie.");
+        }}
+      >
+        Trang web này sử dụng cookie để cải thiện trải nghiệm người dùng.{" "}
+        <a href="/privacy-policy" style={{ color: "#f1d600" }}>
+          Privacy Policy
+        </a>
+      </CookieConsent>
     </AuthProvider>
   );
 }
