@@ -1,5 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Trophy, Car, Zap, RefreshCw, XCircle, Clock } from 'lucide-react';
+import { Trophy, Car, RefreshCw, XCircle, Clock } from 'lucide-react';
+import { db } from '../firebase';
+import { seedQuestions } from './datagames/ParaphraseSprint';
+import { collection, getDocs } from 'firebase/firestore';
 
 // Khai bao kieu data cho Lua select
 interface Option {
@@ -20,60 +23,8 @@ interface Question {
 // Khai bao cac status cua game bang Type
 type GameState = 'START' | 'PLAYING' | 'FINISHED';
 
-// bank question question mau IELTS (Task 1 & Task 2)
-const QUESTIONS_DATABASE: Question[] = [
-  {
-    id: 1,
-    sentence: "The chart shows the number of people who visited New York between 2010 and 2020.",
-    underlined: "shows the number of people who visited",
-    options: [
-      { text: "illustrates the influx of travellers to", isCorrect: true, band: "7.5+" },
-      { text: "displays many persons go to", isCorrect: false, band: "5.5" },
-      { text: "reveals the figures of human visiting", isCorrect: false, band: "6.0" },
-      { text: "maps out the quantity of people arriving", isCorrect: false, band: "6.5" }
-    ],
-    explanation: "'Illustrates the influx of travellers to' is an advanced structure that serves as a sophisticated replacement for phrases indicating the number of visitors."
-  },
-  {
-    id: 2,
-    sentence: "Fossil fuels are running out, so we need to find alternative energy sources.",
-    underlined: "are running out",
-    options: [
-      { text: "are becoming missing", isCorrect: false, band: "5.0" },
-      { text: "are being depleted rapidly", isCorrect: true, band: "7.5+" },
-      { text: "are finishing their amounts", isCorrect: false, band: "5.5" },
-      { text: "go down to zero", isCorrect: false, band: "4.5" }
-    ],
-    explanation: "'Depleted' is a high-scoring academic vocabulary item for Task 2 compared to everyday phrasal verbs like 'run out'."
-  },
-  {
-    id: 3,
-    sentence: "The consumption of fast food increased sharply over the period.",
-    underlined: "increased sharply",
-    options: [
-      { text: "went up highly", isCorrect: false, band: "5.5" },
-      { text: "saw a dramatic growth", isCorrect: true, band: "7.0" },
-      { text: "experienced a small rise", isCorrect: false, band: "6.0" },
-      { text: "climbed step by step", isCorrect: false, band: "5.5" }
-    ],
-    explanation: "Transforming a [Verb + Adverb] structure into a [Verb + Adjective + Noun] phrase ('saw a dramatic growth') is a classic paraphrasing technique in Task 1."
-  },
-  {
-    id: 4,
-    sentence: "Governments should solve the problem of environmental pollution immediately.",
-    underlined: "solve the problem of",
-    options: [
-      { text: "take care of the things about", isCorrect: false, band: "5.0" },
-      { text: "clear the troubles of", isCorrect: false, band: "5.5" },
-      { text: "adopt immediate measures to address", isCorrect: true, band: "8.0" },
-      { text: "do something with", isCorrect: false, band: "4.5" }
-    ],
-    explanation: "'Adopt immediate measures to address' elevates argumentative writing by upgrading a simple verb into a formal academic collocation."
-  }
-];
-
-
 export default function ParaphraseSprint() {
+  const [questions, setQuestions] = useState<Question[]>([]);
   const [gameState, setGameState] = useState<GameState>('START');
   const [currentIdx, setCurrentIdx] = useState<number>(0);
   const [score, setScore] = useState<number>(0);
@@ -82,9 +33,31 @@ export default function ParaphraseSprint() {
   const [timeLeft, setTimeLeft] = useState<number>(15);            
   const [selectedAnswer, setSelectedAnswer] = useState<Option | null>(null);
   const [feedback, setFeedback] = useState<'CORRECT' | 'WRONG' | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
 
-  const currentQuestion: Question = QUESTIONS_DATABASE[currentIdx];
+  const currentQuestion: Question | undefined = questions[currentIdx];
   const timerRef = useRef<NodeJS.Timeout | number | null>(null);
+
+  useEffect(() => {
+    const initGame = async () => {
+      try {
+        await seedQuestions();
+        const snapshot = await getDocs(collection(db, 'ParaphraseSprintGame'));
+        const data = snapshot.docs
+          .map((question) => ({ id: Number(question.data().id), ...question.data() } as Question))
+          .sort((first, second) => first.id - second.id);
+        setQuestions(data);
+      } catch (error) {
+        console.error('Error loading Paraphrase Sprint questions from Firebase:', error);
+        setLoadError('Unable to load Paraphrase Sprint questions from Firebase.');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    initGame();
+  }, []);
 
   const startGame = () => {
     setGameState('PLAYING');
@@ -146,7 +119,7 @@ export default function ParaphraseSprint() {
   };
 
   const nextQuestion = () => {
-    if (currentIdx + 1 < QUESTIONS_DATABASE.length) {
+    if (currentIdx + 1 < questions.length) {
       setCurrentIdx((prev) => prev + 1);
       resetQuestionState(15);
     } else {
@@ -173,6 +146,14 @@ export default function ParaphraseSprint() {
     );
   };
 
+  if (loading) {
+    return <div className="min-h-screen bg-slate-900 text-white flex items-center justify-center p-4">Currently loading questions from Firebase...</div>;
+  }
+
+  if (loadError || !currentQuestion) {
+    return <div className="min-h-screen bg-slate-900 text-red-400 flex items-center justify-center p-4">{loadError || 'No Paraphrase Sprint questions found in Firebase.'}</div>;
+  }
+
   return (
     <div className="min-h-screen bg-slate-900 text-white font-sans flex flex-col items-center justify-between p-4">
       
@@ -195,7 +176,7 @@ export default function ParaphraseSprint() {
             </div>
             <div className="text-right">
               <span className="text-xs uppercase text-slate-400 block font-bold">Question Progress</span>
-              <span className="text-sm font-black text-indigo-400">{currentIdx + 1} / {QUESTIONS_DATABASE.length}</span>
+              <span className="text-sm font-black text-indigo-400">{currentIdx + 1} / {questions.length}</span>
             </div>
           </div>
         )}
@@ -317,9 +298,9 @@ export default function ParaphraseSprint() {
                   onClick={nextQuestion}
                   className="self-end rounded-lg bg-white/10 px-4 py-2 font-bold transition hover:bg-white/20"
                 >
-                  {currentIdx + 1 === QUESTIONS_DATABASE.length
+                  {currentIdx + 1 === questions.length
                     ? 'View result'
-                    : 'Continue →'}
+                    : 'Continue'}
                 </button>
               </div>
             )}
@@ -346,7 +327,7 @@ export default function ParaphraseSprint() {
               <div className="rounded-xl bg-slate-100 p-4">
                 <span className="block text-sm text-slate-500">Correct percentage</span>
                 <strong className="text-2xl text-indigo-700">
-                  {Math.round((score / QUESTIONS_DATABASE.length) * 100)}%
+                  {Math.round((score / questions.length) * 100)}%
                 </strong>
               </div>
               <div className="rounded-xl bg-slate-100 p-4">
