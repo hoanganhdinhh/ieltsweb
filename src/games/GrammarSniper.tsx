@@ -132,7 +132,7 @@ export default function GrammarSniper() {
       // you trung goal error incorrect
       setScore(prev => prev + 100);
       setShotWords(prev => ({ ...prev, [word.id]: 'correct' }));
-      setExplanation(`🎯 correct! error: ${word.errorType} -> edit lai bar: "${word.correctText}"`);
+      setExplanation(`🎯 Correct! Error: ${word.errorType} -> Edit: "${word.correctText}"`);
       if (correctShotsCount + 1 === totalErrorsInSentence) {
         if (currentLevel + 1 < questions.length) {
           setExplanation("Congratulations! You have fixed all the errors in this sentence.");
@@ -202,6 +202,9 @@ export default function GrammarSniper() {
           >
             {currentSentence.map((word) => {
               let btnStyle = "text-3xl font-medium px-2 py-1 rounded transition-all transform hover:scale-110 ";
+              const displayText = shotWords[word.id] === 'correct' && word.isWrong
+                ? word.correctText
+                : word.text;
               if (shotWords[word.id] === 'correct') {
                 btnStyle += "bg-green-600 text-white line-through border border-green-400 shadow-lg shadow-green-500/50";
               } else if (shotWords[word.id] === 'wrong') {
@@ -217,7 +220,7 @@ export default function GrammarSniper() {
                   disabled={Boolean(shotWords[word.id])}
                   className={btnStyle}
                 >
-                  {shotWords[word.id] === 'correct' ? word.correctText : word.text}
+                  {displayText}
                 </button>
               );
             })}
@@ -228,7 +231,7 @@ export default function GrammarSniper() {
         {gameOver && (
           <div className="absolute inset-0 bg-black/80 flex flex-col items-center justify-center gap-4 animate-fade-in">
             <h2 className="text-4xl font-extrabold text-red-500 tracking-wide">MISSION FAILED (Out of lives)</h2>
-            <p className="text-gray-400">correct nan please, cac error chia verb va Article can practice ky hon!</p>
+            <p className="text-gray-400">Correct errors in verbs and articles to improve your grammar skills!</p>
             <button onClick={restartGame} className="px-6 py-3 bg-amber-500 text-black font-bold rounded-lg hover:bg-amber-400 transition">Play Again</button>
           </div>
         )}
@@ -236,7 +239,7 @@ export default function GrammarSniper() {
         {/* screen game Win */}
         {gameWin && (
           <div className="absolute inset-0 bg-black/80 flex flex-col items-center justify-center gap-4 animate-fade-in">
-            <h2 className="text-4xl font-extrabold text-green-400 tracking-wide">🏆 EXCELLENT SNIPER!</h2>
+            <h2 className="text-4xl font-extrabold text-green-400 tracking-wide">EXCELLENT SNIPER!</h2>
             <p className="text-gray-300 text-lg">You have successfully fixed all the grammar errors!</p>
             <p className="text-amber-400 text-2xl font-bold font-mono">Total score: {score}</p>
             <button onClick={restartGame} className="px-6 py-3 bg-green-500 text-black font-bold rounded-lg hover:bg-green-400 transition">Play Again</button>
