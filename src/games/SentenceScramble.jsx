@@ -1,30 +1,10 @@
 import React, { useState, useEffect } from 'react';
+import { db } from '../firebase';
+import { seedQuestions } from './datagames/SentenceScramble';
+import { collection, getDocs } from 'firebase/firestore';
 import { DragDropContext, Droppable, Draggable } from '@hello-pangea/dnd';
 import { CheckCircle, AlertCircle, RefreshCw, Award } from 'lucide-react';
 import confetti from 'canvas-confetti';
-
-// 1. Kho data question phuc IELTS nang cao
-const IELTS_SENTENCES = [
-  {
-    id: 1,
-    type: "Inversion",
-    correctOrder: ["Not only", "did the government", "implement stricter laws,", "but they also", "invested heavily in", "renewable energy sources."],
-    explanation: "Combining an inversion structure with parallel structure effectively boosts your Grammatical Range score in IELTS Writing Task 2."
-  },
-  {
-    id: 2,
-    type: "Conditional Type 3",
-    correctOrder: ["Had the local council", "allocated more funds", "to public infrastructure,", "the traffic congestion", "would have been", "mitigated significantly."],
-    explanation: "Inverting a third conditional sentence (Had + S + V3) demonstrates sharp hypothetical reasoning."
-  },
-  {
-    id: 3,
-    type: "Complex Relative Clause",
-    correctOrder: ["Rapid urbanization,", "which is driven by", "economic opportunities,", "poses a severe threat", "to the natural habitats", "surrounding major cities."],
-    explanation: "Using a non-defining relative clause to seamlessly embed additional explanatory information."
-  }
-];
-
 
 // Ham tron random mang
 const shuffleArray = (array) => {
@@ -32,23 +12,47 @@ const shuffleArray = (array) => {
 };
 
 export default function SentenceScramble() {
+  const [questions, setQuestions] = useState([]);
   const [currentLevel, setCurrentLevel] = useState(0);
   const [wordsPool, setWordsPool] = useState([]); // Manh ghep not yet select
   const [selectedWords, setSelectedWords] = useState([]); // Manh ghep da xep
   const [gameStatus, setGameStatus] = useState('playing'); // playing, correct, incorrect
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
 
-  const sentenceData = IELTS_SENTENCES[currentLevel];
+  const sentenceData = questions[currentLevel];
 
-  // Khoi create man play new
-  useEffect(() => {
-    initLevel();
-  }, [currentLevel]);
+  const initializeLevel = (question) => {
+    if (!question) return;
 
-  const initLevel = () => {
-    setWordsPool(shuffleArray(IELTS_SENTENCES[currentLevel].correctOrder));
+    setWordsPool(shuffleArray(question.correctOrder));
     setSelectedWords([]);
     setGameStatus('playing');
   };
+
+  useEffect(() => {
+    const initGame = async () => {
+      try {
+        await seedQuestions();
+        const querySnapshot = await getDocs(collection(db, 'SentenceScrambleGame'));
+        const data = querySnapshot.docs
+          .map((question) => ({ id: question.id, ...question.data() }))
+          .sort((first, second) => Number(first.id) - Number(second.id));
+
+        setQuestions(data);
+        initializeLevel(data[0]);
+      } catch (err) {
+        console.error('Error loading Sentence Scramble questions from Firebase:', err);
+        setLoadError('Unable to load Sentence Scramble questions from Firebase.');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    initGame();
+  }, []);
+
+  const initLevel = () => initializeLevel(sentenceData);
 
   // Xu ly su kien khi end keo tha
   const onDragEnd = (result) => {
@@ -95,13 +99,28 @@ export default function SentenceScramble() {
   };
 
   const nextLevel = () => {
-    if (currentLevel < IELTS_SENTENCES.length - 1) {
-      setCurrentLevel(prev => prev + 1);
+    if (currentLevel < questions.length - 1) {
+      const nextIndex = currentLevel + 1;
+      setCurrentLevel(nextIndex);
+      initializeLevel(questions[nextIndex]);
     } else {
       alert("Chuc mung you da hoan bar tat ca cac question phuc!");
       setCurrentLevel(0);
+      initializeLevel(questions[0]);
     }
   };
+
+  if (loading) {
+    return <div className="max-w-4xl mx-auto p-6 text-center font-semibold">Loading questions from Firebase...</div>;
+  }
+
+  if (loadError || !sentenceData) {
+    return (
+      <div className="max-w-4xl mx-auto p-6 text-center text-red-600">
+        {loadError || 'No Sentence Scramble questions found in Firebase.'}
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-4xl mx-auto p-6 bg-slate-50 rounded-xl shadow-md min-h-[500px] flex flex-col justify-between font-sans">
@@ -111,7 +130,7 @@ export default function SentenceScramble() {
           <span className="bg-blue-100 text-blue-800 text-sm font-semibold px-3 py-1 rounded-full">
             Currently question: {sentenceData.type}
           </span>
-          <span className="text-gray-600 font-medium">Level: {currentLevel + 1}/{IELTS_SENTENCES.length}</span>
+          <span className="text-gray-600 font-medium">Level: {currentLevel + 1}/{questions.length}</span>
         </div>
         <h2 className="text-xl font-bold text-slate-800 mb-6">
           Make the correct sentence by dragging and dropping the words in the right order.
@@ -157,7 +176,7 @@ export default function SentenceScramble() {
 
         {/* KHO MANH GHEP (Vung Lua select) */}
         <div className="mb-6">
-          <p className="text-sm text-gray-500 mb-2 font-medium">Cac manh ghep bi xao tron:</p>
+          <p className="text-sm text-gray-500 mb-2 font-medium">The pieces are jumbled up:</p>
           <Droppable droppableId="pool" direction="horizontal">
             {(provided, snapshot) => (
               <div
@@ -171,9 +190,9 @@ export default function SentenceScramble() {
                   <Draggable key={`pool-${word}-${index}`} draggableId={`pool-${word}-${index}`} index={index}>
                     {(provided) => (
                       <div
-                        ref={provide?.innerRef}
-                        {...provide?.draggableProps}
-                        {...provide?.dragHandleProps}
+                        ref={provided.innerRef}
+                        {...provided.draggableProps}
+                        {...provided.dragHandleProps}
                         className="bg-white text-gray-800 border border-gray-300 px-3 py-2 rounded shadow-sm text-sm font-medium cursor-grab hover:bg-gray-50"
                       >
                         {word}
@@ -181,7 +200,7 @@ export default function SentenceScramble() {
                     )}
                   </Draggable>
                 ))}
-                {provide?.placeholder}
+                {provided.placeholder}
               </div>
             )}
           </Droppable>

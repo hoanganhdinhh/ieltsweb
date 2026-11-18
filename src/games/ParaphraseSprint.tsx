@@ -194,7 +194,7 @@ export default function ParaphraseSprint() {
               <span className="font-mono text-lg font-bold w-6 text-center">{timeLeft}s</span>
             </div>
             <div className="text-right">
-              <span className="text-xs uppercase text-slate-400 block font-bold">Tien do question</span>
+              <span className="text-xs uppercase text-slate-400 block font-bold">Question Progress</span>
               <span className="text-sm font-black text-indigo-400">{currentIdx + 1} / {QUESTIONS_DATABASE.length}</span>
             </div>
           </div>
@@ -240,22 +240,22 @@ export default function ParaphraseSprint() {
         {gameState === 'START' && (
           <section className="bg-white rounded-2xl p-8 text-slate-800 shadow-2xl text-center">
             <Trophy className="mx-auto text-amber-500 mb-4" size={56} />
-            <h2 className="text-3xl font-black text-indigo-700 mb-3">DUA XE DOI CHU</h2>
+            <h2 className="text-3xl font-black text-indigo-700 mb-3">PARAPHRASE SPRINT</h2>
             <p className="max-w-2xl mx-auto text-slate-600 leading-relaxed">
               Tang toc do part xa tim cum tu paraphrase nang cao theo tieu chi Lexical Resource IELTS.
               please ve dich truoc doi thu AI!
             </p>
             <div className="max-w-xl mx-auto mt-6 p-5 rounded-xl bg-indigo-50 text-left text-sm text-slate-700 space-y-2">
-              <p className="font-bold text-indigo-800">🏁 Luat dua duong pho learn thuat:</p>
-              <p>• Co 15 giay suy nghi cho new cum tu gach chan.</p>
-              <p>• select correct cum tu co band score cao nhat de xe tang toc.</p>
-              <p>• select incorrect hoac TIME'S UP, xe you se bi khung lai va doi thu vuot mat.</p>
+              <p className="font-bold text-indigo-800">🏁 Rules:</p>
+              <p>• You have 15 seconds to think about the underlined phrase.</p>
+              <p>• Select correct option to increase your speed.</p>
+              <p>• If you select incorrect option or TIME'S UP, your car will be stopped and your rival will overtake you.</p>
             </div>
             <button
               onClick={startGame}
               className="mt-8 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-8 py-3 font-bold text-white shadow-lg transition hover:bg-indigo-500"
             >
-              <Car size={22} /> receive ga xuat phat!
+              <Car size={22} /> Start!
             </button>
           </section>
         )}
@@ -309,8 +309,8 @@ export default function ParaphraseSprint() {
               }`}>
                 <p className="font-bold">
                   {feedback === 'CORRECT'
-                    ? '✅ Tuyet voi! Xe you da tang toc.'
-                    : '❌ incorrect lam chien thuat! Xe your bi khung lai.'}
+                    ? '✅ Excellent! Your car is speeding up.'
+                    : '❌ Incorrect! Your car is stopped.'}
                 </p>
                 <p className="text-sm">{currentQuestion.explanation}</p>
                 <button

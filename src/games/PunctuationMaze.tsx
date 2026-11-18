@@ -151,7 +151,7 @@ export default function PunctuationMaze() {
             </button>
           </div>
         ) : (
-          /* screen play game */
+          /* Screen play game */
           <div className="p-6 space-y-6">
             
             {/* Chuong ngai vat question question */}

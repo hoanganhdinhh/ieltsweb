@@ -189,9 +189,9 @@ export default function GrammarSniper() {
         {/* screen game Over */}
         {gameOver && (
           <div className="absolute inset-0 bg-black/80 flex flex-col items-center justify-center gap-4 animate-fade-in">
-            <h2 className="text-4xl font-extrabold text-red-500 tracking-wide">MISSION FAILED (Het mang)</h2>
+            <h2 className="text-4xl font-extrabold text-red-500 tracking-wide">MISSION FAILED (Out of lives)</h2>
             <p className="text-gray-400">correct nan please, cac error chia verb va Article can practice ky hon!</p>
-            <button onClick={restartGame} className="px-6 py-3 bg-amber-500 text-black font-bold rounded-lg hover:bg-amber-400 transition">you Lai Tran new</button>
+            <button onClick={restartGame} className="px-6 py-3 bg-amber-500 text-black font-bold rounded-lg hover:bg-amber-400 transition">Play Again</button>
           </div>
         )}
 
@@ -199,9 +199,9 @@ export default function GrammarSniper() {
         {gameWin && (
           <div className="absolute inset-0 bg-black/80 flex flex-col items-center justify-center gap-4 animate-fade-in">
             <h2 className="text-4xl font-extrabold text-green-400 tracking-wide">🏆 EXCELLENT SNIPER!</h2>
-            <p className="text-gray-300 text-lg">you da tieu diet toan bo error ngu phap kinh dien!</p>
-            <p className="text-amber-400 text-2xl font-bold font-mono">total score: {score}</p>
-            <button onClick={restartGame} className="px-6 py-3 bg-green-500 text-black font-bold rounded-lg hover:bg-green-400 transition">play Lai</button>
+            <p className="text-gray-300 text-lg">You have successfully fixed all the grammar errors!</p>
+            <p className="text-amber-400 text-2xl font-bold font-mono">Total score: {score}</p>
+            <button onClick={restartGame} className="px-6 py-3 bg-green-500 text-black font-bold rounded-lg hover:bg-green-400 transition">Play Again</button>
           </div>
         )}
       </div>
