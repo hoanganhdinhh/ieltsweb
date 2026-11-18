@@ -1,4 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { db } from '../firebase';
+import { seedQuestions } from './datagames/PunctuationMaze';
+import { collection, getDocs } from 'firebase/firestore';
 
 type QuestionOption = {
   id: string;
@@ -15,52 +18,35 @@ type Question = {
   skill_tip: string;
 };
 
-// data questions for the Punctuation Maze game
-const questionsData: Question[] = [
-  {
-    id: 1,
-    sentence_runon: "The government increased taxes on sugary drinks consumer behavior did not change immediately.",
-    options: [
-      { id: 'A', text: ", but", correct: true, explanation: "Use a comma + coordinating conjunction ('but') to connect two contrasting independent clauses." },
-      { id: 'B', text: ";", correct: true, explanation: "Use a semicolon to join two closely related independent clauses without a conjunction." },
-      { id: 'C', text: ".", correct: true, explanation: "Separating them into two complete simple sentences is the clearest way to fix a run-on sentence." },
-      { id: 'D', text: ", hence", correct: false, explanation: "'Hence' is a conjunctive adverb and cannot follow a comma to join two independent clauses (Comma Splice error)." }
-    ],
-    target_blank: "drinks [ ... ] consumer",
-    skill_tip: "In IELTS Writing, avoid using only a comma to join two independent clauses without a coordinating conjunction (and, but, so, yet...)."
-  },
-  {
-    id: 2,
-    sentence_runon: "Online learning offers flexibility students often lack the self-discipline required to succeed.",
-    options: [
-      { id: 'A', text: ", however,", correct: false, explanation: "'However' cannot be preceded by a comma to join two independent clauses. You must use a period or a semicolon." },
-      { id: 'B', text: "; however,", correct: true, explanation: "Correct structure! A semicolon separates the two clauses, and 'however' is followed by a comma to show contrast." },
-      { id: 'C', text: ". However,", correct: true, explanation: "Splitting into two separate sentences with 'However' starting the second sentence is a formal, high-scoring approach in IELTS." },
-      { id: 'D', text: ", but", correct: true, explanation: "Properly uses a comma and the coordinating conjunction 'but' to connect two independent clauses." }
-    ],
-    target_blank: "flexibility [ ... ] students",
-    skill_tip: "Conjunctive adverbs like 'however', 'therefore', and 'furthermore' require a semicolon before them or must start a new sentence to avoid punctuation errors."
-  },
-  {
-    id: 3,
-    sentence_runon: "Automation reduces production costs it also eliminates many entry-level jobs.",
-    options: [
-      { id: 'A', text: ";", correct: true, explanation: "Since the two clauses are balanced and complementary in meaning, using a semicolon is a strong, advanced choice." },
-      { id: 'B', text: ", and it", correct: true, explanation: "Uses a comma + coordinating conjunction to add supplementary information." },
-      { id: 'C', text: ",", correct: false, explanation: "Using only a comma between two independent clauses creates a serious Comma Splice error in IELTS." },
-      { id: 'D', text: ". In addition, it", correct: true, explanation: "Separates the sentences and uses a conjunctive adverb to introduce the next idea." }
-    ],
-    target_blank: "costs [ ... ] it",
-    skill_tip: "To achieve Band 7.0+ in Grammatical Range, use semicolons (;) flexibly for sentences with cause-and-effect or parallel relationships."
-  }
-];
-
 export default function PunctuationMaze() {
+  const [questionsData, setQuestionsData] = useState<Question[]>([]);
   const [currentLevel, setCurrentLevel] = useState(0);
   const [score, setScore] = useState(0);
   const [selectedOption, setSelectedOption] = useState<QuestionOption | null>(null);
   const [isAnswered, setIsAnswered] = useState(false);
   const [gameComplete, setGameComplete] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
+
+  useEffect(() => {
+    const initGame = async () => {
+      try {
+        await seedQuestions();
+        const snapshot = await getDocs(collection(db, 'PunctuationMazeGame'));
+        const data = snapshot.docs
+          .map((question) => ({ id: Number(question.data().id), ...question.data() } as Question))
+          .sort((first, second) => first.id - second.id);
+        setQuestionsData(data);
+      } catch (error) {
+        console.error('Error loading Punctuation Maze questions from Firebase:', error);
+        setLoadError('Unable to load Punctuation Maze questions from Firebase.');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    initGame();
+  }, []);
 
   const currentQuestion = questionsData[currentLevel];
 
@@ -92,7 +78,17 @@ export default function PunctuationMaze() {
   };
 
   // Tinh toan part tram tien trinh receive vat vuot me cung
-  const progressPercentage = ((currentLevel) / questionsData.length) * 100;
+  const progressPercentage = questionsData.length > 0
+    ? (currentLevel / questionsData.length) * 100
+    : 0;
+
+  if (loading) {
+    return <div className="min-h-screen bg-slate-900 text-white flex items-center justify-center p-6">Currently loading questions from Firebase...</div>;
+  }
+
+  if (loadError || questionsData.length === 0) {
+    return <div className="min-h-screen bg-slate-900 text-red-400 flex items-center justify-center p-6">{loadError || 'No Punctuation Maze questions found in Firebase.'}</div>;
+  }
 
   return (
     <div className="min-h-screen bg-slate-900 text-white font-sans flex flex-col items-center justify-center p-4">
@@ -101,12 +97,12 @@ export default function PunctuationMaze() {
         {/* Header game */}
         <div className="bg-gradient-to-r from-indigo-600 to-purple-600 p-6 flex justify-between items-center">
           <div>
-            <h1 className="text-2xl font-bold tracking-wide">🧩 PUNCTUATION MAZE</h1>
+            <h1 className="text-2xl font-bold tracking-wide !text-white"> PUNCTUATION MAZE</h1>
             <p className="text-xs text-indigo-200 mt-1">Master IELTS Grammar: Fix the Run-on Sentences</p>
           </div>
           <div className="text-right">
             <span className="bg-slate-900/50 px-3 py-1.5 rounded-full font-mono text-sm font-bold text-yellow-400">
-              Score: {score} XP
+              Score: {score}
             </span>
           </div>
         </div>
@@ -198,13 +194,13 @@ export default function PunctuationMaze() {
               })}
             </div>
 
-            {/* explanation chi tiet & Tieu chuan cham score IELTS */}
+            {/* Detailed Explanation & IELTS Scoring Criteria */}
             {isAnswered && (
               <div className={`p-4 rounded-xl border animate-fadeIn transition-all duration-300 ${
                 selectedOption?.correct ? 'bg-emerald-950/40 border-emerald-800/60' : 'bg-red-950/40 border-red-800/60'
               }`}>
                 <div className="flex items-center space-x-2 font-bold mb-1">
-                  {selectedOption?.correct ? '✅ Vuot chuong ngai vat successful!' : '❌ Gap ngo cut (error ngu phap!)'}
+                  {selectedOption?.correct ? '✅ Successfully overcame the obstacle!' : '❌ Encountered a syntax error!'}
                 </div>
                 <p className="text-sm text-slate-300">{selectedOption?.explanation}</p>
                 <p className="mt-3 text-sm text-indigo-300">
@@ -219,7 +215,7 @@ export default function PunctuationMaze() {
                 onClick={handleNext}
                 className="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 px-6 rounded-xl transition duration-200 shadow-lg"
               >
-                {currentLevel === questionsData.length - 1 ? 'View result' : 'Continue'} ➔
+                {currentLevel === questionsData.length - 1 ? 'View result' : 'Continue'}
               </button>
             )}
           </div>
