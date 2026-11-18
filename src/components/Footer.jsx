@@ -73,7 +73,7 @@ export default function Footer({ onOpenCookieSettings } = {}) {
 
       {/* Bottom bar */}
       <div className="max-w-7xl mx-auto mt-12 pt-6 border-t border-slate-800 text-center text-xs text-slate-500 flex flex-col sm:flex-row justify-between items-center gap-4">
-        <p>&copy; {currentYear} Ielts Scoring AI Platform. All rights reserved.</p>
+        <p>&copy; {currentYear} Ielts Engine Platform. All rights reserved.</p>
         <div className="flex space-x-6">
           <a href="/terms-of-service" className="hover:text-slate-400">Terms of Service</a>
           <button

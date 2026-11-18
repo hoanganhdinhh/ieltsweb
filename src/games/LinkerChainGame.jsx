@@ -1,61 +1,39 @@
-import React, { useState } from 'react';
-
-const QUESTIONS_BANK = [
-  {
-    id: 1,
-    topic: "Technology in Education",
-    sentences: [
-      "Online learning platforms offer students unprecedented flexibility in terms of schedule and location.",
-      "_______, they can study at their own pace and balance their personal commitments.",
-      "_______, the lack of face-to-face interaction can sometimes lead to feelings of isolation and a drop in motivation."
-    ],
-    options: ["Furthermore", "However", "Consequently"],
-    correctAnswers: ["Furthermore", "However"], // Answers in order from top to bottom
-    explanations: [
-      "Adds another similar benefit to the previous sentence (flexibility -> study at their own pace).",
-      "Introduces a contrasting clause, shifting to the drawbacks of online learning."
-    ]
-  },
-  {
-    id: 2,
-    topic: "Environmental Science",
-    sentences: [
-      "Global temperatures are rising at an alarming rate due to greenhouse gas emissions.",
-      "_______, extreme weather events such as droughts and severe floods are becoming more frequent.",
-      "_______, international governments must urgently enforce stricter carbon tax policies to mitigate this crisis."
-    ],
-    options: ["Consequently", "Therefore", "However"],
-    correctAnswers: ["Consequently", "Therefore"],
-    explanations: [
-      "Indicates a direct consequence of rising global temperatures (rising temperatures -> extreme weather).",
-      "Presents a logical conclusion or necessary solution based on the consequence just stated."
-    ]
-  },
-  {
-    id: 3,
-    topic: "Public Health & Economy",
-    sentences: [
-      "Imposing a heavy tax on sugary drinks can generate substantial revenue for public healthcare systems.",
-      "_______, it discourages daily consumption of unhealthy products among teenagers.",
-      "_______, small business owners argue that this policy could severely reduce their profit margins."
-    ],
-    options: ["In addition", "On the other hand", "Therefore"],
-    correctAnswers: ["In addition", "On the other hand"],
-    explanations: [
-      "Adds another positive aspect of this tax policy (generate revenue -> discourage consumption).",
-      "Used to pivot to an opposing perspective from small business owners."
-    ]
-  }
-];
+import React, { useEffect, useState } from 'react';
+import { db } from '../firebase';
+import { seedQuestions } from './datagames/LinkerChainGame';
+import { collection, getDocs } from 'firebase/firestore';
 
 export default function LinkerChainGame() {
+  const [questionsBank, setQuestionsBank] = useState([]);
   const [currentIdx, setCurrentIdx] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState({}); // save currently { blankIndex: "Tu noi" }
   const [isChecked, setIsChecked] = useState(false);
   const [score, setScore] = useState(0);
   const [gameFinished, setGameFinished] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
 
-  const currentQuestion = QUESTIONS_BANK[currentIdx];
+  useEffect(() => {
+    const initGame = async () => {
+      try {
+        await seedQuestions();
+        const snapshot = await getDocs(collection(db, 'LinkerChainGame'));
+        const data = snapshot.docs
+          .map((item) => ({ id: Number(item.data().id), ...item.data() }))
+          .sort((first, second) => first.id - second.id);
+        setQuestionsBank(data);
+      } catch (error) {
+        console.error('Error loading Linker Chain questions from Firebase:', error);
+        setLoadError('Unable to load Linker Chain questions from Firebase.');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    initGame();
+  }, []);
+
+  const currentQuestion = questionsBank[currentIdx];
 
   // Xu ly khi nguoi correct Choose a linking word tha vao o trong
   const handleSelectOption = (blankIdx, option) => {
@@ -78,7 +56,7 @@ export default function LinkerChainGame() {
     if (allCorrect) {
       setScore(score + 1);
     }
-    setIsChecke(true);
+    setIsChecked(true);
   };
 
   // Next question or finish game
@@ -86,7 +64,7 @@ export default function LinkerChainGame() {
     setIsChecked(false);
     setSelectedAnswers({});
     
-    if (currentIdx < QUESTIONS_BANK.length - 1) {
+    if (currentIdx < questionsBank.length - 1) {
       setCurrentIdx(currentIdx + 1);
     } else {
       setGameFinished(true);
@@ -97,10 +75,18 @@ export default function LinkerChainGame() {
   const handleRestart = () => {
     setCurrentIdx(0);
     setSelectedAnswers({});
-    setIsChecke(false);
+    setIsChecked(false);
     setScore(0);
-    setGameFinishe(false);
+    setGameFinished(false);
   };
+
+  if (loading) {
+    return <div className="max-w-2xl mx-auto mt-10 p-8 text-center">Currently loading questions from Firebase...</div>;
+  }
+
+  if (loadError || !currentQuestion) {
+    return <div className="max-w-2xl mx-auto mt-10 p-8 text-center text-red-600">{loadError || 'No Linker Chain questions found in Firebase.'}</div>;
+  }
 
   // Tinh so luong o trong trong question hien load
   const blankCount = currentQuestion.sentences.length - 1;
@@ -111,7 +97,7 @@ export default function LinkerChainGame() {
       <div className="max-w-2xl mx-auto mt-10 p-8 bg-white rounded-2xl shadow-xl text-center font-sans">
         <h2 className="text-3xl font-bold text-indigo-600 mb-4">🏆 Game Completed!</h2>
         <p className="text-xl text-gray-700 mb-6">
-          You have completed the Linking Words Chain game with a total score of: <strong className="text-2xl text-emerald-600">{score}/{QUESTIONS_BANK.length}</strong>
+          You have completed the Linking Words Chain game with a total score of: <strong className="text-2xl text-emerald-600">{score}/{questionsBank.length}</strong>
         </p>
         <button
           onClick={handleRestart}
@@ -131,10 +117,10 @@ export default function LinkerChainGame() {
           <span className="text-xs font-bold uppercase tracking-wider bg-indigo-100 text-indigo-800 px-2.5 py-1 rounded-full">
             IELTS Coherence & Cohesion
           </span>
-          <h1 className="text-2xl font-black text-slate-800 mt-2">🔗 Linker Chain — Xich Tu Noi</h1>
+          <h1 className="text-2xl font-black text-slate-800 mt-2"> Linker Chain</h1>
         </div>
         <div className="text-right">
-          <p className="text-sm text-slate-500 font-medium">Question: {currentIdx + 1}/{QUESTIONS_BANK.length}</p>
+          <p className="text-sm text-slate-500 font-medium">Question: {currentIdx + 1}/{questionsBank.length}</p>
           <p className="text-sm font-bold text-emerald-600">Score: {score}</p>
         </div>
       </div>
@@ -171,7 +157,7 @@ export default function LinkerChainGame() {
                     ${isChecked && !isCorrect ? 'border-rose-500 text-rose-700 bg-rose-50' : ''}
                   `}
                 >
-                  <option value="" disabled>-- select tu noi --</option>
+                  <option value="" disabled>-- Select word --</option>
                   {currentQuestion.options.map((opt) => (
                     <option key={opt} value={opt}>{opt}</option>
                   ))}
@@ -217,7 +203,7 @@ export default function LinkerChainGame() {
             onClick={handleNext}
             className="px-6 py-2.5 bg-emerald-600 text-white font-bold rounded-lg shadow-sm hover:bg-emerald-700 transition"
           >
-            {currentIdx < QUESTIONS_BANK.length - 1 ? "Continue ➜" : "View Result"}
+            {currentIdx < questionsBank.length - 1 ? "Continue" : "View Result"}
           </button>
         )}
       </div>
