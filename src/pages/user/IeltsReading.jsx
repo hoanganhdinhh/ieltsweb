@@ -66,7 +66,7 @@ export default function IeltsReading() {
   }, [testData, userAnswers]);
 
   const handleSubmit = async () => {
-    setSubmitte(true);
+    setSubmitted(true);
     try {
       await addDoc(collection(db, 'results'), {
         testId: currentTestId,
@@ -104,7 +104,7 @@ export default function IeltsReading() {
 
       <div className="reading-layout">
         <section className="reading-passage">
-          <div className="reading-panel-heading"><div><span className="reading-kicker">READING PASSAGE</span><h2>Read the passage carefully</h2></div><span className="reading-panel-count">{testData.passages.length} sections</span></div>
+          <div className="reading-panel-heading"><div><span className="reading-kicker">READING PASSAGE</span><h2>Read the passage carefully</h2></div><span className="reading-panel-count">{testData.passages.length} Passages</span></div>
           <div className="reading-passage__content">
             {testData.passages.map((passage, index) => (
               <article key={index} className="reading-passage__section">
@@ -135,7 +135,7 @@ export default function IeltsReading() {
             })}
           </div>
           <div className="reading-submit">
-            {submitted ? <div className="reading-score"><div><strong>{score.correct}/{score.total}</strong><span>Your score</span></div><button type="button" onClick={() => { setSubmitte(false); setUserAnswers({}); }}><IconRefresh size={16} /> Try again</button></div> : <button type="button" onClick={handleSubmit}><IconSend size={17} /> Submit test <span>{answeredCount}/{testData.questions.length}</span></button>}
+            {submitted ? <div className="reading-score"><div><strong>{score.correct}/{score.total}</strong><span>Your score</span></div><button type="button" onClick={() => { setSubmitted(false); setUserAnswers({}); }}><IconRefresh size={16} /> Try again</button></div> : <button type="button" onClick={handleSubmit}><IconSend size={17} /> Submit answers <span>{answeredCount}/{testData.questions.length}</span></button>}
           </div>
         </section>
       </div>

@@ -27,8 +27,8 @@ export default function Footer({ onOpenCookieSettings } = {}) {
           </p>
           <div className="flex space-x-4 text-slate-400">
             {/* Icons for social media */}
-            <a href="#" className="hover:text-white transition-colors">Facebook</a>
-            <a href="#" className="hover:text-white transition-colors">LinkedIn</a>
+            <a href="https://facebook.com" className="hover:text-white transition-colors">Facebook</a>
+            <a href="https://linkedin.com" className="hover:text-white transition-colors">LinkedIn</a>
           </div>
         </div>
 

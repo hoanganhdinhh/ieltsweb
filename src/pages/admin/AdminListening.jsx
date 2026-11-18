@@ -118,10 +118,10 @@ export default function AdminListening() {
             <label className="admin-listening__audio-field">Audio file <span>Optional URL</span><div className="admin-listening__input-icon"><IconLink size={16} /><input type="url" value={audioUrl} onChange={(event) => { setAudioUrl(event.target.value); if (event.target.value) setAudioFile(null); }} placeholder="https://example.com/audio.mp3" /></div></label>
           </div>
           <div className="admin-listening__upload">
-            <label className="admin-listening__upload-label" htmlFor="listening-audio-file"><IconUpload size={18} /><span><strong>{audioFile ? audioFile.name : 'Upload file audio'}</strong><small>{audioFile ? `${(audioFile.size / (1024 * 1024)).toFixe(2)} MB · San sang upload` : 'MP3, WAV hoac M4A · Toi da 50MB'}</small></span><em>select file</em></label>
+            <label className="admin-listening__upload-label" htmlFor="listening-audio-file"><IconUpload size={18} /><span><strong>{audioFile ? audioFile.name : 'Upload file audio'}</strong><small>{audioFile ? `${(audioFile.size / (1024 * 1024)).toFixe(2)} MB · San sang upload` : 'MP3, WAV or M4A · Max 50MB'}</small></span><em>Select file</em></label>
             <input id="listening-audio-file" type="file" accept="audio/*" onChange={handleAudioFileChange} />
           </div>
-          <div className="admin-listening__audio-preview"><IconHeadphones size={17} /><span>Audio source</span><strong>{audioFile ? `${audioFile.name} · ready to upload` : audioUrl || 'Audio not yet selected'}</strong></div>
+          <div className="admin-listening__audio-preview"><IconHeadphones size={17} /><span>Audio source</span><strong>{audioFile ? `${audioFile.name} · ready to upload` : audioUrl || 'No audio selected'}</strong></div>
         </section>
 
         <section className="admin-listening__card">

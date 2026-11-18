@@ -112,7 +112,7 @@ export default function AdminReading() {
           <div className="admin-reading__section-heading">
             <div className="admin-reading__section-icon admin-reading__section-icon--violet"><IconBook2 size={19} /></div>
             <div><span className="admin-reading__step">02 / PASSAGES</span><h3>Passages</h3><p>Add and manage the passages for the Reading test.</p></div>
-            <button type="button" className="admin-reading__secondary-button" onClick={handleAddPassage}><IconPlus size={16} /> add doan</button>
+            <button type="button" className="admin-reading__secondary-button" onClick={handleAddPassage}><IconPlus size={16} /> Add passage</button>
           </div>
           <div className="admin-reading__passages">
             {passages.map((passage, index) => (
@@ -128,12 +128,12 @@ export default function AdminReading() {
           <div className="admin-reading__section-heading">
             <div className="admin-reading__section-icon admin-reading__section-icon--green"><IconCheck size={19} /></div>
             <div><span className="admin-reading__step">03 / QUESTIONS</span><h3>Questions and Answers</h3><p>Create and manage questions and answers for the reading test.</p></div>
-            <button type="button" className="admin-reading__secondary-button" onClick={handleAddQuestion}><IconPlus size={16} /> add question</button>
+            <button type="button" className="admin-reading__secondary-button" onClick={handleAddQuestion}><IconPlus size={16} /> Add question</button>
           </div>
           <div className="admin-reading__questions">
             {questions.map((question, questionIndex) => (
               <article className="admin-reading__question" key={question.id}>
-                <div className="admin-reading__question-heading"><span className="admin-reading__question-number">{String(question.id).padStart(2, '0')}</span><div><strong>question {question.id}</strong><small>Question configuration</small></div><button type="button" onClick={() => handleRemoveQuestion(questionIndex)} disabled={questions.length === 1} aria-label={`delete question ${question.id}`}><IconTrash size={16} /></button></div>
+                <div className="admin-reading__question-heading"><span className="admin-reading__question-number">{String(question.id).padStart(2, '0')}</span><div><strong>Question {question.id}</strong><small>Question configuration</small></div><button type="button" onClick={() => handleRemoveQuestion(questionIndex)} disabled={questions.length === 1} aria-label={`delete question ${question.id}`}><IconTrash size={16} /></button></div>
                 <div className="admin-reading__question-fields">
                   <label>Question Type<select value={question.type} onChange={(event) => handleQuestionChange(questionIndex, 'type', event.target.value)}><option value="multiple_choice">Multiple Choice</option><option value="matching_heading">Matching Headings</option><option value="matching_ending">Matching Endings</option></select></label>
                   <label>Correct Answer<input value={question.correctAnswer} onChange={(event) => handleQuestionChange(questionIndex, 'correctAnswer', event.target.value)} placeholder="e.g., A or I" required /></label>
@@ -145,7 +145,7 @@ export default function AdminReading() {
           </div>
         </section>
 
-        <div className="admin-reading__actions"><span><IconUpload size={15} /> Data will be saved to Firestore</span><button className="admin-reading__save" type="submit" disabled={saving}>{saving ? 'currently save...' : 'save de thi'}</button></div>
+        <div className="admin-reading__actions"><span><IconUpload size={15} /> Data will be saved to Firestore</span><button className="admin-reading__save" type="submit" disabled={saving}>{saving ? 'Saving...' : 'Save'}</button></div>
       </form>
     </div>
   );
