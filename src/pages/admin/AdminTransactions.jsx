@@ -2,12 +2,13 @@ import { useEffect, useState } from 'react';
 import {
   collection,
   doc,
+  getDocs,
   onSnapshot,
   orderBy,
   query,
   serverTimestamp,
-  setDoc,
   updateDoc,
+  where,
 } from 'firebase/firestore';
 import { IconCheck, IconX, IconSearch } from '@tabler/icons-react';
 import { db } from '../../firebase';
@@ -53,26 +54,30 @@ export default function AdminTransactions() {
     
     setProcessingId(tx.id);
     try {
+      const userTransactions = await getDocs(query(
+        collection(db, 'transactions'),
+        where('userId', '==', tx.userId)
+      ));
+      const alreadyActive = userTransactions.docs.some((transaction) => {
+        const data = transaction.data();
+        if (transaction.id === tx.id || (data.status !== 'paid' && data.status !== 'approved')) return false;
+        if (!data.currentPeriodEnd) return true;
+        const expiration = data.currentPeriodEnd.toDate?.() || new Date(data.currentPeriodEnd);
+        return expiration.getTime() > Date.now();
+      });
+
+      if (alreadyActive) {
+        alert('This user already has an active Premium plan.');
+        return;
+      }
+
       // Cập nhật trạng thái giao dịch
       await updateDoc(doc(db, 'transactions', tx.id), {
         status: 'paid',
         paidAt: serverTimestamp(),
+        subscriptionStatus: 'active',
+        currentPeriodEnd: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
       });
-
-      // Kích hoạt gói đăng ký 30 ngày cho người dùng
-      await setDoc(
-        doc(db, 'subscriptions', tx.userId),
-        {
-          userId: tx.userId,
-          userEmail: tx.userEmail || '',
-          plan: tx.plan,
-          status: 'active',
-          amount: tx.amount,
-          currentPeriodEnd: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
-          updatedAt: serverTimestamp(),
-        },
-        { merge: true }
-      );
 
       alert(`Confirm received ${formatCurrency(tx.amount)} for order ${tx.orderCode}!`);
     } catch (error) {

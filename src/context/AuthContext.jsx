@@ -2,7 +2,7 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
 import { auth, db } from '../firebase';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
-import { doc, getDoc } from 'firebase/firestore';
+import { collection, doc, getDocs, getDoc, query, where } from 'firebase/firestore';
 
 const AuthContext = createContext(null);
 
@@ -10,20 +10,51 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [subscriptionPlan, setSubscriptionPlan] = useState('free');
+  const [subscriptionExpiresAt, setSubscriptionExpiresAt] = useState(null);
   const [loading, setLoading] = useState(true);
 
   const refreshSubscription = async (currentUser = auth.currentUser) => {
     if (!currentUser) {
       setSubscriptionPlan('free');
+      setSubscriptionExpiresAt(null);
       return;
     }
 
     try {
-      const subscriptionDoc = await getDoc(doc(db, 'subscriptions', currentUser.uid));
-      setSubscriptionPlan(subscriptionDoc.exists() ? subscriptionDoc.data().plan || 'free' : 'free');
+      const transactionsSnapshot = await getDocs(query(
+        collection(db, 'transactions'),
+        where('userId', '==', currentUser.uid)
+      ));
+      const paidTransactions = transactionsSnapshot.docs
+        .map((transaction) => transaction.data())
+        .filter((transaction) => transaction.status === 'paid' || transaction.status === 'approved')
+        .sort((first, second) => {
+          const firstTime = first.paidAt?.toMillis?.() || first.createdAt?.toMillis?.() || 0;
+          const secondTime = second.paidAt?.toMillis?.() || second.createdAt?.toMillis?.() || 0;
+          return secondTime - firstTime;
+        });
+
+      if (paidTransactions.length > 0) {
+        const latestTransaction = paidTransactions[0];
+        const expiration = latestTransaction.currentPeriodEnd || null;
+        const expirationTime = expiration
+          ? (expiration.toDate?.() || new Date(expiration)).getTime()
+          : null;
+        const isExpired = expirationTime !== null && expirationTime <= Date.now();
+        setSubscriptionPlan(isExpired ? 'free' : latestTransaction.plan || 'free');
+        setSubscriptionExpiresAt(expiration);
+        return;
+      }
+
+      // Keep existing accounts working until legacy subscription documents are migrated.
+      const legacySubscription = await getDoc(doc(db, 'subscriptions', currentUser.uid));
+      const legacyData = legacySubscription.exists() ? legacySubscription.data() : {};
+      setSubscriptionPlan(legacyData.plan || 'free');
+      setSubscriptionExpiresAt(legacyData.currentPeriodEnd || null);
     } catch (error) {
       console.error('not the check plan sign up:', error);
       setSubscriptionPlan('free');
+      setSubscriptionExpiresAt(null);
     }
   };
 
@@ -41,6 +72,7 @@ export const AuthProvider = ({ children }) => {
           setUser(null);
           setIsAdmin(false);
           setSubscriptionPlan('free');
+          setSubscriptionExpiresAt(null);
         }
       } catch (error) {
         console.error('not the check permission admin:', error);
@@ -63,7 +95,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ isAuthenticated: !!user, isAdmin, user, logout, loading, subscriptionPlan, refreshSubscription, refreshUser }}>
+    <AuthContext.Provider value={{ isAuthenticated: !!user, isAdmin, user, logout, loading, subscriptionPlan, subscriptionExpiresAt, refreshSubscription, refreshUser }}>
       {!loading && children}
     </AuthContext.Provider>
   );

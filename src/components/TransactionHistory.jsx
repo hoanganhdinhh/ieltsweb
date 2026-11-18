@@ -40,6 +40,7 @@ function TransactionHistory() {
       case "pending":
         return <span style={{ color: "#ffc107", fontWeight: "bold" }}>⏳ Pending</span>;
       case "approved":
+      case "paid":
         return <span style={{ color: "#28a745", fontWeight: "bold" }}>✅ Successful</span>;
       case "rejected":
         return <span style={{ color: "#dc3545", fontWeight: "bold" }}>❌ Rejected</span>;

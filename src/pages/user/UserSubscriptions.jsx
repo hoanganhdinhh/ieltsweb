@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { addDoc, collection, doc, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore';
+import { addDoc, collection, doc, serverTimestamp, updateDoc } from 'firebase/firestore';
 import { IconCheck, IconCrown, IconSparkles, IconCopy } from '@tabler/icons-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
@@ -42,18 +42,27 @@ const formatCurrency = (value) =>
   });
 
 export default function UserSubscriptions() {
-  const { user, refreshSubscription } = useAuth();
+  const { user, refreshSubscription, subscriptionPlan, subscriptionExpiresAt } = useAuth();
   const navigate = useNavigate();
   
   const [selectedPlan, setSelectedPlan] = useState(null);
   const [pendingTx, setPendingTx] = useState(null); // Lưu thông tin giao dịch đang chờ QR
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState({ type: '', text: '' });
+  const premiumActive = subscriptionPlan === 'premium' && (
+    !subscriptionExpiresAt ||
+    (subscriptionExpiresAt.toDate?.() || new Date(subscriptionExpiresAt)).getTime() > Date.now()
+  );
 
   // 2. HÀM XỬ LÝ KHI BẤM NÚT "SUBSCRIBE NOW" -> TẠO GIAO DỊCH & MÃ QR
   const handleSelectPlan = async (plan) => {
     if (!user) {
       setMessage({ type: 'error', text: 'Please log in to subscribe to a plan.' });
+      return;
+    }
+
+    if (plan.id === 'premium' && premiumActive) {
+      setMessage({ type: 'error', text: 'Your Premium plan is still active. You can renew it after the expiration date.' });
       return;
     }
 
@@ -108,22 +117,9 @@ export default function UserSubscriptions() {
       await updateDoc(doc(db, 'transactions', pendingTx.docId), {
         status: 'paid',
         paidAt: serverTimestamp(),
+        subscriptionStatus: 'active',
+        currentPeriodEnd: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
       });
-
-      // Kích hoạt gói cho user
-      await setDoc(
-        doc(db, 'subscriptions', user.uid),
-        {
-          userId: user.uid,
-          userEmail: user.email || '',
-          plan: selectedPlan.id,
-          status: 'active',
-          amount: selectedPlan.price,
-          currentPeriodEnd: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
-          updatedAt: serverTimestamp(),
-        },
-        { merge: true }
-      );
 
       await refreshSubscription(user);
       setMessage({
@@ -189,10 +185,16 @@ export default function UserSubscriptions() {
             <button
               type="button"
               className="user-plan-card__button"
-              disabled={loading}
+              disabled={loading || (plan.id === 'premium' && premiumActive)}
               onClick={() => handleSelectPlan(plan)}
             >
-              {plan.id === 'free' ? 'Current plan' : loading ? 'Creating QR...' : 'Subscribe now'}
+              {plan.id === 'free'
+                ? 'Current plan'
+                : premiumActive
+                  ? 'Premium active'
+                  : loading
+                    ? 'Creating QR...'
+                    : 'Subscribe now'}
             </button>
           </article>
         ))}

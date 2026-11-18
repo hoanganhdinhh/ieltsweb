@@ -29,16 +29,6 @@ erDiagram
         boolean verified
     }
 
-    SUBSCRIPTIONS {
-        string userId PK "document ID = users.uid"
-        string userEmail
-        string plan
-        string status
-        number amount
-        timestamp currentPeriodEnd
-        timestamp updatedAt
-    }
-
     TRANSACTIONS {
         string transactionId PK
         string userId FK
@@ -49,6 +39,8 @@ erDiagram
         string paymentMethod
         string type
         string status
+        string subscriptionStatus
+        timestamp currentPeriodEnd
         timestamp createdAt
         timestamp paidAt
         timestamp rejectedAt
@@ -155,7 +147,6 @@ erDiagram
     }
 
     USERS ||--o| OTP_VERIFICATIONS : verifies
-    USERS ||--o| SUBSCRIPTIONS : owns
     USERS ||--o{ TRANSACTIONS : creates
     USERS ||--o{ WRITING_HISTORY : submits
     USERS ||--o| CHATS : has
@@ -174,7 +165,6 @@ erDiagram
 | --- | --- |
 | `USERS` | `users/{uid}` |
 | `OTP_VERIFICATIONS` | `otp_verifications/{uid}` |
-| `SUBSCRIPTIONS` | `subscriptions/{uid}` |
 | `TRANSACTIONS` | `transactions/{transactionId}` |
 | `WRITING_HISTORY` | `users/{uid}/writingHistory/{historyId}` |
 | `CHATS` | `chats/{uid}` |
@@ -202,7 +192,7 @@ erDiagram
 
 ## Implementation references
 
-- User, transaction and subscription writes:
+- User and transaction/subscription writes:
   [`src/context/DbContext.jsx`](../src/context/DbContext.jsx)
 - Writing history:
   [`src/context/WritingHistoryContext.jsx`](../src/context/WritingHistoryContext.jsx)
