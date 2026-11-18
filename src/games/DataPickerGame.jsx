@@ -27,12 +27,12 @@ const DataPickerGame = () => {
     const initGame = async () => {
       try {
         await seedQuestions();
-        const querySnapshot = await getDocs(collection(db, "questions"));
+        const querySnapshot = await getDocs(collection(db, "PickerGame"));
         const data = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
         setQuestions(data);
         setLoading(false);
       } catch (err) {
-        console.error("error load Firebase: ", err);
+        console.error("Error loading PickerGame questions from Firebase: ", err);
         setLoading(false);
       }
     };
@@ -60,7 +60,7 @@ const DataPickerGame = () => {
   }, [timeLeft, selectedAnswer, loading, isFinished]);
 
   if (loading) {
-    return <div style={{ padding: '50px', textAlign: 'center', fontSize: '20px', fontWeight: 'bold' }}>currently ket noi kho so lieu Firebase...</div>;
+    return <div style={{ padding: '50px', textAlign: 'center', fontSize: '20px', fontWeight: 'bold' }}>Loading data from Firebase...</div>;
   }
 
   const currentQ = questions[currentIndex];
@@ -157,7 +157,7 @@ const DataPickerGame = () => {
             {/* Chart */}
             <div style={{ border: '2px dashed blue', padding: '10px', backgroundColor: '#f8fafc', borderRadius: '8px', position: 'relative' }}>
               <span style={{ position: 'absolute', top: '5px', right: '5px', backgroundColor: '#fef3c7', fontSize: '11px', padding: '2px 6px', borderRadius: '4px', fontWeight: 'bold' }}>
-                Don vi: {currentQ.unit}
+                Unit: {currentQ.unit}
               </span>
               <h4 style={{ margin: '0 0 10px 0', fontSize: '12px', color: '#64748b' }}>{currentQ.title}</h4>
               <div style={{ height: '200px', width: '100%', position: 'relative' }}>
@@ -176,17 +176,17 @@ const DataPickerGame = () => {
             {/* Button */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
               <button disabled={selectedAnswer !== null} onClick={() => handleChoice(true)} style={{ padding: '12px', fontWeight: 'bold', borderRadius: '8px', border: '1px solid #a7f3d0', backgroundColor: '#ecfdf5', color: '#047857', cursor: 'pointer' }}>
-                correct (True)
+                Correct (True)
               </button>
               <button disabled={selectedAnswer !== null} onClick={() => handleChoice(false)} style={{ padding: '12px', fontWeight: 'bold', borderRadius: '8px', border: '1px solid #fecdd3', backgroundColor: '#fff5f5', color: '#be123c', cursor: 'pointer' }}>
-                incorrect (False)
+                Incorrect (False)
               </button>
             </div>
 
             {/* Explanation */}
             {selectedAnswer !== null && (
               <div style={{ padding: '12px', borderRadius: '8px', border: '1px solid #cbd5e1', backgroundColor: '#f8fafc' }}>
-                <p style={{ margin: '0 0 10px 0', fontSize: '14px' }}><strong>explanation:</strong> {currentQ.explanation}</p>
+                <p style={{ margin: '0 0 10px 0', fontSize: '14px' }}><strong>Explanation:</strong> {currentQ.explanation}</p>
                 <button onClick={handleNext} style={{ width: '100%', padding: '10px', backgroundColor: '#1e293b', color: '#fff', border: 'none', borderRadius: '6px', fontWeight: 'bold', cursor: 'pointer' }}>
                    Next Question →
                 </button>

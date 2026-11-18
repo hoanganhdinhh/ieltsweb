@@ -1,7 +1,7 @@
 import { db } from "../../firebase";
 import { collection, addDoc, getDocs } from "firebase/firestore";
 
-const PickerQuestions = [
+const PickerGame = [
   {
     type: "line",
     title: "Number of tourists visiting a particular island (2010 - 2017)",
@@ -354,11 +354,11 @@ const PickerQuestions = [
 
 export const seedQuestions = async () => {
   try {
-    const querySnapshot = await getDocs(collection(db, "questions"));
+    const querySnapshot = await getDocs(collection(db, "PickerGame"));
     if (!querySnapshot.empty) return; // If questions already exist, do not seed again
     
-    for (const q of PickerQuestions) {
-      await addDoc(collection(db, "questions"), q);
+    for (const q of PickerGame) {
+      await addDoc(collection(db, "PickerGame"), q);
     }
     console.log("Successfully seeded Picker Game questions to Firestore!");
   } catch (error) {
