@@ -7,20 +7,20 @@ export default function Footer() {
     <footer className="bg-slate-900 text-slate-300 pt-12 pb-6 px-6 font-sans">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
         
-        {/* Cot 1: Information about the brand */}
+        {/* Col 1: Information about the brand */}
         <div className="space-y-4">
           <h2 className="text-white text-xl font-bold tracking-wider">Ielts Engine</h2>
           <p className="text-sm text-slate-400 leading-relaxed">
             Ielts Scoring is an AI-powered platform designed to help learners improve their IELTS skills through interactive games and challenges. Our mission is to make learning engaging, effective, and fun.
           </p>
           <div className="flex space-x-4 text-slate-400">
-            {/* Cac icon mang xa question */}
+            {/* Icons for social media */}
             <a href="#" className="hover:text-white transition-colors">Facebook</a>
             <a href="#" className="hover:text-white transition-colors">LinkedIn</a>
           </div>
         </div>
 
-        {/* Cot 2: Kham pha / Tinh nang */}
+        {/* Col 2: Explore and Features */}
         <div>
           <h3 className="text-white text-md font-semibold mb-4 uppercase tracking-wider">Explore</h3>
           <ul className="space-y-2.5 text-sm">
@@ -30,7 +30,7 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Cot 3: Ho tro */}
+        {/* Col 3: Support */}
         <div>
           <h3 className="text-white text-md font-semibold mb-4 uppercase tracking-wider">Support</h3>
           <ul className="space-y-2.5 text-sm">
@@ -58,7 +58,7 @@ export default function Footer() {
 
       </div>
 
-      {/* Dong you permission o duoi cung */}
+      {/* Bottom bar */}
       <div className="max-w-7xl mx-auto mt-12 pt-6 border-t border-slate-800 text-center text-xs text-slate-500 flex flex-col sm:flex-row justify-between items-center gap-4">
         <p>&copy; {currentYear} Ielts Scoring AI Platform. All rights reserved.</p>
         <div className="flex space-x-6">

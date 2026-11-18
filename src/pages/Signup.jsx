@@ -42,7 +42,7 @@ export default function SignUp() {
         expiresAt: Date.now() + 5 * 60 * 1000 // 5 minutes expiration
       });
 
-      // 4. send OTP qua backend Mailjet (API secret not duoc dua vao frontend)
+      // 4. Send OTP to user's email via backend API (Node.js/Express)
       const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
       await axios.post(`${apiUrl}/api/send-otp`, { email, otp: otpCode });
 
@@ -52,8 +52,8 @@ export default function SignUp() {
 
     } catch (err) {
       setLoading(false);
-      if (err.code === 'auth/email-already-in-use') setError('Email nay da duoc su correct.');
-      else if (err.code === 'auth/weak-password') setError('password toi thieu phai tu 6 ky tu.');
+      if (err.code === 'auth/email-already-in-use') setError('Email already in use.');
+      else if (err.code === 'auth/weak-password') setError('Password must be at least 8 characters.');
       else setError(err.message);
     }
   };
@@ -72,13 +72,13 @@ export default function SignUp() {
         createdAt: Date.now()
       }, { merge: true });
       
-      navigate('/dashboard'); // successful chuyen thang ve trang chu/dashboard
+      navigate('/dashboard'); // Navigate to dashboard after successful Google sign-in
     } catch (err) {
       setError(err.message);
     }
   };
 
-  // sign in nhanh bang Apple (not can OTP)
+  // Sign in with Apple (not require OTP)
   const handleAppleSignIn = async () => {
     const provider = new OAuthProvider('apple.com');
     try {
@@ -148,7 +148,7 @@ export default function SignUp() {
   );
 }
 
-// Giu nguyen Style your va bo sung add Social Style
+// Styles for the SignUp component
 const styles = {
   wrapper: { display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh', backgroundColor: '#f6f8fa', fontFamily: '-apple-system, system-ui, sans-serif', padding: '20px 0' },
   card: { background: '#fff', padding: '40px', borderRadius: '12px', boxShadow: '0 4px 24px rgba(0,0,0,0.06)', width: '100%', maxWidth: '400px', textAlign: 'center' },
