@@ -1,5 +1,7 @@
-// data question question IELTS (Tu khoa 'isWrong' danh dau tu co error ngu phap)
-export const GrammarSniper_DATA = [
+import { db } from "../../firebase";
+import { collection, addDoc, getDocs } from "firebase/firestore";
+
+export const GrammarSniperGame = [
   {
     id: 1,
     sentence: [
@@ -42,3 +44,19 @@ export const GrammarSniper_DATA = [
     ]
   }
 ];
+
+export const GrammarSniper_DATA = GrammarSniperGame;
+
+export const seedQuestions = async () => {
+  try {
+    const querySnapshot = await getDocs(collection(db, "GrammarSniperGame"));
+    if (!querySnapshot.empty) return; // If questions already exist, do not seed again
+    
+    for (const q of GrammarSniperGame) {
+      await addDoc(collection(db, "GrammarSniperGame"), q);
+    }
+    console.log("Successfully seeded Grammar Sniper Game questions to Firestore!");
+  } catch (error) {
+    console.error("Error seeding Grammar Sniper Game questions:", error);
+  }
+};

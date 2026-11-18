@@ -1,4 +1,7 @@
-const LinkerChainQuestions = [
+import { db } from "../../firebase";
+import { collection, addDoc, getDocs } from "firebase/firestore";
+
+const LinkerChainGame = [
   {
     id: 1,
     topic: "Technology in Education",
@@ -48,14 +51,14 @@ const LinkerChainQuestions = [
 
 export const seedQuestions = async () => {
   try {
-    const querySnapshot = await getDocs(collection(db, "LinkerChainQuestions"));
+    const querySnapshot = await getDocs(collection(db, "LinkerChainGame"));
     if (!querySnapshot.empty) return; // If questions already exist, do not seed again
     
-    for (const q of LinkerChainQuestions) {
-      await addDoc(collection(db, "LinkerChainQuestions"), q);
+    for (const q of LinkerChainGame) {
+      await addDoc(collection(db, "LinkerChainGame"), q);
     }
-    console.log("Successfully seeded Linker Chain questions to Firestore!");
+    console.log("Successfully seeded Linker Chain Game questions to Firestore!");
   } catch (error) {
-    console.error("Error seeding Linker Chain questions:", error);
+    console.error("Error seeding Linker Chain Game questions:", error);
   }
 };

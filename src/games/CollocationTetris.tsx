@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Trophy, Play, RotateCcw, ArrowLeft, ArrowRight, ArrowDown } from 'lucide-react';
 import { seedCollocationData, COLLOCATION_DATA } from './datagames/CollocationTetris';
 
-// Dinh nghia data IELTS Collocations
+// Define the structure of the collocation data
 interface CollocationData {
   adjectiveOrVerb: string;
   type: 'Adj' | 'Verb';
@@ -17,7 +17,7 @@ interface NounColumn {
 
 const NOUN_COLUMNS: NounColumn[] = COLLOCATION_DATA;
 
-// Lay random mot tu roi xuong tu list data tren
+// Randomly select a block from the collocation data
 const getRandomBlock = (): CollocationData & { currentColumn: number; yPos: number } => {
   const randomColumn = NOUN_COLUMNS[Math.floor(Math.random() * NOUN_COLUMNS.length)];
   const randomMatch = randomColumn.matches[Math.floor(Math.random() * randomColumn.matches.length)];
@@ -58,7 +58,7 @@ export default function CollocationTetris() {
     currentBlockRef.current = currentBlock;
   }, [currentBlock]);
 
-  // Xu ly khi khoi cham day
+  // Handle when a block lands (either correctly or incorrectly)
   const handleBlockLand = useCallback((block: NonNullable<typeof currentBlock>) => {
     const targetColumn = NOUN_COLUMNS[block.currentColumn];
     const isCorrectMatch = targetColumn.matches.some(m => m.adjectiveOrVerb === block.adjectiveOrVerb);
@@ -72,24 +72,24 @@ export default function CollocationTetris() {
       setHighScore(prev => Math.max(prev, score + 10));
       setFeedback({ message: `correct! +10d: ${block.adjectiveOrVerb} ${targetColumn.noun.split(' ')[0].toLowerCase()}`, isCorrect: true });
       
-      // check game Over neu chong tu qua cao (vi du qua 4 tu)
+      // Chech game over if the column is full (3 blocks)
       if (stackedBlocks[targetColumn.id].length >= 3) {
         setIsGameOver(true);
         setIsPlaying(false);
       }
     } else {
       setScore(prev => Math.max(0, prev - 5));
-      setFeedback({ message: `incorrect roi! ${block.adjectiveOrVerb} not di voi ${targetColumn.noun}`, isCorrect: false });
+      setFeedback({ message: `Incorrect! ${block.adjectiveOrVerb} do not go with ${targetColumn.noun}`, isCorrect: false });
     }
 
-    // delete thong bao sau 1.5 giay
+    // Delete notification after 1.5 seconds
     setTimeout(() => setFeedback(null), 1500);
 
-    // create khoi new
+    // Create a new block after the current one lands
     setCurrentBlock(getRandomBlock());
   }, [score, stackedBlocks]);
 
-  // Vong lap game (game Loop)
+  // Game loop
   useEffect(() => {
     if (isPlaying && !isGameOver) {
       gameLoopRef.current = setInterval(() => {
@@ -107,7 +107,7 @@ export default function CollocationTetris() {
         const nextBlock = { ...block, yPos: block.yPos + STEP_Y };
         currentBlockRef.current = nextBlock;
         setCurrentBlock(nextBlock);
-      }, 300 - Math.min(score * 2, 150)); // Tang toc do roi khi score cao hon
+      }, 300 - Math.min(score * 2, 150)); // Increase speed as score increases, but cap it at 150ms
     }
 
     return () => {
@@ -152,26 +152,26 @@ export default function CollocationTetris() {
           <h1 className="text-3xl font-extrabold tracking-wider bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">
             COLLOCATION TETRIS
           </h1>
-          <p className="text-slate-400 text-sm">practice structure vocabulary nang cao cho IELTS Writing</p>
+          <p className="text-slate-400 text-sm">Practice collocations for IELTS Writing</p>
         </div>
 
         <div className="flex items-center gap-6 bg-slate-800 px-6 py-3 rounded-xl border border-slate-700 shadow-lg">
           <div className="text-center">
-            <span className="text-xs text-slate-400 block uppercase font-semibold">score so</span>
+            <span className="text-xs text-slate-400 block uppercase font-semibold">Score</span>
             <span className="text-2xl font-bold text-yellow-400">{score}</span>
           </div>
           <div className="h-8 w-px bg-slate-700" />
           <div className="text-center">
-            <span className="text-xs text-slate-400 block uppercase font-semibold">Ky luc</span>
+            <span className="text-xs text-slate-400 block uppercase font-semibold">High Score</span>
             <span className="text-2xl font-bold text-teal-400">{Math.max(highScore, score)}</span>
           </div>
         </div>
       </div>
 
-      {/* Khung play game chinh */}
+      {/* Display area play game */}
       <div className="relative w-full max-w-3xl h-[550px] bg-slate-950 rounded-2xl border-2 border-slate-800 overflow-hidden shadow-2xl flex">
         
-        {/* Luoi part chia cac cot */}
+        {/* Grid separite column */}
         {NOUN_COLUMNS.map((col, idx) => (
           <div 
             key={col.id} 
@@ -234,18 +234,18 @@ export default function CollocationTetris() {
               {isGameOver ? (
                 <>
                   <Trophy className="mx-auto mb-4 h-14 w-14 text-yellow-400" />
-                  <h2 className="text-3xl font-extrabold text-yellow-300">game OVER!</h2>
+                  <h2 className="text-3xl font-extrabold text-yellow-300">Game Over!</h2>
                   <p className="mt-3 text-slate-300">
-                    Cot tu your da bi qua load. please on tap lai cac Collocations incorrect nhe!
+                    You have run out of time. Please practice more collocations to improve your IELTS Writing skills.
                   </p>
                 </>
               ) : (
                 <>
                   <h2 className="text-3xl font-extrabold text-indigo-300">
-                    practice vocabulary learn Thuat Cuc Chat
+                    Practice collocations for IELTS Writing
                   </h2>
                   <p className="mt-3 text-slate-300">
-                    Di chuyen cac khoi Tinh tu hoac verb roi xuong vao correct cot noun di kem tu nhien nhat trong bai thi IELTS Writing.
+                    Move the blocks to the correct noun columns to improve your IELTS Writing skills.
                   </p>
                 </>
               )}
@@ -255,13 +255,13 @@ export default function CollocationTetris() {
                 className="mt-6 inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-5 py-3 font-bold transition hover:bg-indigo-500"
               >
                 {isGameOver ? <RotateCcw size={18} /> : <Play size={18} />}
-                {isGameOver ? 'play lai ngay' : 'start learn'}
+                {isGameOver ? 'Play Again' : 'Start Learning'}
               </button>
             </div>
           </div>
         )}
 
-        {/* Banner display feedback correct/incorrect nhanh */}
+        {/* Banner display feedback correct/incorrect */}
         {feedback && (
           <div className={`absolute top-4 left-1/2 z-40 -translate-x-1/2 rounded-full border px-6 py-2.5 text-sm font-bold shadow-lg transition-all animate-pulse ${
             feedback.isCorrect
@@ -273,11 +273,11 @@ export default function CollocationTetris() {
         )}
       </div>
 
-      {/* bar dieu khien button tren thiet bi di dong */}
+      {/* Play game controls */}
       <div className="mt-4 flex items-center gap-3 md:hidden">
         <button
           type="button"
-          aria-label="Di chuyen left"
+          aria-label="Move left"
           onClick={() => setCurrentBlock(prev => prev ? { ...prev, currentColumn: Math.max(0, prev.currentColumn - 1) } : null)}
           className="rounded-lg bg-slate-800 p-3 hover:bg-slate-700 active:scale-95"
         >
@@ -285,7 +285,7 @@ export default function CollocationTetris() {
         </button>
         <button
           type="button"
-          aria-label="Tha nhanh"
+          aria-label="Move fast"
           onClick={() => setCurrentBlock(prev => prev ? { ...prev, yPos: Math.min(MAX_Y, prev.yPos + 10) } : null)}
           className="rounded-lg bg-slate-800 p-3 hover:bg-slate-700 active:scale-95"
         >
@@ -293,7 +293,7 @@ export default function CollocationTetris() {
         </button>
         <button
           type="button"
-          aria-label="Di chuyen right"
+          aria-label="Move right"
           onClick={() => setCurrentBlock(prev => prev ? { ...prev, currentColumn: Math.min(NOUN_COLUMNS.length - 1, prev.currentColumn + 1) } : null)}
           className="rounded-lg bg-slate-800 p-3 hover:bg-slate-700 active:scale-95"
         >
@@ -301,7 +301,7 @@ export default function CollocationTetris() {
         </button>
       </div>
       <p className="mt-3 text-center text-xs text-slate-400">
-        correct phim ← → de di chuyen, phim ↓ de tha nhanh tu.
+        Use the ← → keys to move, and the ↓ key to drop the blocks.
       </p>
     </div>
   );
