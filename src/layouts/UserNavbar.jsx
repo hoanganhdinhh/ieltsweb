@@ -144,14 +144,24 @@ const UserNavbar = () => {
                   event.currentTarget.src = isAdmin ? DefaultAdminAvatar : DefaultAvatar;
                 }}
               />
-              <span className="nav-user-name-desktop">{user?.displayName || user?.email || 'Student'}</span>
+              <span className="nav-user-profile">
+                <span className="nav-user-name-desktop">{user?.displayName || user?.email || 'Student'}</span>
+                <span className={`nav-plan-badge ${subscriptionPlan === 'premium' ? 'nav-premium-badge' : 'nav-free-badge'}`}>
+                  {subscriptionPlan === 'premium' ? 'PREMIUM' : 'FREE'}
+                </span>
+              </span>
               <span className={`chevron-icon ${isDropdownOpen ? 'rotate' : ''}`}>▾</span>
             </button>
 
             {isDropdownOpen && (
               <div className="user-dropdown-menu">
                 <div className="dropdown-header">
-                  <p className="user-header-name">{user?.displayName || user?.email || 'Student'}</p>
+                  <p className="user-header-name">
+                    {user?.displayName || user?.email || 'Student'}
+                    {subscriptionPlan === 'premium' && (
+                      <span className="dropdown-premium-badge">Premium</span>
+                    )}
+                  </p>
                   <p className="user-header-email">{user?.email}</p>
                 </div>
                 

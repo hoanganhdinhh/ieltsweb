@@ -60,22 +60,22 @@ export default function AdminUsers() {
     try {
       await updateDoc(doc(db, 'users', user.id), { role, roleUpdatedAt: serverTimestamp() });
       setUsers((current) => current.map((item) => item.id === user.id ? { ...item, role } : item));
-      setNotice(`Da ${role === 'admin' ? 'cap' : 'thu question'} permission admin cho ${user.email}.`);
+      setNotice(`Da ${role === 'admin' ? 'upgrade' : 'revoke'} permission admin cho ${user.email}.`);
     } catch (updateError) {
-      console.error('not the update role:', updateError);
-      setError('not the update permission. please check Firestore Rules.');
+      console.error('Error updating user role:', updateError);
+      setError('Error updating user role. Please check Firestore Rules.');
     }
   };
 
   const removeProfile = async (user) => {
-    if (!window.confirm(`delete ho so ${user.email}d account Firebase Auth van con ton load.`)) return;
+    if (!window.confirm(`Delete Account ${user.email} on Firestore?`)) return;
     try {
       await deleteDoc(doc(db, 'users', user.id));
       setUsers((current) => current.filter((item) => item.id !== user.id));
-      setNotice('Da delete ho so Firestore. Muon delete account sign in can correct Admin SDK/backend.');
+      setNotice('Deleted user profile successfully.');
     } catch (deleteError) {
-      console.error('not the delete ho so user:', deleteError);
-      setError('not the delete ho so user.');
+      console.error('Error deleting user profile:', deleteError);
+      setError('Error deleting user profile. Please check Firestore Rules.');
     }
   };
 
@@ -97,16 +97,16 @@ export default function AdminUsers() {
       await signOut(adminCreatorAuth);
       setNewAdmin({ email: '', password: '', name: '' });
       setIsCreateOpen(false);
-      setNotice('Da create account admin new. Co the sign in bang email va password vua create.');
+      setNotice('Created admin account successfully. You can now sign in with the email and password you created.');
       await loadUsers();
     } catch (createError) {
-      console.error('not the create account admin:', createError);
+      console.error('Error creating admin account:', createError);
       const messages = {
-        'auth/email-already-in-use': 'Email nay da ton load.',
-        'auth/weak-password': 'password can co it nhat 6 ky tu.',
-        'auth/invalid-email': 'Email not hop le.',
+        'auth/email-already-in-use': 'Email is already in use.',
+        'auth/weak-password': 'Password must be at least 8 characters long.',
+        'auth/invalid-email': 'Email is not valid.',
       };
-      setError(messages[createError.code] || 'not the create account admin.');
+      setError(messages[createError.code] || 'Error creating admin account.');
     } finally {
       setCreating(false);
     }
@@ -135,7 +135,7 @@ export default function AdminUsers() {
         <button className="admin-users__refresh" type="button" onClick={loadUsers} disabled={loading}>
           <IconRefresh size={16} className={loading ? 'admin-users__spin' : ''} /> Refresh
         </button>
-        <button className="admin-primary-button" type="button" onClick={() => setIsCreateOpen(true)}><IconPlus size={16} /> create admin</button>
+        <button className="admin-primary-button" type="button" onClick={() => setIsCreateOpen(true)}><IconPlus size={16} /> Create admin</button>
       </div>
 
       <div className="admin-users__stats">
@@ -177,7 +177,7 @@ export default function AdminUsers() {
                     <td><select className={`admin-users__role-select admin-users__role-select--${user.role}`} value={user.role} onChange={(event) => updateRole(user, event.target.value)}><option value="user">User</option><option value="admin">Admin</option></select></td>
                     <td><span className={`admin-users__plan admin-users__plan--${user.plan}`}>{user.plan === 'premium' && <IconCrown size={13} />}{user.plan}</span></td>
                     <td><span className={`admin-users__status ${user.verified ? 'is-verified' : ''}`}><i />{user.verified ? 'Verified' : 'Pending'}</span></td>
-                    <td><div className="admin-users__actions"><button type="button" title="Cap/thu question admin" onClick={() => updateRole(user, user.role === 'admin' ? 'user' : 'admin')}><IconShield size={15} /></button><button type="button" title="delete ho so" onClick={() => removeProfile(user)}><IconTrash size={15} /></button></div></td>
+                    <td><div className="admin-users__actions"><button type="button" title="Change role" onClick={() => updateRole(user, user.role === 'admin' ? 'user' : 'admin')}><IconShield size={15} /></button><button type="button" title="Delete profile" onClick={() => removeProfile(user)}><IconTrash size={15} /></button></div></td>
                   </tr>
                 ))}
               </tbody>
