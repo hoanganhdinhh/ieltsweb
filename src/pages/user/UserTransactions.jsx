@@ -56,7 +56,7 @@ export default function UserTransactions() {
           <h1>My Transactions</h1>
           <p>Track your transactions and subscribed plans.</p>
         </div>
-        <button className="user-billing__refresh" type="button" onClick={() => setRefreshKey((key) => key + 1)} disabled={loading}><IconRefresh size={16} /> Lam new</button>
+        <button className="user-billing__refresh" type="button" onClick={() => setRefreshKey((key) => key + 1)} disabled={loading}><IconRefresh size={16} /> Refresh</button>
       </header>
 
       {error && <div className="user-billing__alert user-billing__alert--error">{error}</div>}
