@@ -1,14 +1,17 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import CookieConsent from "react-cookie-consent";
 import { BrowserRouter as Router, Routes, Route, Outlet } from 'react-router-dom';
+import './App.css'
+
 import { AuthProvider } from './context/AuthContext'; //Manage authentication state
 import { WritingHistoryProvider } from './context/WritingHistoryContext';
 import LandingPage from './pages/LandingPage';
 import Login from './pages/Login';
 import SignUp from './pages/Signup';
 import VerifyOTP from './pages/VerifyOTP';
+import TermsOfService from './pages/TermsOfService';
 import PrivacyPolicy from './pages/PrivacyPolicy';
-import './App.css'
+import { startTracking } from './utils/tracking';
 
 //Client side pages
 import Dashboard from './pages/user/Dashboard';
@@ -84,6 +87,16 @@ const UserLayout = () => {
 // const Settings = () => <div style={{ padding: '24px' }}><h2>Giao dien Cai dat account</h2></div>;
 
 export default function App() {
+   // Initialize tracking when the app loads
+  useEffect(() => {
+    const hasConsented = document.cookie.includes('myAwesomeCookieName=true');
+    // Hoặc dùng localStorage.getItem('cookie_consent') === 'accepted' nếu tự viết banner
+    
+    if (hasConsented) {
+      startTracking();
+    }
+  }, []);
+
   return (
     <AuthProvider> {/* BAT BUOC PHAI BOC AUTH_PROVIDER O DAY */}
       <WritingHistoryProvider>
@@ -94,9 +107,10 @@ export default function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<SignUp />} />
           <Route path="/verify-otp" element={<VerifyOTP />} />
+          <Route path="/terms-of-service" element={<TermsOfService />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
 
-          {/* === NHOM 2: CAC TRANG DANH CHO USER (CO NAVBAR) === */}
+          {/* === NHOM 2:    (CO NAVBAR) === */}
           <Route element={<UserLayout />}>
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/writing" element={<IeltsWriting />} />

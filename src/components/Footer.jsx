@@ -11,7 +11,7 @@ export default function Footer() {
         <div className="space-y-4">
           <h2 className="text-white text-xl font-bold tracking-wider">Ielts Engine</h2>
           <p className="text-sm text-slate-400 leading-relaxed">
-            Ielts Scoring is an AI-powered platform designed to help learners improve their IELTS skills through interactive games and challenges. Our mission is to make learning engaging, effective, and fun.
+            Ielts Engine is an AI-powered platform designed to help learners improve their IELTS skills through interactive games and small ielts exercises. Our mission is to make learning engaging, effective, and fun.
           </p>
           <div className="flex space-x-4 text-slate-400">
             {/* Icons for social media */}
@@ -36,7 +36,8 @@ export default function Footer() {
           <ul className="space-y-2.5 text-sm">
             <li><a href="/docs" className="hover:text-white transition-colors">Documentation</a></li>
             <li><a href="/contact" className="hover:text-white transition-colors">Contact Support</a></li>
-            <li><a href="/privacy" className="hover:text-white transition-colors">Privacy Policy</a></li>
+            <li><a href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</a></li>
+            <li><a href="/terms-of-service" className="hover:text-white transition-colors">Terms of Service</a></li>
           </ul>
         </div>
 
