@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { GrammarSniper_DATA } from './datagames/GrammerSniper';
+import { db } from '../firebase';
+import { seedQuestions } from './datagames/GrammerSniper';
+import { collection, getDocs } from 'firebase/firestore';
 
 type Word =
   | {
@@ -18,7 +20,13 @@ type Word =
 type ShotStatus = 'correct' | 'wrong';
 type ShotWords = Record<number, ShotStatus>;
 
+type Level = {
+  id: number;
+  sentence: Word[];
+};
+
 export default function GrammarSniper() {
+  const [questions, setQuestions] = useState<Level[]>([]);
   const [score, setScore] = useState(0);
   const [hp, setHp] = useState(3);
   const [currentLevel, setCurrentLevel] = useState(0);
@@ -27,11 +35,33 @@ export default function GrammarSniper() {
   const [gameOver, setGameOver] = useState(false);
   const [gameWin, setGameWin] = useState(false);
   const [explanation, setExplanation] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
 
   const requestRef = useRef<number | null>(null);
   const positionRef = useRef(100);
   const levelTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const currentSentence = GrammarSniper_DATA[currentLevel]?.sentence || [];
+  const currentSentence = questions[currentLevel]?.sentence || [];
+
+  useEffect(() => {
+    const initGame = async () => {
+      try {
+        await seedQuestions();
+        const snapshot = await getDocs(collection(db, 'GrammarSniperGame'));
+        const data = snapshot.docs
+          .map((question) => ({ id: Number(question.data().id), ...question.data() }))
+          .sort((first, second) => first.id - second.id);
+        setQuestions(data as Level[]);
+      } catch (error) {
+        console.error('Error loading Grammar Sniper questions from Firebase:', error);
+        setLoadError('Unable to load Grammar Sniper questions from Firebase.');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    initGame();
+  }, []);
 
   // Tinh so luong error incorrect trong question hien load de biet khi nao hoan bar level
   const totalErrorsInSentence = currentSentence.filter(w => w.isWrong).length;
@@ -76,7 +106,7 @@ export default function GrammarSniper() {
   // Xu ly khi qua man new
   useEffect(() => {
     if (levelComplete && !gameOver && !gameWin) {
-      if (currentLevel + 1 < GrammarSniper_DATA.length) {
+      if (currentLevel + 1 < questions.length) {
         levelTimeoutRef.current = setTimeout(() => {
           setCurrentLevel(prev => prev + 1);
           setShotWords({});
@@ -92,7 +122,7 @@ export default function GrammarSniper() {
         }
       };
     }
-  }, [levelComplete, gameOver, gameWin, currentLevel]);
+  }, [levelComplete, gameOver, gameWin, currentLevel, questions.length]);
 
   // Xu ly khi player "you" (click) vao mot tu
   const handleSnipe = (word: Word) => {
@@ -104,7 +134,7 @@ export default function GrammarSniper() {
       setShotWords(prev => ({ ...prev, [word.id]: 'correct' }));
       setExplanation(`🎯 correct! error: ${word.errorType} -> edit lai bar: "${word.correctText}"`);
       if (correctShotsCount + 1 === totalErrorsInSentence) {
-        if (currentLevel + 1 < GrammarSniper_DATA.length) {
+        if (currentLevel + 1 < questions.length) {
           setExplanation("Congratulations! You have fixed all the errors in this sentence.");
         } else {
           setGameWin(true);
@@ -136,18 +166,26 @@ export default function GrammarSniper() {
     setExplanation("");
   };
 
+  if (loading) {
+    return <div className="min-h-screen bg-gray-900 text-white flex items-center justify-center p-6">Currently loading questions from Firebase...</div>;
+  }
+
+  if (loadError || questions.length === 0) {
+    return <div className="min-h-screen bg-gray-900 text-red-400 flex items-center justify-center p-6">{loadError || 'No Grammar Sniper questions found in Firebase.'}</div>;
+  }
+
   return (
     <div className="flex flex-col items-center justify-between min-h-screen bg-gray-900 text-white p-6 font-sans select-none cursor-crosshair">
       {/* HUD Bar (information score so, HP) */}
       <div className="w-full max-w-4xl flex justify-between items-center bg-gray-800 p-4 rounded-xl shadow-lg border border-gray-700">
         <div>
-          <h1 className="text-xl font-bold text-amber-400 tracking-wider">🎯 GRAMMAR SNIPER</h1>
+          <h1 className="text-xl font-bold text-amber-400 tracking-wider !text-white"> GRAMMAR SNIPER</h1>
           <p className="text-xs text-gray-400 mt-1">Practice your grammar skills with this fun game!</p>
         </div>
         <div className="flex gap-6 text-lg font-semibold">
-          <div>score: <span className="text-green-400 font-mono text-xl">{score}</span></div>
-          <div>Mang (HP): <span className="text-red-500 text-xl">{"❤".repeat(hp)}{"🖤".repeat(3-hp)}</span></div>
-          <div>question: <span className="text-blue-400">{currentLevel + 1}/{GrammarSniper_DATA.length}</span></div>
+          <div>Score: <span className="text-green-400 font-mono text-xl">{score}</span></div>
+          <div>HP: <span className="text-red-500 text-xl">{"❤".repeat(hp)}{"🖤".repeat(3-hp)}</span></div>
+          <div>Question: <span className="text-blue-400">{currentLevel + 1}/{questions.length}</span></div>
         </div>
       </div>
 
