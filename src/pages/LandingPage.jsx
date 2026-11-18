@@ -185,7 +185,7 @@ export default function LandingPage() {
         <FloatingChat userId={guestUser.id} userName={guestUser.name} localOnly />
       )} */}
 
-      {/* 5. CHAN TRANG (FOOTER) */}
+      {/* FOOTER*/}
       {/* <footer style={styles.footer}>
         <div style={styles.container}>
           <p>&copy; {new Date().getFullYear()} IELTS Scoring AI Platform. All rights reserve?.</p>
@@ -280,6 +280,7 @@ const styles = {
     letterSpacing: '-1px',
     lineHeight: '1.2',
     marginBottom: '20px',
+    color: '#111827',
   },
   heroP: {
     fontSize: '19px',
@@ -327,6 +328,7 @@ const styles = {
     fontSize: '32px',
     fontWeight: '700',
     marginBottom: '14px',
+    color: '#111827',
   },
   sectionTitleP: {
     color: '#57606a',
