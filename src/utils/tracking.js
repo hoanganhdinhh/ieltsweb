@@ -1,5 +1,3 @@
-// src/utils/tracking.js
-
 // Define functions to initialize and manage tracking tools such as Google Analytics 4 (GA4) and Facebook Pixel
 export const initGA4 = (measurementId) => {
   // Avoid loading the GA4 script multiple times
@@ -51,6 +49,6 @@ export const initFacebookPixel = (pixelId) => {
 
 // 3. Hàm gọi chung tất cả công cụ theo dõi
 export const startTracking = () => {
-  initGA4('G-XXXXXXXXXX');         // Thay bằng ID GA4 của bạn
+  initGA4('G-3K3DTF804L');         // Thay bằng ID GA4 của bạn
   initFacebookPixel('1234567890'); // Thay bằng Pixel ID của bạn
 };
