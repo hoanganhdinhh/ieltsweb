@@ -76,7 +76,7 @@ const UserLayout = () => {
 export default function App() {
   const COOKIE_NAME = "myAwesomeCookieName";
   const [bannerKey, setBannerKey] = useState(0);
-
+  
    // Initialize tracking when the app loads
   useEffect(() => {
     // const hasConsented = document.cookie.includes('myAwesomeCookieName=true');
