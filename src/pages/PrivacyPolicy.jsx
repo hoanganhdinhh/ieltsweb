@@ -82,7 +82,7 @@ const PrivacyPolicy = () => {
           If you have any questions or concerns about this Privacy Policy, please contact us at:
               </p>
               <ul>
-                <li><strong>Email:</strong> admin@hoanganh.cloud</li>
+                <li><strong>Email:</strong> contact@hoanganh.cloud</li>
                 <li><strong>Phone:</strong> +1 (123) 456-7890</li>
                 <li><strong>Address:</strong> Vietnam</li>
               </ul>

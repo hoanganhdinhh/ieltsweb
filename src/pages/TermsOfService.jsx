@@ -92,7 +92,7 @@ const TermsOfService = () => {
               <h2><span>07</span> Contact Us</h2>
               <p>
                 If you have any questions about these Terms of Service, please contact us at
-                <strong> admin@hoanganh.cloud</strong>.
+                <strong> contact@hoanganh.cloud</strong>.
               </p>
             </section>
           </article>
