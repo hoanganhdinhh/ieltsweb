@@ -63,7 +63,7 @@ export default function UserTransactions() {
       <section className="user-transactions__panel">
         <div className="user-transactions__panel-heading"><div className="user-transactions__title"><IconReceipt size={20} /><div><h2>My Transactions</h2><p>{transactions.length} transactions</p></div></div></div>
         {loading ? <p className="user-transactions__state">Loading transactions...</p> : transactions.length === 0 ? (
-          <div className="user-transactions__empty"><span>🧾</span><h3>No transactions yet</h3><p>Select a Plan to start your practice journey.</p><button type="button" onClick={() => navigate('/subscriptions')}>view cac Plan</button></div>
+          <div className="user-transactions__empty"><span>🧾</span><h3>No transactions yet</h3><p>Select a Plan to start your practice journey.</p><button type="button" onClick={() => navigate('/subscriptions')}>View Plans</button></div>
         ) : (
           <div className="user-transactions__table-wrap"><table className="user-transactions__table"><thead><tr><th> Transaction ID</th><th>Plan</th><th>Amount</th><th>Status</th><th>Time</th></tr></thead><tbody>
             {[...transactions].sort((first, second) => {

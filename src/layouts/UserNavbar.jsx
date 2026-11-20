@@ -30,14 +30,14 @@ const UserNavbar = () => {
       await logout();
       setIsDropdownOpen(false);
       setIsMobileMenuOpen(false);
-      navigate('/', { replace: true });
+      navigate('/login', { replace: true });
     } catch (error) {
       console.error('Error logging out:', error);
     }
   };
   
 
-  // Tu dong dong cac menu khi chuyen trang
+  // Auto-close dropdown and mobile menu when a link is clicked
   const handleLinkClick = () => {
     setIsDropdownOpen(false);
     setIsMobileMenuOpen(false);
