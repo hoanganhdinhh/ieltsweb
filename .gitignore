@@ -26,11 +26,4 @@ dist-ssr
 *.sln
 *.sw?
 
-README.md
-
-
-
-
-
-src/pages/admin/AdminSpeaking
-src/pages//IeltsSpeaking
+README_1.md

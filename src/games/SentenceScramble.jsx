@@ -167,7 +167,7 @@ export default function SentenceScramble() {
                 ))}
                 {provided.placeholder}
                 {selectedWords.length === 0 && (
-                  <span className="text-gray-400 text-sm self-center italic">Keo tha cac manh ghep vao day...</span>
+                  <span className="text-gray-400 text-sm self-center italic">Drag words here to arrange them in the correct order.</span>
                 )}
               </div>
             )}
@@ -213,7 +213,7 @@ export default function SentenceScramble() {
           <div className="bg-green-50 border border-green-200 text-green-800 p-4 rounded-lg mb-4 flex items-start gap-3">
             <CheckCircle className="text-green-600 shrink-0 mt-0.5" />
             <div>
-              <p className="font-bold text-md">correct! structure question rat tot.</p>
+              <p className="font-bold text-md">Correct! Sentence structure is good.</p>
               <p className="text-sm text-green-700 mt-1">{sentenceData.explanation}</p>
             </div>
           </div>

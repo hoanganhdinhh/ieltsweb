@@ -80,7 +80,7 @@ export default function GameMenu() {
                   <span className="card-category">{game.category}</span>
                   <h2>{game.title}</h2>
                   <p>{game.desc.replace(/•/g, '').split('goal:')[0].trim()}</p>
-                  <span className="play-hint">View instructions <span aria-hidden="true">→</span></span>
+                  <span className="play-hint">View instructions</span>
                 </div>
               </div>
             ))}

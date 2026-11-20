@@ -83,7 +83,7 @@ const PrivacyPolicy = () => {
               </p>
               <ul>
                 <li><strong>Email:</strong> contact@hoanganh.cloud</li>
-                <li><strong>Phone:</strong> +1 (123) 456-7890</li>
+                <li><strong>Phone:</strong> +84 855 151 305</li>
                 <li><strong>Address:</strong> Vietnam</li>
               </ul>
             </section>
