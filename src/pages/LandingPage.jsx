@@ -148,7 +148,7 @@ export default function LandingPage() {
             {/* Plan Basic (Free) */}
             <div className="pricing-card" style={styles.pricingCard}>
               <div style={styles.pricingName}>Basic (Free)</div>
-              <div style={styles.pricingPrice}>0d <span style={styles.pricingPriceSpan}>/ Month</span></div>
+              <div style={styles.pricingPrice}>0₫ <span style={styles.pricingPriceSpan}>/ Month</span></div>
               <ul style={styles.pricingFeatures}>
                 <li style={styles.pricingFeaturesLi}>Scoring writing up to 3 times / day</li>
                 <li style={styles.pricingFeaturesLi}>Scoring speaking up to 3 times / day</li>

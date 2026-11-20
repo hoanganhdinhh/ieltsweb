@@ -10,7 +10,7 @@ import './UserBilling.css';
 const BANK_CONFIG = {
   BANK_ID: 'MB', // Bank code (MBBank: MB, Vietcombank: VCB, Vietinbank: CTG, BIDV: BIDV, ACB: ACB, Sacombank: STB, Techcombank: TCB, VPBank: VPB, TPBank: TPB, SHB: SHB)
   ACCOUNT_NO: '0123456789', // Bank account number
-  ACCOUNT_NAME: 'ALAN', // Bank account holder name
+  ACCOUNT_NAME: 'DINH NGUYEN HOANG ANH', // Bank account holder name
   TEMPLATE: 'compact2', // QR template: compact, compact2, qr_only, print
 };
 
@@ -107,7 +107,7 @@ export default function UserSubscriptions() {
     }
   };
 
-  // 3. HÀM XÁC NHẬN ĐÃ CHUYỂN KHOẢN
+  // Function XÁC NHẬN ĐÃ CHUYỂN KHOẢN
   const handleConfirmTransfer = async () => {
     if (!selectedPlan || !pendingTx || !user) return;
     setLoading(true);
@@ -155,7 +155,7 @@ export default function UserSubscriptions() {
           <p>Unlock powerful test prep tools and get closer to your IELTS goals every day.</p>
         </div>
         <button className="user-billing__history-link" type="button" onClick={() => navigate('/transactions')}>
-          View transactions →
+          View transactions
         </button>
       </header>
 
@@ -200,7 +200,7 @@ export default function UserSubscriptions() {
         ))}
       </div>
 
-      {/* 4. MODAL HIỂN THỊ MÃ QR VÀ BẢNG THÔNG TIN CHUYỂN KHOẢN */}
+      {/* MODAL HIỂN THỊ MÃ QR VÀ BẢNG THÔNG TIN CHUYỂN KHOẢN */}
       {selectedPlan && pendingTx && (
         <div className="user-billing__modal-backdrop" role="presentation" onClick={closeModal}>
           <section
@@ -225,7 +225,7 @@ export default function UserSubscriptions() {
               />
             </div>
 
-            {/* Bảng thông tin chi tiết để copy thủ công nếu cần */}
+            {/* Bảng thông tin chi tiết */}
             <table className="user-billing__bank-table" style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '16px', fontSize: '14px' }}>
               <tbody>
                 <tr style={{ borderBottom: '1px solid #eee' }}>
@@ -233,7 +233,7 @@ export default function UserSubscriptions() {
                   <td style={{ padding: '8px 0', textAlign: 'right', fontWeight: '600' }}>{BANK_CONFIG.BANK_ID}</td>
                 </tr>
                 <tr style={{ borderBottom: '1px solid #eee' }}>
-                  <td style={{ padding: '8px 0', color: '#64748b' }}>Số tài khoản:</td>
+                  <td style={{ padding: '8px 0', color: '#64748b' }}>Account Number:</td>
                   <td style={{ padding: '8px 0', textAlign: 'right', fontWeight: '600' }}>
                     {BANK_CONFIG.ACCOUNT_NO}{' '}
                     <button type="button" onClick={() => copyToClipboard(BANK_CONFIG.ACCOUNT_NO)} style={{ border: 'none', background: 'none', cursor: 'pointer' }}>
