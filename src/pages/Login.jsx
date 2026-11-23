@@ -37,7 +37,7 @@ export default function Login() {
 
     } catch (err) {
       setLoading(false);
-      if (err.code === 'auth/invalid-credential') setError('Email hoac password not correct.');
+      if (err.code === 'auth/invalid-credential') setError('Email or password is not correct.');
       else setError(err.message);
     }
   };

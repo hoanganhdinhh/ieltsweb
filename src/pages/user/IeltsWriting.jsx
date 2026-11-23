@@ -45,7 +45,7 @@ export default function IeltsWriting() {
     setResult(null);
 
     try {
-      const response = await axios.post('http://localhost:5000/score', {
+      const response = await axios.post('http://192.168.1.237:5050/score', {
         question: question || "General IELTS writing question",
         essay: essay,
         task_type: taskType
@@ -302,13 +302,13 @@ export default function IeltsWriting() {
               <div style={styles.detailSection}>
                 <h3 style={styles.detailSectionTitle}>Score Breakdown</h3>
                 <div style={styles.detailScoreGrid}>
-                  <div><b>Final Band</b><strong>{selectedHistory.result?.final_band_score ?? 'N/A'}</strong></div>
-                  <div><b>ML Model</b><strong>{selectedHistory.result?.ml_overall_score ?? 'N/A'}</strong></div>
-                  <div><b>Rubric</b><strong>{selectedHistory.result?.rubric_overall_score ?? 'N/A'}</strong></div>
-                  <div><b>Task Achievement</b><strong>{selectedHistory.result?.criteria_scores?.task_achievement ?? 'N/A'}</strong></div>
-                  <div><b>Coherence & Cohesion</b><strong>{selectedHistory.result?.criteria_scores?.coherence_cohesion ?? 'N/A'}</strong></div>
-                  <div><b>Lexical Resource</b><strong>{selectedHistory.result?.criteria_scores?.lexical_resource ?? 'N/A'}</strong></div>
-                  <div><b>Grammar Range & Accuracy</b><strong>{selectedHistory.result?.criteria_scores?.grammar_range_accuracy ?? 'N/A'}</strong></div>
+                  <div><b>Final Band </b><strong>{selectedHistory.result?.final_band_score ?? 'N/A'}</strong></div>
+                  <div><b>ML Model </b><strong>{selectedHistory.result?.ml_overall_score ?? 'N/A'}</strong></div>
+                  <div><b>Rubric </b><strong>{selectedHistory.result?.rubric_overall_score ?? 'N/A'}</strong></div>
+                  <div><b>Task Achievement </b><strong>{selectedHistory.result?.criteria_scores?.task_achievement ?? 'N/A'}</strong></div>
+                  <div><b>Coherence & Cohesion </b><strong>{selectedHistory.result?.criteria_scores?.coherence_cohesion ?? 'N/A'}</strong></div>
+                  <div><b>Lexical Resource </b><strong>{selectedHistory.result?.criteria_scores?.lexical_resource ?? 'N/A'}</strong></div>
+                  <div><b>Grammar Range & Accuracy </b><strong>{selectedHistory.result?.criteria_scores?.grammar_range_accuracy ?? 'N/A'}</strong></div>
                 </div>
               </div>
 

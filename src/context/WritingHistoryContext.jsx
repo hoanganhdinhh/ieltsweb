@@ -39,7 +39,7 @@ export function WritingHistoryProvider({ children }) {
         setLoading(false);
       },
       (error) => {
-        console.error('not the load lich su IELTS Writing:', error);
+        console.error('Error loading writing history:', error);
         setHistory([]);
         setLoading(false);
       },
@@ -50,7 +50,7 @@ export function WritingHistoryProvider({ children }) {
 
   const saveWritingHistory = useCallback(async (submission) => {
     if (!user) {
-      throw new Error('you can sign in de save lich su cham score.');
+      throw new Error('You must be signed in to save writing history.');
     }
 
     await addDoc(collection(db, 'users', user.uid, 'writingHistory'), {
@@ -70,7 +70,7 @@ export function WritingHistoryProvider({ children }) {
 export function useWritingHistory() {
   const context = useContext(WritingHistoryContext);
   if (!context) {
-    throw new Error('useWritingHistory phai duoc correct ben trong WritingHistoryProvider.');
+    throw new Error('useWritingHistory must be used within a WritingHistoryProvider.');
   }
   return context;
 }

@@ -151,9 +151,9 @@ export default function LandingPage() {
               <div style={styles.pricingPrice}>0₫ <span style={styles.pricingPriceSpan}>/ Month</span></div>
               <ul style={styles.pricingFeatures}>
                 <li style={styles.pricingFeaturesLi}>Scoring writing up to 3 times / day</li>
-                <li style={styles.pricingFeaturesLi}>Scoring speaking up to 3 times / day</li>
+                <li style={styles.pricingFeaturesLi}>Scoring speaking up to 1 times / day</li>
                 <li style={styles.pricingFeaturesLi}>Detailed feedback on each essay</li>
-                <li style={{...styles.pricingFeaturesLi, ...styles.disabledFeature}}>No practice games</li>
+                <li style={{...styles.pricingFeaturesLi, ...styles.disabledFeature}}>Practice games</li>
               </ul>
               <Link to={isAuthenticated ? '/dashboard' : '/signup'} style={{...styles.btn, ...styles.btnSecondary, display: 'block'}}>
                 {isAuthenticated ? 'Go to dashboard' : 'Get Started'}
@@ -166,7 +166,7 @@ export default function LandingPage() {
               <div style={styles.pricingName}>Premium</div>
               <div style={styles.pricingPrice}>199.000₫ <span style={styles.pricingPriceSpan}>/ Month</span></div>
               <ul style={styles.pricingFeatures}>
-                <li style={styles.pricingFeaturesLi}>Unlimited scoring for Writing</li>
+                <li style={styles.pricingFeaturesLi}>Unlimited scoring for Writing, Speaking</li>
                 <li style={styles.pricingFeaturesLi}>Free access to all features</li>
                 <li style={styles.pricingFeaturesLi}>Practice games</li>
                 <li style={styles.pricingFeaturesLi}>Support from professional tutors</li>
