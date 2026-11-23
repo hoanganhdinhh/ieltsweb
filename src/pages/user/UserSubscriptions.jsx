@@ -20,7 +20,7 @@ const plans = [
     name: 'Free',
     price: 0,
     description: 'Starting point for your IELTS journey with basic features.',
-    features: ['Access to basic lessons', 'Track your learning progress', 'Some practice games'],
+    features: ['Scoring writing up to 3 times / day', 'Scoring speaking up to 1 times / day', 'Detailed feedback on each essay', 'No practice games'],
     accent: 'slate',
   },
   {
@@ -28,7 +28,7 @@ const plans = [
     name: 'Premium',
     price: 199000,
     description: 'The perfect choice for those who want to make faster progress.',
-    features: ['Access to all IELTS lessons', 'AI-powered Writing feedback', 'Unlock all games', 'Unlimited learning history'],
+    features: ['Unlimited scoring for All', 'Free access to all features', 'Practice games', 'Support from professional tutors'],
     accent: 'blue',
     popular: true,
   }

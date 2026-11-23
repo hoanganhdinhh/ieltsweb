@@ -166,7 +166,7 @@ export default function LandingPage() {
               <div style={styles.pricingName}>Premium</div>
               <div style={styles.pricingPrice}>199.000₫ <span style={styles.pricingPriceSpan}>/ Month</span></div>
               <ul style={styles.pricingFeatures}>
-                <li style={styles.pricingFeaturesLi}>Unlimited scoring for Writing, Speaking</li>
+                <li style={styles.pricingFeaturesLi}>Unlimited scoring for All</li>
                 <li style={styles.pricingFeaturesLi}>Free access to all features</li>
                 <li style={styles.pricingFeaturesLi}>Practice games</li>
                 <li style={styles.pricingFeaturesLi}>Support from professional tutors</li>
