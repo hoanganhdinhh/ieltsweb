@@ -19,9 +19,9 @@ export const initGA4 = (measurementId) => {
   console.log('Successfully initialized Google Analytics 4');
 };
 
-// 2. Hàm khởi tạo Facebook Pixel
+// Define a function to initialize Facebook Pixel
 export const initFacebookPixel = (pixelId) => {
-  // Tránh nạp trùng lặp nhiều lần
+  // Avoid loading the Facebook Pixel script multiple times
   if (window.fbq) return;
 
   !(function (f, b, e, v, n, t, s) {
@@ -47,8 +47,8 @@ export const initFacebookPixel = (pixelId) => {
   console.log('Successfully initialized Facebook');
 };
 
-// 3. Hàm gọi chung tất cả công cụ theo dõi
+// Define a function to start tracking by initializing both GA4 and Facebook Pixel
 export const startTracking = () => {
-  initGA4('G-3K3DTF804L');         // Thay bằng ID GA4 của bạn
-  initFacebookPixel('1234567890'); // Thay bằng Pixel ID của bạn
+  initGA4('G-3K3DTF804L');         // Initialize GA4 with your Measurement ID
+  initFacebookPixel('1234567890'); // Initialize Facebook Pixel with your Pixel ID
 };

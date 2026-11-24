@@ -26,10 +26,10 @@ An interactive web application designed to help learners prepare for the IELTS e
 ### Installation
 ```bash
 # 1. Clone the repository
-git clone https://github.com
+git clone https://github.com/hoanganhdinh/IeltsWeb
 
 # 2. Navigate to the project folder
-cd ielts-quest
+cd IeltsWeb
 
 # 3. Install dependencies
 npm install
@@ -83,5 +83,5 @@ Distributed under the **MIT License**. See `LICENSE` for more information.
 
 ## Contact
 - **Developer:** DINH NGUYEN HOANG ANH
-- **GitHub:** [@username](https://github.com)
+- **GitHub:** [@hoanganhdinh](https://github.com/hoanganhdinh)
 - **Email:** dinhnguyenhoanganh1704@gmail.com
