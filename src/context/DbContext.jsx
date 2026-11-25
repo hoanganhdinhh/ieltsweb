@@ -10,6 +10,7 @@ import {
   updateDoc,
   serverTimestamp,
   getDocs,
+  getDoc,
   query,
   where
 } from "firebase/firestore";
@@ -30,17 +31,31 @@ export const DbProvider = ({ children }) => {
 
   // 2. Khach send request duyet bank transfer (create don pending)
   const createQrTransaction = async (userId, email, amount) => {
-    const snapshot = await getDocs(query(
-      collection(db, "transactions"),
-      where("userId", "==", userId)
-    ));
-    const hasActivePremium = snapshot.docs.some((transaction) => {
-      const data = transaction.data();
-      if (data.status !== "paid" && data.status !== "approved") return false;
-      if (!data.currentPeriodEnd) return true;
-      const expiration = data.currentPeriodEnd.toDate?.() || new Date(data.currentPeriodEnd);
-      return expiration.getTime() > Date.now();
-    });
+    const subscriptionSnapshot = await getDoc(doc(db, "subscriptions", userId));
+    const subscription = subscriptionSnapshot.exists() ? subscriptionSnapshot.data() : null;
+    const expiration = subscription?.currentPeriodEnd;
+    const expirationTime = expiration
+      ? (expiration.toDate?.() || new Date(expiration)).getTime()
+      : null;
+    let hasActivePremium = Boolean(
+      subscription?.plan === "premium" &&
+      subscription.status === "active" &&
+      (expirationTime === null || expirationTime > Date.now())
+    );
+
+    if (!subscriptionSnapshot.exists()) {
+      const legacyTransactions = await getDocs(query(
+        collection(db, "transactions"),
+        where("userId", "==", userId)
+      ));
+      hasActivePremium = legacyTransactions.docs.some((transaction) => {
+        const data = transaction.data();
+        if ((data.status !== "paid" && data.status !== "approved") || data.plan !== "premium") return false;
+        if (!data.currentPeriodEnd) return true;
+        const legacyExpiration = data.currentPeriodEnd.toDate?.() || new Date(data.currentPeriodEnd);
+        return legacyExpiration.getTime() > Date.now();
+      });
+    }
 
     if (hasActivePremium) {
       throw new Error("Premium subscription is still active.");
@@ -61,14 +76,23 @@ export const DbProvider = ({ children }) => {
   // 3. ADMIN bam duyet don: upgrade user va Doi status don cung luc
   const approvePremiumPayment = async (txId, userId) => {
     const batch = writeBatch(db);
+    const currentPeriodEnd = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
     
-    // update status hoa don bar approved
+    // Keep payment history in transactions and the current plan in subscriptions.
     const txRef = doc(db, "transactions", txId);
     batch.update(txRef, {
       status: "paid",
       paidAt: serverTimestamp(),
-      subscriptionStatus: "active",
-      currentPeriodEnd: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
+    });
+
+    const subscriptionRef = doc(db, "subscriptions", userId);
+    batch.set(subscriptionRef, {
+      userId,
+      plan: "premium",
+      status: "active",
+      currentPeriodEnd,
+      transactionId: txId,
+      updatedAt: serverTimestamp(),
     });
 
     // upgrade permission nguoi correct len premium

@@ -24,8 +24,8 @@ export default function AdminTransactions() {
       const snapshot = await getDocs(collection(db, 'transactions'));
       setTransactions(snapshot.docs.map((item) => ({ id: item.id, ...item.data() })));
     } catch (loadError) {
-      console.error('not the load Transaction history:', loadError);
-      setError('not yet the load Transaction history. check permission doc Firestore.');
+      console.error('Error loading transactions:', loadError);
+      setError('Error loading transactions. Please check your permissions in Firestore.');
     } finally { setLoading(false); }
   };
   useEffect(() => { loadTransactions(); }, []);

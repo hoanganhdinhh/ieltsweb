@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import {
   collection,
   doc,
+  getDoc,
   getDocs,
   onSnapshot,
   orderBy,
@@ -9,6 +10,7 @@ import {
   serverTimestamp,
   updateDoc,
   where,
+  writeBatch,
 } from 'firebase/firestore';
 import { IconCheck, IconX, IconSearch } from '@tabler/icons-react';
 import { db } from '../../firebase';
@@ -54,30 +56,55 @@ export default function AdminTransactions() {
     
     setProcessingId(tx.id);
     try {
-      const userTransactions = await getDocs(query(
-        collection(db, 'transactions'),
-        where('userId', '==', tx.userId)
-      ));
-      const alreadyActive = userTransactions.docs.some((transaction) => {
-        const data = transaction.data();
-        if (transaction.id === tx.id || (data.status !== 'paid' && data.status !== 'approved')) return false;
-        if (!data.currentPeriodEnd) return true;
-        const expiration = data.currentPeriodEnd.toDate?.() || new Date(data.currentPeriodEnd);
-        return expiration.getTime() > Date.now();
-      });
+      const subscriptionRef = doc(db, 'subscriptions', tx.userId);
+      const subscriptionSnapshot = await getDoc(subscriptionRef);
+      let alreadyActive = false;
+
+      if (subscriptionSnapshot.exists()) {
+        const subscription = subscriptionSnapshot.data();
+        const expiration = subscription.currentPeriodEnd;
+        const expirationTime = expiration
+          ? (expiration.toDate?.() || new Date(expiration)).getTime()
+          : null;
+        alreadyActive = subscription.plan === 'premium' &&
+          subscription.status === 'active' &&
+          (expirationTime === null || expirationTime > Date.now());
+      } else {
+        const userTransactions = await getDocs(query(
+          collection(db, 'transactions'),
+          where('userId', '==', tx.userId)
+        ));
+        alreadyActive = userTransactions.docs.some((transaction) => {
+          const data = transaction.data();
+          if (transaction.id === tx.id || (data.status !== 'paid' && data.status !== 'approved')) return false;
+          if (!data.currentPeriodEnd) return true;
+          const expiration = data.currentPeriodEnd.toDate?.() || new Date(data.currentPeriodEnd);
+          return expiration.getTime() > Date.now();
+        });
+      }
 
       if (alreadyActive) {
         alert('This user already has an active Premium plan.');
         return;
       }
 
-      // Cập nhật trạng thái giao dịch
-      await updateDoc(doc(db, 'transactions', tx.id), {
+      const currentPeriodEnd = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
+      const batch = writeBatch(db);
+      batch.update(doc(db, 'transactions', tx.id), {
         status: 'paid',
         paidAt: serverTimestamp(),
-        subscriptionStatus: 'active',
-        currentPeriodEnd: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
       });
+      batch.set(subscriptionRef, {
+        userId: tx.userId,
+        userEmail: tx.userEmail || '',
+        plan: tx.plan || 'premium',
+        status: 'active',
+        amount: tx.amount || 0,
+        currentPeriodEnd,
+        transactionId: tx.id,
+        updatedAt: serverTimestamp(),
+      });
+      await batch.commit();
 
       alert(`Confirm received ${formatCurrency(tx.amount)} for order ${tx.orderCode}!`);
     } catch (error) {

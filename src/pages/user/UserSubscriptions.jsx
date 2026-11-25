@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { addDoc, collection, doc, serverTimestamp, updateDoc } from 'firebase/firestore';
+import { addDoc, collection, doc, serverTimestamp, writeBatch } from 'firebase/firestore';
 import { IconCheck, IconCrown, IconSparkles, IconCopy } from '@tabler/icons-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
@@ -114,12 +114,23 @@ export default function UserSubscriptions() {
 
     try {
       // Cập nhật trạng thái giao dịch thành 'paid' (hoặc 'verifying' nếu chờ admin duyệt)
-      await updateDoc(doc(db, 'transactions', pendingTx.docId), {
+      const currentPeriodEnd = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
+      const batch = writeBatch(db);
+      batch.update(doc(db, 'transactions', pendingTx.docId), {
         status: 'paid',
         paidAt: serverTimestamp(),
-        subscriptionStatus: 'active',
-        currentPeriodEnd: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
       });
+      batch.set(doc(db, 'subscriptions', user.uid), {
+        userId: user.uid,
+        userEmail: user.email || '',
+        plan: selectedPlan.id,
+        status: 'active',
+        amount: selectedPlan.price,
+        currentPeriodEnd,
+        transactionId: pendingTx.docId,
+        updatedAt: serverTimestamp(),
+      });
+      await batch.commit();
 
       await refreshSubscription(user);
       setMessage({

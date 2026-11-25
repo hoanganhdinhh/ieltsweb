@@ -21,13 +21,32 @@ export const AuthProvider = ({ children }) => {
     }
 
     try {
+      const subscriptionSnapshot = await getDoc(doc(db, 'subscriptions', currentUser.uid));
+      if (subscriptionSnapshot.exists()) {
+        const subscription = subscriptionSnapshot.data();
+        const expiration = subscription.currentPeriodEnd || null;
+        const expirationTime = expiration
+          ? (expiration.toDate?.() || new Date(expiration)).getTime()
+          : null;
+        const isActive = subscription.plan === 'premium' &&
+          (subscription.status || 'active') === 'active' &&
+          (expirationTime === null || expirationTime > Date.now());
+        setSubscriptionPlan(isActive ? 'premium' : 'free');
+        setSubscriptionExpiresAt(expiration);
+        return;
+      }
+
+      // Older records stored subscription dates directly on paid transactions.
       const transactionsSnapshot = await getDocs(query(
         collection(db, 'transactions'),
         where('userId', '==', currentUser.uid)
       ));
       const paidTransactions = transactionsSnapshot.docs
         .map((transaction) => transaction.data())
-        .filter((transaction) => transaction.status === 'paid' || transaction.status === 'approved')
+        .filter((transaction) =>
+          (transaction.status === 'paid' || transaction.status === 'approved') &&
+          transaction.plan === 'premium'
+        )
         .sort((first, second) => {
           const firstTime = first.paidAt?.toMillis?.() || first.createdAt?.toMillis?.() || 0;
           const secondTime = second.paidAt?.toMillis?.() || second.createdAt?.toMillis?.() || 0;
@@ -46,11 +65,8 @@ export const AuthProvider = ({ children }) => {
         return;
       }
 
-      // Keep existing accounts working until legacy subscription documents are migrated.
-      const legacySubscription = await getDoc(doc(db, 'subscriptions', currentUser.uid));
-      const legacyData = legacySubscription.exists() ? legacySubscription.data() : {};
-      setSubscriptionPlan(legacyData.plan || 'free');
-      setSubscriptionExpiresAt(legacyData.currentPeriodEnd || null);
+      setSubscriptionPlan('free');
+      setSubscriptionExpiresAt(null);
     } catch (error) {
       console.error('not the check plan sign up:', error);
       setSubscriptionPlan('free');
