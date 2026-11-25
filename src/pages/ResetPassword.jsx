@@ -10,29 +10,29 @@ export default function ResetPassword() {
   const handleReset = (e) => {
     e.preventDefault();
     if (password.length < 8) {
-      setError("Mật khẩu phải có ít nhất 8 ký tự.");
+      setError("Password must be at least 8 characters.");
       return;
     }
     if (password !== confirmPassword) {
-      setError("Mật khẩu xác nhận không khớp.");
+      setError("Confirm password does not match.");
       return;
     }
 
-    alert("Đặt lại mật khẩu thành công!");
+    alert("Reset password successful!");
     navigate("/login");
   };
 
   return (
     <div style={styles.container}>
       <form onSubmit={handleReset} style={styles.card}>
-        <h2>Tạo mật khẩu mới</h2>
-        <p style={styles.subText}>Vui lòng nhập mật khẩu mới cho tài khoản.</p>
+        <h2>Reset Password</h2>
+        <p style={styles.subText}>Please enter a new password for your account.</p>
 
         {error && <p style={styles.error}>{error}</p>}
 
         <input
           type="password"
-          placeholder="Mật khẩu mới"
+          placeholder="Enter new password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           style={styles.input}
@@ -41,14 +41,14 @@ export default function ResetPassword() {
 
         <input
           type="password"
-          placeholder="Nhập lại mật khẩu mới"
+          placeholder="Confirm new password"
           value={confirmPassword}
           onChange={(e) => setConfirmPassword(e.target.value)}
           style={styles.input}
           required
         />
 
-        <button type="submit" style={styles.button}>Đổi mật khẩu</button>
+        <button type="submit" style={styles.button}>Reset Password</button>
       </form>
     </div>
   );

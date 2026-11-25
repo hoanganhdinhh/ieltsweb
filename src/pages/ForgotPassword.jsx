@@ -27,14 +27,14 @@ export default function ForgotPassword() {
   return (
     <div style={styles.container}>
       <form onSubmit={handleSubmit} style={styles.card}>
-        <h2>Quên mật khẩu</h2>
-        <p style={styles.subText}>Nhập email của bạn để nhận mã xác thực.</p>
+        <h2>Forgot Password</h2>
+        <p style={styles.subText}>Enter your email to receive a verification code.</p>
 
         {error && <p style={styles.error}>{error}</p>}
 
         <input
           type="email"
-          placeholder="Nhập email..."
+          placeholder="Enter email..."
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           style={styles.input}
@@ -42,7 +42,7 @@ export default function ForgotPassword() {
         />
 
         <button type="submit" disabled={loading} style={styles.button}>
-          {loading ? "Đang gửi..." : "Gửi mã xác nhận"}
+          {loading ? "Sending..." : "Send Verification Code"}
         </button>
       </form>
     </div>
