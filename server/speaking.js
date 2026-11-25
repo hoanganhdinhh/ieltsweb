@@ -2,24 +2,53 @@ import 'dotenv/config';
 import express from 'express';
 import multer from 'multer';
 import fs from 'node:fs';
+import path from 'node:path';
 import cors from 'cors';
 import OpenAI from 'openai';
+import { toFile } from 'openai/uploads';
 
 const app = express();
 const upload = multer({ dest: 'uploads/' });
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 const allowedOrigin = process.env.CORS_ORIGIN || 'http://localhost:5173';
+const supportedAudioExtensions = new Set([
+  'flac',
+  'm4a',
+  'mp3',
+  'mp4',
+  'mpeg',
+  'mpga',
+  'oga',
+  'ogg',
+  'wav',
+  'webm',
+]);
 
 app.use(cors({ origin: allowedOrigin }));
 
 app.post('/api/evaluate-speaking', upload.single('file'), async (req, res) => {
+  if (!req.file) {
+    res.status(400).json({ error: 'Please upload a supported audio file.' });
+    return;
+  }
+
   try {
     const audioPath = req.file.path;
-    const question = req.body.prompt_question || 'General IELTS Speaking';
+    const extension = path.extname(req.file.originalname).slice(1).toLowerCase();
+    if (!supportedAudioExtensions.has(extension)) {
+      res.status(400).json({ error: 'Unsupported audio format. Please record or upload a supported audio file.' });
+      return;
+    }
 
-    // Transcribe the audio using OpenAI's Whisper model
+    const question = req.body.prompt_question || 'General IELTS Speaking';
+    const audioFile = await toFile(
+      fs.createReadStream(audioPath),
+      `speaking.${extension}`,
+      { type: req.file.mimetype.split(';')[0] }
+    );
+
     const transcription = await openai.audio.transcriptions.create({
-      file: fs.createReadStream(audioPath),
+      file: audioFile,
       model: 'whisper-1',
     });
 
@@ -50,16 +79,32 @@ app.post('/api/evaluate-speaking', upload.single('file'), async (req, res) => {
       response_format: { type: 'json_object' },
     });
 
-    // Clean up the uploaded audio file
-    fs.unlinkSync(audioPath);
-
     res.json({
       transcript: userTranscript,
       evaluation: JSON.parse(chatResponse.choices[0].message.content),
     });
   } catch (error) {
-    console.error(error);
-    res.status(500).json({ error: 'Error processing speaking response' });
+    console.error('Error processing speaking response:', {
+      message: error.message,
+      status: error.status,
+      code: error.code,
+      requestID: error.requestID,
+    });
+    res.status(500).json({
+      error: error.status === 400
+        ? 'The transcription service rejected this audio. Please record again using a supported format.'
+        : 'Speaking evaluation failed. Check the Speaking API terminal for details.',
+    });
+  } finally {
+    if (req.file?.path) {
+      try {
+        await fs.promises.unlink(req.file.path);
+      } catch (cleanupError) {
+        if (cleanupError.code !== 'ENOENT') {
+          console.error('Unable to remove uploaded speaking audio:', cleanupError);
+        }
+      }
+    }
   }
 });
 

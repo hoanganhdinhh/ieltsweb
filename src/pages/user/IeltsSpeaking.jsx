@@ -186,6 +186,23 @@ import axios from 'axios';
 
 const speakingApiUrl = import.meta.env.VITE_SPEAKING_API_URL || 'http://localhost:5002';
 const defaultQuestion = 'Describe a memorable event in your life.';
+const criterionLabels = {
+  FC: 'Fluency & Coherence',
+  LR: 'Lexical Resource',
+  GRA: 'Grammatical Range & Accuracy',
+  P: 'Pronunciation',
+};
+
+const getScoreEntries = (scores) => {
+  if (!scores || typeof scores !== 'object' || Array.isArray(scores)) return [];
+  return Object.entries(scores).filter(([, score]) => typeof score === 'number' && Number.isFinite(score));
+};
+
+const getFeedbackEntries = (feedback) => {
+  if (typeof feedback === 'string') return [['Overall Feedback', feedback]];
+  if (!feedback || typeof feedback !== 'object' || Array.isArray(feedback)) return [];
+  return Object.entries(feedback).filter(([, text]) => typeof text === 'string' && text.trim());
+};
 
 function IeltsSpeakingEvaluator() {
   const [isRecording, setIsRecording] = useState(false);
@@ -261,7 +278,12 @@ function IeltsSpeakingEvaluator() {
       setTranscript(response.data.transcript);
       setEvaluation(response.data.evaluation);
     } catch (error) {
-      setError('Can not evaluate at this time. Please check the Speaking API and try again.');
+      setError(
+        error.response?.data?.error ||
+        (error.request
+          ? 'Cannot connect to the Speaking API. Check that its server is running.'
+          : 'Unable to send the recording. Please try again.')
+      );
       console.error('Error when evaluating:', error);
     } finally {
       setLoading(false);
@@ -318,7 +340,7 @@ function IeltsSpeakingEvaluator() {
               </div>
               <audio controls src={audioUrl} style={styles.audio} />
               <button onClick={handleEvaluate} disabled={loading} style={{ ...styles.evaluateButton, opacity: loading ? 0.7 : 1 }}>
-                {loading ? 'Analyzing...' : 'Submit & Get Score →'}
+                {loading ? 'Analyzing...' : 'Submit & Get Score'}
               </button>
             </div>
           )}
@@ -334,9 +356,51 @@ function IeltsSpeakingEvaluator() {
 
           {evaluation && (
             <div style={styles.evaluationCard}>
-              <span style={styles.resultLabel}>AI EVALUATION</span>
-              <h2 style={styles.resultTitle}>IELTS Scoring Results</h2>
-              <pre style={styles.evaluation}>{JSON.stringify(evaluation, null, 2)}</pre>
+              <div style={styles.evaluationHeader}>
+                <div>
+                  <span style={styles.resultLabel}>AI EVALUATION</span>
+                  <h2 style={styles.resultTitle}>IELTS Scoring Results</h2>
+                </div>
+                {typeof evaluation.overall_band === 'number' && Number.isFinite(evaluation.overall_band) && (
+                  <div style={styles.overallBand}>
+                    <span style={styles.overallBandLabel}>OVERALL BAND</span>
+                    <strong style={styles.overallBandValue}>{evaluation.overall_band}</strong>
+                    <small>out of 9</small>
+                  </div>
+                )}
+              </div>
+
+              {getScoreEntries(evaluation.criteria_scores).length > 0 && (
+                <div style={styles.scoreGrid}>
+                  {getScoreEntries(evaluation.criteria_scores).map(([criterion, score]) => (
+                    <div key={criterion} style={styles.scoreItem}>
+                      <span style={styles.scoreName}>{criterionLabels[criterion] || criterion}</span>
+                      <strong style={styles.scoreValue}>{score}<small> / 9</small></strong>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {getFeedbackEntries(evaluation.feedback).length > 0 && (
+                <section style={styles.feedbackSection}>
+                  <h3 style={styles.sectionTitle}>Examiner feedback</h3>
+                  <div style={styles.feedbackList}>
+                    {getFeedbackEntries(evaluation.feedback).map(([criterion, text]) => (
+                      <article key={criterion} style={styles.feedbackItem}>
+                        <h4 style={styles.feedbackItemTitle}>{criterionLabels[criterion] || criterion.replace(/_/g, ' ').replace(/\b\w/g, (letter) => letter.toUpperCase())}</h4>
+                        <p style={styles.feedbackItemText}>{text}</p>
+                      </article>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {typeof evaluation.improved_version === 'string' && evaluation.improved_version.trim() && (
+                <section style={styles.improvedVersion}>
+                  <h3 style={styles.sectionTitle}>Improved answer</h3>
+                  <p style={styles.improvedVersionText}>{evaluation.improved_version}</p>
+                </section>
+              )}
             </div>
           )}
         </div>
@@ -370,10 +434,25 @@ const styles = {
   error: { marginTop: '18px', padding: '12px 14px', border: '1px solid #fecaca', borderRadius: '10px', background: '#fef2f2', color: '#b91c1c', fontSize: '13px' },
   resultCard: { marginTop: '24px', padding: '20px', borderLeft: '4px solid #2563eb', borderRadius: '12px', background: '#eff6ff' },
   evaluationCard: { marginTop: '16px', padding: '20px', border: '1px solid #c7d2fe', borderRadius: '12px', background: '#eef2ff' },
+  evaluationHeader: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '16px', marginBottom: '18px' },
   resultLabel: { color: '#4f46e5', fontSize: '11px', fontWeight: '800', letterSpacing: '1.4px' },
-  resultTitle: { margin: '8px 0 12px', color: '#1e1b4b', fontSize: '20px' },
+  resultTitle: { margin: '8px 0 0', color: '#1e1b4b', fontSize: '20px' },
+  overallBand: { display: 'grid', justifyItems: 'center', minWidth: '100px', padding: '10px 14px', borderRadius: '12px', color: '#fff', background: '#4338ca' },
+  overallBandLabel: { fontSize: '9px', fontWeight: '800', letterSpacing: '1px' },
+  overallBandValue: { fontSize: '30px', lineHeight: 1.15 },
+  scoreGrid: { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(145px, 1fr))', gap: '10px' },
+  scoreItem: { display: 'grid', gap: '8px', padding: '14px', border: '1px solid #dbeafe', borderRadius: '10px', background: '#fff' },
+  scoreName: { color: '#475569', fontSize: '12px', fontWeight: '650' },
+  scoreValue: { color: '#1e1b4b', fontSize: '22px' },
+  feedbackSection: { marginTop: '22px' },
+  sectionTitle: { margin: '0 0 12px', color: '#1e1b4b', fontSize: '15px' },
+  feedbackList: { display: 'grid', gap: '10px' },
+  feedbackItem: { padding: '14px', borderLeft: '3px solid #818cf8', borderRadius: '8px', background: '#fff' },
+  feedbackItemTitle: { margin: '0 0 6px', color: '#334155', fontSize: '13px' },
+  feedbackItemText: { margin: 0, color: '#475569', fontSize: '13px', lineHeight: 1.65 },
+  improvedVersion: { marginTop: '18px', padding: '16px', border: '1px solid #bbf7d0', borderRadius: '10px', background: '#f0fdf4' },
+  improvedVersionText: { margin: 0, color: '#334155', fontSize: '13px', lineHeight: 1.7 },
   transcript: { margin: '10px 0 0', color: '#334155', lineHeight: 1.7 },
-  evaluation: { margin: 0, whiteSpace: 'pre-wrap', overflowX: 'auto', color: '#334155', font: '13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace' }
 };
 
 export default React.memo(IeltsSpeakingEvaluator);
