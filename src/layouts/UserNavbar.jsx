@@ -79,7 +79,7 @@ const UserNavbar = () => {
                 IELTS Writing
               </NavLink>
             </li>
-            <li>
+            {/* <li>
               <NavLink 
                 to="/writing-topics" 
                 className={({ isActive }) => isActive ? 'user-nav-link active' : 'user-nav-link'}
@@ -87,7 +87,7 @@ const UserNavbar = () => {
               >
                 Writing Topics
               </NavLink>
-            </li>
+            </li> */}
             <li>
               <NavLink 
                 to="/speaking" 

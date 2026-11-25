@@ -45,7 +45,7 @@ export default function IeltsWriting() {
     setResult(null);
 
     try {
-      const response = await axios.post('http://192.168.1.237:5050/score', {
+      const response = await axios.post('https://ieltsapi.hoanganh.cloud/score', {
         question: question || "General IELTS writing question",
         essay: essay,
         task_type: taskType
