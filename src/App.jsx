@@ -48,8 +48,8 @@ import AdminSubscriptions from './pages/admin/AdminSubscriptions';
 import AdminTransactions from './pages/admin/AdminTransactions';
 import AdminGameQuestions from './pages/admin/AdminGameQuestions';
 import AdminWritingTopics from './pages/admin/AdminWritingTopics';
-import AdminReading from './pages/admin/AdminReading';
-import AdminListening from './pages/admin/AdminListening';
+import AdminReadingList from './pages/admin/AdminReadingList';
+import AdminListeningList from './pages/admin/AdminListeningList';
 import AdminManageChats from './pages/admin/AdminManageChats';
 import AdminSettings from './pages/admin/AdminSettings';
 
@@ -163,8 +163,8 @@ export default function App() {
             <Route path="transactions" element={<AdminTransactions />} />
             <Route path="content" element={<AdminGameQuestions />} />
             <Route path="writing-topics" element={<AdminWritingTopics />} />
-            <Route path="reading" element={<AdminReading />} />
-            <Route path="listening" element={<AdminListening />} />
+            <Route path="reading" element={<AdminReadingList />} />
+            <Route path="listening" element={<AdminListeningList />} />
             <Route path="chat" element={<AdminManageChats />} />
             <Route path="settings" element={<AdminSettings />} />
 
