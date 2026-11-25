@@ -293,6 +293,7 @@ export default function AdminListeningList() {
             </label>
             <label>
               Test Title
+                <span>Enter a title for the test</span>
               <input
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
@@ -403,6 +404,7 @@ export default function AdminListeningList() {
                 <div className="admin-listening__question-fields">
                   <label>
                     Question Type
+                    <span>Select the type of question</span>
                     <select
                       value={question.type}
                       onChange={(event) =>
@@ -418,6 +420,7 @@ export default function AdminListeningList() {
                     <span>Enter the correct answer exactly (e.g., 250 or A)</span>
                     <input
                       value={question.correctAnswer}
+                      placeholder="Enter the correct answer"
                       onChange={(event) =>
                         handleQuestionChange(
                           questionIndex,
