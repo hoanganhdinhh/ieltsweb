@@ -213,7 +213,7 @@ export default function AdminReadingList() {
         })),
       });
       window.alert(
-        isEditing ? 'Successfully updated the reading!' : 'Successfully created a new reading!'
+        isEditing ? 'Successfully updated the reading!' : 'Successfully created a reading!'
       );
       await fetchReadings();
       resetForm();
@@ -553,7 +553,7 @@ export default function AdminReadingList() {
           <div className="admin-reading__actions">
             <span><IconUpload size={15} /> Data will be saved to Firestore</span>
             <button className="admin-reading__save" type="submit" disabled={saving}>
-              {saving ? 'Saving...' : isEditing ? 'Update test' : 'Save test'}
+              {saving ? 'Saving...' : isEditing ? 'Update test' : 'Save'}
             </button>
           </div>
         </div>

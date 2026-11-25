@@ -477,8 +477,8 @@ export default function AdminListeningList() {
             {saving
               ? 'Saving...'
               : editingId
-                ? 'Update Test'
-                : 'Save Listening Test'}
+                ? 'Update'
+                : 'Save'}
           </button>
         </div>
       </form>
