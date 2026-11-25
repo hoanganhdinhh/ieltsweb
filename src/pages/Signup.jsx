@@ -20,14 +20,14 @@ export default function SignUp() {
     setError('');
     setLoading(true);
     try {
-      // 1. create account Firebase Auth
+      // Create user with email and password using Firebase Authentication
       const userCredential = await createUserWithEmailAndPassword(auth, email, password);
       const user = userCredential.user;
 
-      // 2. create ma OTP random 6 so
+      // Generate a 6-digit OTP code
       const otpCode = Math.floor(100000 + Math.random() * 900000).toString();
 
-      // 3. save information OTP va information user vao Firestore
+      // Save user info to Firestore and create OTP verification record
       await setDoc(doc(db, "users", user.uid), {
         fullName: fullName,
         email: email,
@@ -42,11 +42,11 @@ export default function SignUp() {
         expiresAt: Date.now() + 5 * 60 * 1000 // 5 minutes expiration
       });
 
-      // 4. Send OTP to user's email via backend API (Node.js/Express)
+      // Send OTP to user's email via backend API (Node.js/Express)
       const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
       await axios.post(`${apiUrl}/api/send-otp`, { email, otp: otpCode });
 
-      // 5. Chuyen sang screen enter OTP
+      // Navigate to VerifyOTP page with email and uid
       setLoading(false);
       navigate('/verify-otp', { state: { email, uid: user.uid } });
 
@@ -58,12 +58,12 @@ export default function SignUp() {
     }
   };
 
-  // sign in nhanh bang Google (not can OTP)
+  // Sign in with Google, then save user info to Firestore and navigate to dashboard
   const handleGoogleSignIn = async () => {
     const provider = new GoogleAuthProvider();
     try {
       const result = await signInWithPopup(auth, provider);
-      // save information user truc continue voi verified = true
+      // Save user info to Firestore (if not already exists)
       await setDoc(doc(db, "users", result.user.uid), {
         fullName: result.user.displayName,
         email: result.user.email,
@@ -103,7 +103,7 @@ export default function SignUp() {
         <h2 style={styles.title}>Sign up for IELTS Engine</h2>
         <p style={styles.subtitle}>Create an account to use IELTS Engine</p>
         
-        {/* Nut sign in ben thu ba */}
+        {/* Social login buttons */}
         <div style={styles.socialGroup}>
           <button onClick={handleGoogleSignIn} style={styles.socialButton}>
             <img src={googleLogo} alt="Google" style={styles.socialIcon} />

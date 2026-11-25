@@ -12,7 +12,7 @@ export default function Login() {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  // sign in bang Email + Password (Can check status OTP)
+  // Sign in with Email and Password
   const handleLogin = async (e) => {
     e.preventDefault();
     setError('');
@@ -22,12 +22,12 @@ export default function Login() {
       const userCredential = await signInWithEmailAndPassword(auth, email, password);
       const user = userCredential.user;
 
-      // check trong Firestore view account nay da kich hoat OTP not yet
+      // Check if the user has verified their email
       const userDoc = await getDoc(doc(db, "users", user.uid));
       
       if (userDoc.exists() && userDoc.data().verified === false) {
         setLoading(false);
-        // Neu not yet verify OTP, da sang trang Verify OTP ngay
+        // If the user has not verified their email, navigate to the VerifyOTP page with email and uid
         navigate('/verify-otp', { state: { email: user.email, uid: user.uid } });
         return;
       }
@@ -42,7 +42,7 @@ export default function Login() {
     }
   };
 
-  // Cac ham Social Login tu dong dieu huong thang den Dashboard
+  // Sign in with Google
   const handleGoogleSignIn = async () => {
     const provider = new GoogleAuthProvider();
     try {
@@ -52,6 +52,7 @@ export default function Login() {
     } catch (err) { setError(err.message); }
   };
 
+  // Sign in with Apple
   const handleAppleSignIn = async () => {
     const provider = new OAuthProvider('apple.com');
     try {
