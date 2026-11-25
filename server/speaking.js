@@ -35,7 +35,7 @@ app.post('/api/evaluate-speaking', upload.single('file'), async (req, res) => {
       4. Pronunciation (feedback based on the quality of pronunciation, intonation, and stress)
       
       Provide a JSON response with the following structure:
-      - overall_band: (Real number, ví dụ 6.5)
+      - overall_band: (Real number, for example 6.5)
       - criteria_scores: { "FC": number, "LR": number, "GRA": number }
       - feedback: Detailed feedback on strengths and weaknesses.
       - improved_version: Write a better version of the text (Band 8.0+).

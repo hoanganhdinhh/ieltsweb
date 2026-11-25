@@ -120,7 +120,7 @@ export default function AdminSubscriptions() {
           <span><small>Premium share</small><strong>{subscriptions.length ? `${Math.round((countForPlan('premium') / subscriptions.length) * 100)}%` : '0%'}</strong></span>
         </div>
       </div>
-      <div className="admin-plan-grid">
+      {/* <div className="admin-plan-grid">
         {defaultPlans.map((plan) => (
           <article className={`admin-plan-card admin-plan-card--${plan.color}`} key={plan.id}>
             <div className="admin-plan-card__heading"><div className="admin-plan-card__icon">{plan.id === 'premium' ? <IconCrown size={20} /> : <IconUsers size={20} />}</div><span className="admin-plan-card__tag">{plan.id === 'premium' ? 'POPULAR' : 'DEFAULT'}</span></div>
@@ -129,7 +129,7 @@ export default function AdminSubscriptions() {
             <div className="admin-plan-card__footer"><span>Active subscribers</span><b>{countForPlan(plan.id)}</b></div>
           </article>
         ))}
-      </div>
+      </div> */}
       <section className="admin-billing__panel">
         <div className="admin-billing__panel-heading">
           <div><h3>Subscription records</h3><p>Current plan records from the <code>subscriptions</code> collection</p></div>

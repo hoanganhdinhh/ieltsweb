@@ -143,7 +143,7 @@ export default function AdminTransactions() {
   });
 
   const summary = [
-    { label: 'Pending', value: transactions.filter((tx) => tx.status === 'verifying').length, tone: 'warning' },
+    { label: 'Pending', value: transactions.filter((tx) => tx.status === 'pending').length, tone: 'warning' },
     { label: 'Paid', value: transactions.filter((tx) => tx.status === 'paid').length, tone: 'success' },
     { label: 'Total Transactions', value: transactions.length, tone: 'primary' },
     {
@@ -153,7 +153,7 @@ export default function AdminTransactions() {
     },
   ];
 
-  // Hiển thị nhãn trạng thái
+  // logic to render status badge with different colors based on status
   const renderStatusBadge = (status) => {
     const styles = {
       pending: { bg: '#f1f5f9', color: '#475569', label: 'Pending' },
@@ -182,7 +182,7 @@ export default function AdminTransactions() {
     <div className="admin-transactions">
       <header className="admin-transactions__intro">
         <div>
-          <span className="admin-transactions__eyebrow">Payment center</span>
+          {/* <span className="admin-transactions__eyebrow">Payment center</span> */}
           <h2>Manage Transactions</h2>
           <p>Quickly reconcile payments and activate student packages.</p>
         </div>
@@ -202,11 +202,11 @@ export default function AdminTransactions() {
         <div className="admin-transactions__toolbar">
           <div className="admin-transactions__tabs">
           {[
-            { id: 'verifying', label: 'Verifying' },
-            { id: 'paid', label: 'Paid' },
-            { id: 'pending', label: 'Pending' },
-            { id: 'rejected', label: 'Rejected' },
             { id: 'all', label: 'All' },
+            { id: 'pending', label: 'Pending' },
+            { id: 'paid', label: 'Paid' },
+            { id: 'rejected', label: 'Rejected' },
+            { id: 'verifying', label: 'Verifying' },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -223,7 +223,7 @@ export default function AdminTransactions() {
             <IconSearch size={18} />
           <input
             type="text"
-            placeholder="Search by IELTS code... or email"
+            placeholder="Search by IELTS code or email"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />

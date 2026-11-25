@@ -60,7 +60,7 @@ export default function AdminUsers() {
     try {
       await updateDoc(doc(db, 'users', user.id), { role, roleUpdatedAt: serverTimestamp() });
       setUsers((current) => current.map((item) => item.id === user.id ? { ...item, role } : item));
-      setNotice(`Da ${role === 'admin' ? 'upgrade' : 'revoke'} permission admin cho ${user.email}.`);
+      setNotice(`Successfully ${role === 'admin' ? 'upgrade' : 'revoke'} permission admin for ${user.email}.`);
     } catch (updateError) {
       console.error('Error updating user role:', updateError);
       setError('Error updating user role. Please check Firestore Rules.');
@@ -169,13 +169,13 @@ export default function AdminUsers() {
         ) : (
           <div className="admin-users__table-wrap">
             <table className="admin-users__table">
-              <thead><tr><th>User</th><th>Role</th><th>Plan</th><th>Status</th><th>Actions</th></tr></thead>
+              <thead><tr><th>User</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
               <tbody>
                 {filteredUsers.map((user) => (
                   <tr key={user.id}>
                     <td><div className="admin-users__identity"><span>{user.name[0].toUpperCase()}</span><div><strong>{user.name}</strong><small>{user.email}</small></div></div></td>
                     <td><select className={`admin-users__role-select admin-users__role-select--${user.role}`} value={user.role} onChange={(event) => updateRole(user, event.target.value)}><option value="user">User</option><option value="admin">Admin</option></select></td>
-                    <td><span className={`admin-users__plan admin-users__plan--${user.plan}`}>{user.plan === 'premium' && <IconCrown size={13} />}{user.plan}</span></td>
+                    {/* <td><span className={`admin-users__plan admin-users__plan--${user.plan}`}>{user.plan === 'premium' && <IconCrown size={13} />}{user.plan}</span></td> */}
                     <td><span className={`admin-users__status ${user.verified ? 'is-verified' : ''}`}><i />{user.verified ? 'Verified' : 'Pending'}</span></td>
                     <td><div className="admin-users__actions"><button type="button" title="Change role" onClick={() => updateRole(user, user.role === 'admin' ? 'user' : 'admin')}><IconShield size={15} /></button><button type="button" title="Delete profile" onClick={() => removeProfile(user)}><IconTrash size={15} /></button></div></td>
                   </tr>

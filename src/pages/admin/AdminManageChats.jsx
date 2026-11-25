@@ -107,7 +107,7 @@ export default function AdminManageChats() {
   };
 
   const handleRecallMessage = async (messageId) => {
-    if (!selectedUser || !window.confirm('Recall this message?')) return;
+    if (!selectedUser || !window.confirm('Delete this message?')) return;
 
     try {
       await updateDoc(doc(db, 'chats', selectedUser.id, 'messages', messageId), {
@@ -192,7 +192,7 @@ export default function AdminManageChats() {
                   <div className={`admin-chat__message-row ${msg.senderRole === 'admin' ? 'is-admin' : ''}`} key={msg.id}>
                     <div className={`admin-chat__message ${msg.recalled ? 'is-recalled' : ''}`}>
                       <p>{msg.text}</p>
-                      <time>{msg.createdAt?.toDate ? msg.createdAt.toDate().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'currently send'}</time>
+                      <time>{msg.createdAt?.toDate ? msg.createdAt.toDate().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Currently send'}</time>
                     </div>
                     <button
                       className="admin-chat__delete-message"
