@@ -50,5 +50,5 @@ export const initFacebookPixel = (pixelId) => {
 // Define a function to start tracking by initializing both GA4 and Facebook Pixel
 export const startTracking = () => {
   initGA4('G-3K3DTF804L');         // Initialize GA4 with your Measurement ID
-  initFacebookPixel('1234567890'); // Initialize Facebook Pixel with your Pixel ID
+  // initFacebookPixel('1234567890'); // Initialize Facebook Pixel with your Pixel ID
 };
