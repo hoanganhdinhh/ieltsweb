@@ -1,59 +1,83 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { sendPasswordResetEmail } from 'firebase/auth';
+import { IconArrowLeft, IconCheck, IconMail } from '@tabler/icons-react';
+import { auth } from '../firebase';
+import './ForgotPassword.css';
 
 export default function ForgotPassword() {
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const navigate = useNavigate();
+  const [error, setError] = useState('');
+  const [sent, setSent] = useState(false);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!email.includes("@")) {
-      setError("Vui lòng nhập email hợp lệ.");
-      return;
-    }
-
-    setError("");
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    setError('');
+    setSent(false);
     setLoading(true);
 
-    // Giả lập gọi API gửi mã OTP
-    setTimeout(() => {
+    try {
+      await sendPasswordResetEmail(auth, email.trim());
+      setSent(true);
+    } catch (sendError) {
+      console.error('Error sending password reset email:', sendError);
+      const messages = {
+        'auth/invalid-email': 'Please enter a valid email address.',
+        'auth/user-not-found': 'No account was found with this email address.',
+        'auth/too-many-requests': 'Too many requests. Please wait a moment and try again.',
+        'auth/operation-not-allowed': 'Password reset is not enabled for this Firebase project.',
+      };
+      setError(messages[sendError.code] || 'Unable to send a password reset email. Please try again.');
+    } finally {
       setLoading(false);
-      navigate("/verify-otp", { state: { email } });
-    }, 800);
+    }
   };
 
   return (
-    <div style={styles.container}>
-      <form onSubmit={handleSubmit} style={styles.card}>
-        <h2>Forgot Password</h2>
-        <p style={styles.subText}>Enter your email to receive a verification code.</p>
+    <main className="forgot-page">
+      <section className="forgot-content">
+        <div className="forgot-card">
+          <Link className="forgot-back" to="/login"><IconArrowLeft size={17} /> Back to login</Link>
 
-        {error && <p style={styles.error}>{error}</p>}
+          <h2>{sent ? 'Check your inbox' : 'Forgot your password?'}</h2>
+          <p className="forgot-card__description">
+            {sent
+              ? 'If an account exists for this address, you’ll receive a secure link to reset your password.'
+              : 'Enter the email linked to your account and we’ll send you a reset link.'}
+          </p>
 
-        <input
-          type="email"
-          placeholder="Enter email..."
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          style={styles.input}
-          required
-        />
+          {sent && (
+            <div className="forgot-message forgot-message--success" role="status">
+              <IconCheck size={18} />
+              <span>Check your inbox and spam folder for the password reset email.</span>
+            </div>
+          )}
+          {error && <div className="forgot-message forgot-message--error" role="alert">{error}</div>}
 
-        <button type="submit" disabled={loading} style={styles.button}>
-          {loading ? "Sending..." : "Send Verification Code"}
-        </button>
-      </form>
-    </div>
+          <form className="forgot-form" onSubmit={handleSubmit}>
+            <label htmlFor="reset-email">Email address</label>
+            <div className="forgot-form__input-wrap">
+              <IconMail size={19} />
+              <input
+                id="reset-email"
+                type="email"
+                autoComplete="email"
+                placeholder="you@example.com"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                required
+              />
+            </div>
+            <button type="submit" disabled={loading}>
+              {loading ? <><span className="forgot-spinner" /> Sending link...</> : sent ? 'Send another reset link' : 'Send reset link'}
+            </button>
+          </form>
+
+          <p className="forgot-card__help">Need help? Contact our support team.</p>
+        </div>
+        <footer className="forgot-footer">IELTS Engine <span>·</span> Keep learning, keep growing</footer>
+      </section>
+    </main>
   );
 }
-
-const styles = {
-  container: { display: "flex", justifyContent: "center", alignItems: "center", minHeight: "100vh", background: "#f5f5f5" },
-  card: { background: "#fff", padding: "32px", borderRadius: "8px", width: "100%", maxWidth: "400px", boxShadow: "0 2px 10px rgba(0,0,0,0.1)" },
-  subText: { color: "#666", fontSize: "14px", marginBottom: "16px" },
-  input: { width: "100%", padding: "10px", marginBottom: "16px", borderRadius: "6px", border: "1px solid #ccc", boxSizing: "border-box" },
-  button: { width: "100%", padding: "10px", background: "#1677ff", color: "#fff", border: "none", borderRadius: "6px", cursor: "pointer" },
-  error: { color: "red", fontSize: "13px", marginBottom: "10px" }
-};

@@ -90,6 +90,9 @@ export default function Login() {
           <div style={styles.inputGroup}>
             <label style={styles.label}>Password</label>
             <input type="password" placeholder="••••••••" style={styles.input} value={password} onChange={e => setPassword(e.target.value)} required />
+            <div style={{ textAlign: 'right', marginTop: '8px', fontSize: '14px' }}>
+              <Link to="/forgot-password" style={styles.link}>Forgot password?</Link>
+            </div>
           </div>
           <button type="submit" disabled={loading} style={styles.button}>
             {loading ? 'Logging in...' : 'Login'}

@@ -41,6 +41,10 @@ cp .env.example .env
 npm run dev
 ```
 
+### Password reset
+
+The login page sends password reset emails through Firebase Authentication. The default Firebase email action page can reset the password directly. To use the app's `/reset-password` page, configure the Password reset email action URL in Firebase Console to `https://your-domain/reset-password` and add the domain to Firebase Authentication's authorized domains.
+
 ## Usage
 Provide basic usage instructions, code examples, or screenshots/GIFs of the app in action.
 
