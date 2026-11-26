@@ -126,7 +126,7 @@ export default function AdminManageChats() {
         <div>
           {/* <span className="admin-chat__eyebrow">Customer care</span> */}
           <h2>Chat Support</h2>
-          {/* <p>Ho tro va trao doi truc continue voi Student.</p> */}
+          {/* <p>Get help and support from our team.</p> */}
         </div>
         <div className="admin-chat__summary">
           <span className="admin-chat__summary-dot" />
@@ -163,7 +163,7 @@ export default function AdminManageChats() {
                 <span className="admin-chat__avatar">{user.name.charAt(0).toUpperCase()}</span>
                 <span className="admin-chat__user-copy">
                   <strong>{user.name}</strong>
-                  <small>{user.email || 'learn vien'}</small>
+                  <small>{user.email || 'Learner'}</small>
                 </span>
                 <span className="admin-chat__online" />
               </button>
