@@ -9,7 +9,7 @@ import './UserBilling.css';
 // 1. CẤU HÌNH TÀI KHOẢN NGÂN HÀNG NHẬN TIỀN (Dùng chuẩn VietQR)
 const BANK_CONFIG = {
   BANK_ID: 'MB', // Bank code (MBBank: MB, Vietcombank: VCB, Vietinbank: CTG, BIDV: BIDV, ACB: ACB, Sacombank: STB, Techcombank: TCB, VPBank: VPB, TPBank: TPB, SHB: SHB)
-  ACCOUNT_NO: '0123456789', // Bank account number
+  ACCOUNT_NO: '0855151305', // Bank account number
   ACCOUNT_NAME: 'DINH NGUYEN HOANG ANH', // Bank account holder name
   TEMPLATE: 'compact2', // QR template: compact, compact2, qr_only, print
 };
