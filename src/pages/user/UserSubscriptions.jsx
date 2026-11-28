@@ -6,7 +6,7 @@ import { useAuth } from '../../context/AuthContext';
 import { db } from '../../firebase';
 import './UserBilling.css';
 
-// 1. CẤU HÌNH TÀI KHOẢN NGÂN HÀNG NHẬN TIỀN (Dùng chuẩn VietQR)
+// Config VietQR
 const BANK_CONFIG = {
   BANK_ID: 'MB', // Bank code (MBBank: MB, Vietcombank: VCB, Vietinbank: CTG, BIDV: BIDV, ACB: ACB, Sacombank: STB, Techcombank: TCB, VPBank: VPB, TPBank: TPB, SHB: SHB)
   ACCOUNT_NO: '0855151305', // Bank account number
@@ -54,7 +54,7 @@ export default function UserSubscriptions() {
     (subscriptionExpiresAt.toDate?.() || new Date(subscriptionExpiresAt)).getTime() > Date.now()
   );
 
-  // 2. HÀM XỬ LÝ KHI BẤM NÚT "SUBSCRIBE NOW" -> TẠO GIAO DỊCH & MÃ QR
+  //  Function handle when user selects a plan
   const handleSelectPlan = async (plan) => {
     if (!user) {
       setMessage({ type: 'error', text: 'Please log in to subscribe to a plan.' });
@@ -75,22 +75,22 @@ export default function UserSubscriptions() {
     setMessage({ type: '', text: '' });
 
     try {
-      // Tạo trước giao dịch ở trạng thái 'pending' để lấy ID duy nhất
+      // Create a new transaction document in Firestore
       const transactionRef = await addDoc(collection(db, 'transactions'), {
         userId: user.uid,
         userEmail: user.email || '',
         plan: plan.id,
         planName: plan.name,
         amount: plan.price,
-        status: 'pending', // Chờ thanh toán
+        status: 'pending', // pending until user confirms payment
         paymentMethod: 'vietqr',
         createdAt: serverTimestamp(),
       });
 
-      // Lấy 8 ký tự đầu của Document ID làm mã đơn hàng ngắn gọn
+      // Generate a unique order code for the transaction
       const orderCode = `IELTS ${transactionRef.id.slice(0, 8).toUpperCase()}`;
 
-      // Tạo link ảnh QR động từ VietQR
+      // Generate QR code URL using VietQR service
       const qrUrl = `https://img.vietqr.io/image/${BANK_CONFIG.BANK_ID}-${BANK_CONFIG.ACCOUNT_NO}-${BANK_CONFIG.TEMPLATE}.png?amount=${plan.price}&addInfo=${encodeURIComponent(orderCode)}&accountName=${encodeURIComponent(BANK_CONFIG.ACCOUNT_NAME)}`;
 
       setSelectedPlan(plan);
@@ -161,7 +161,7 @@ export default function UserSubscriptions() {
     <div className="user-billing">
       <header className="user-billing__header">
         <div>
-          <span className="user-billing__eyebrow">IELTS Engine · MEMBERSHIP</span>
+          <span className="user-billing__eyebrow">IELTS Engine</span>
           <h1>Choose the right plan for you</h1>
           <p>Unlock powerful test prep tools and get closer to your IELTS goals every day.</p>
         </div>
@@ -211,7 +211,7 @@ export default function UserSubscriptions() {
         ))}
       </div>
 
-      {/* MODAL HIỂN THỊ MÃ QR VÀ BẢNG THÔNG TIN CHUYỂN KHOẢN */}
+      {/* MODAL display QR code and payment information */}
       {selectedPlan && pendingTx && (
         <div className="user-billing__modal-backdrop" role="presentation" onClick={closeModal}>
           <section
@@ -227,7 +227,7 @@ export default function UserSubscriptions() {
             <span className="user-billing__eyebrow">SCAN QR CODE TO PAY</span>
             <h2 id="purchase-title">{selectedPlan.name} Plan</h2>
 
-            {/* Ảnh mã QR */}
+            {/* image of QR Code */}
             <div className="user-billing__qr-box" style={{ textAlign: 'center', margin: '16px 0' }}>
               <img
                 src={pendingTx.qrUrl}
@@ -236,7 +236,7 @@ export default function UserSubscriptions() {
               />
             </div>
 
-            {/* Bảng thông tin chi tiết */}
+            {/* Payment Information */}
             <table className="user-billing__bank-table" style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '16px', fontSize: '14px' }}>
               <tbody>
                 <tr style={{ borderBottom: '1px solid #eee' }}>

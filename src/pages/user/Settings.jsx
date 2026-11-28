@@ -27,7 +27,7 @@ export default function Settings() {
   const [passwordLoading, setPasswordLoading] = useState(false);
   const [message, setMessage] = useState({ text: '', type: '' });
 
-  // Tu dong do data user hien load tu Firebase vao form khi vao trang
+  // Load user information from Firestore when component mounts
   useEffect(() => {
     if (currentUser) {
       setDisplayName(currentUser.displayName || '');
@@ -37,7 +37,7 @@ export default function Settings() {
         setAvatarURL(data.avatarURL || '');
         setAvatarStoragePath(data.avatarStoragePath || '');
       }).catch((error) => {
-        console.error('not the load information avatar:', error);
+        console.error('Error loading avatar information:', error);
       });
     }
   }, [currentUser]);
@@ -166,7 +166,7 @@ export default function Settings() {
       setNewPassword('');
       setConfirmPassword('');
     } catch (error) {
-      // Firebase request sign in lai gan day (Recent Login) neu doi password nhay cam
+      // Handle specific error cases, such as requiring recent login
       if (error.code === 'auth/requires-recent-login') {
         showAlert('Please sign out and sign in again to proceed.', 'error');
       } else {
@@ -184,7 +184,7 @@ export default function Settings() {
         <p style={styles.subtitle}>Manage your personal profile and security settings for your account.</p>
       </div>
 
-      {/* display thong bao neu co */}
+      {/* Message Display */}
       {message.text && (
         <div style={{
           ...styles.alert,
@@ -197,7 +197,7 @@ export default function Settings() {
       )}
 
       <div style={styles.grid}>
-        {/* CHINH edit information CA receive */}
+        {/* CARD: Personal Information */}
         <div style={styles.card}>
           <h2 style={styles.sectionTitle}>Personal Information</h2>
           <form onSubmit={handleUpdateProfile}>
@@ -210,7 +210,7 @@ export default function Settings() {
               <label style={styles.label}>Name</label>
               <input type="text" placeholder="Enter your name..." value={displayName} onChange={(e) => setDisplayName(e.target.value)} style={styles.input} />
             </div>
-
+{/* 
             <div style={styles.inputGroup}>
               <label style={styles.label}>Avatar</label>
               <input type="file" accept="image/*" onChange={handleAvatarChange} style={styles.input} />
@@ -227,7 +227,7 @@ export default function Settings() {
                     </button>
                   </div>
                 )}
-            </div>
+            </div> */}
 
             <button type="submit" disabled={profileLoading} style={styles.saveBtn}>
               {profileLoading ? ' Saving...' : 'Save Changes'}
@@ -235,7 +235,7 @@ export default function Settings() {
           </form>
         </div>
 
-        {/* THAY DOI password BAO MAT */}
+        {/* CARD: Security & Password */}
         <div style={styles.card}>
           <h2 style={styles.sectionTitle}>Security & Password</h2>
           <form onSubmit={handleUpdatePassword}>
@@ -264,7 +264,7 @@ export default function Settings() {
   );
 }
 
-// Khung styles dong bo giao dien Workspace sang edit
+// Styles object for inline styling
 const styles = {
   container: {
     maxWidth: '1200px',
