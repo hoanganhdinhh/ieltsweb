@@ -81,7 +81,7 @@ export const AuthProvider = ({ children }) => {
         if (currentUser) {
           const userDoc = await getDoc(doc(db, 'users', currentUser.uid));
           const userData = userDoc.exists() ? userDoc.data() : {};
-          setUser({ ...currentUser, avatarURL: userData.avatarURL || '' });
+          setUser({ ...currentUser, ...userData, avatarURL: userData.avatarURL || '' });
           setIsAdmin(userData.role === 'admin');
           await refreshSubscription(currentUser);
         } else {
@@ -107,7 +107,7 @@ export const AuthProvider = ({ children }) => {
     await auth.currentUser.reload();
     const userDoc = await getDoc(doc(db, 'users', auth.currentUser.uid));
     const userData = userDoc.exists() ? userDoc.data() : {};
-    setUser({ ...auth.currentUser, avatarURL: userData.avatarURL || '' });
+    setUser({ ...auth.currentUser, ...userData, avatarURL: userData.avatarURL || '' });
   };
 
   return (

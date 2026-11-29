@@ -16,7 +16,15 @@ export default function AdminManageChats() {
     const mergeUsers = (incomingUsers) => {
       setActiveUsers((currentUsers) => {
         const usersById = new Map(currentUsers.map((user) => [user.id, user]));
-        incomingUsers.forEach((user) => usersById.set(user.id, { ...usersById.get(user.id), ...user }));
+        incomingUsers.forEach((user) => {
+          const existingUser = usersById.get(user.id);
+          usersById.set(user.id, {
+            ...existingUser,
+            ...user,
+            name: user.name || existingUser?.name || user.id,
+            email: user.email || existingUser?.email || '',
+          });
+        });
         return Array.from(usersById.values());
       });
     };
@@ -28,7 +36,7 @@ export default function AdminManageChats() {
           const user = userDoc.data();
           return {
             id: userDoc.id,
-            name: user.displayName || user.name || user.email || userDoc.id,
+            name: user.fullName || user.displayName || user.name || user.email || userDoc.id,
             email: user.email || '',
           };
         }));
@@ -43,8 +51,8 @@ export default function AdminManageChats() {
           const chat = chatDoc.data();
           return {
             id: chatDoc.id,
-            name: chat.userName || chatDoc.id,
-            email: chat.isGuest ? 'Guest visitor' : '',
+            name: chat.userName || chat.fullName || chat.name || chatDoc.id,
+            email: chat.userEmail || chat.email || (chat.isGuest ? 'Guest visitor' : ''),
           };
         }));
       },
@@ -183,6 +191,7 @@ export default function AdminManageChats() {
                 <span className="admin-chat__avatar admin-chat__avatar--large">{selectedUser.name.charAt(0).toUpperCase()}</span>
                 <div>
                   <h3>{selectedUser.name}</h3>
+                  {selectedUser.email && <small className="admin-chat__conversation-email">{selectedUser.email}</small>}
                   <span><i /> Active</span>
                 </div>
               </header>

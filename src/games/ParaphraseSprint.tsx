@@ -196,7 +196,7 @@ export default function ParaphraseSprint() {
                 className="absolute transition-all duration-700 ease-out z-10 flex items-center gap-1"
                 style={{ left: `calc(${playerProgress}% - 40px)`, minWidth: '40px' }}
               >
-                <Car className="text-emerald-400 transform -scale-x-100" size={36} />
+                <Car className="text-emerald-400" size={36} />
                 <span className="text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-1.5 py-0.5 rounded border border-emerald-500/30">Band {score + 5}.0</span>
               </div>
               <div className="absolute right-4 text-slate-800 font-black tracking-widest text-lg">FINISH</div>
@@ -210,7 +210,7 @@ export default function ParaphraseSprint() {
                 className="absolute transition-all duration-300 ease-linear z-10"
                 style={{ left: `calc(${rivalProgress}% - 40px)`, minWidth: '40px' }}
               >
-                <Car className="text-rose-400 transform -scale-x-100" size={36} />
+                <Car className="text-rose-400" size={36} />
               </div>
               <span className="absolute right-4 text-slate-800 font-black tracking-widest text-lg">FINISH</span>
             </div>

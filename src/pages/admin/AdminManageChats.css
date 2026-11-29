@@ -26,6 +26,7 @@
 .admin-chat__conversation { display:flex; min-width:0; flex-direction:column; background:#f8fafc; }
 .admin-chat__conversation-header { display:flex; align-items:center; gap:11px; padding:18px 22px; border-bottom:1px solid #e8edf5; background:#fff; }
 .admin-chat__conversation-header h3 { margin-bottom:3px; }
+.admin-chat__conversation-email { display:block; margin-bottom:3px; color:#64748b; font-size:11px; }
 .admin-chat__conversation-header span { color:#16a34a; font-size:11px; }
 .admin-chat__conversation-header i { display:inline-block; width:6px; height:6px; margin-right:4px; border-radius:50%; background:#22c55e; }
 .admin-chat__messages { flex:1; overflow:auto; padding:24px 28px; }

@@ -201,7 +201,8 @@ const UserNavbar = () => {
       </div>
       <FloatingChat
         userId={user.uid}
-        userName={user.displayName || user.email || 'Student'}
+        userName={user.fullName || user.displayName || user.email || 'Student'}
+        userEmail={user.email || ''}
       />
     </nav>
 

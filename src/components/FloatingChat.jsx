@@ -5,7 +5,7 @@ import { collection, addDoc, doc, query, orderBy, onSnapshot, serverTimestamp, s
 import { IconMessageCircle, IconSend, IconX } from '@tabler/icons-react';
 import './FloatingChat.css';
 
-export default function FloatingChat({ userId, userName, localOnly = false }) {
+export default function FloatingChat({ userId, userName, userEmail = '', localOnly = false }) {
   const [isOpen, setIsOpen] = useState(false);
   const [message, setMessage] = useState('');
   const [messages, setMessages] = useState([]);
@@ -77,6 +77,7 @@ export default function FloatingChat({ userId, userName, localOnly = false }) {
       await setDoc(doc(db, 'chats', userId), {
         userId,
         userName: userName || 'Guest',
+        userEmail: userEmail || '',
         isGuest: false,
         updatedAt: serverTimestamp()
       }, { merge: true });
@@ -85,6 +86,7 @@ export default function FloatingChat({ userId, userName, localOnly = false }) {
         text: textToSend,
         senderRole: 'user',
         senderName: userName || 'Customer',
+        senderEmail: userEmail || '',
         createdAt: serverTimestamp()
       });
     } catch (error) {
