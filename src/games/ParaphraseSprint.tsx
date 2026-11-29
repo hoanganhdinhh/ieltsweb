@@ -270,13 +270,11 @@ export default function ParaphraseSprint() {
                     className={`p-5 rounded-xl border text-left font-medium transition-all flex items-start justify-between gap-3 text-base shadow-md group ${buttonStyle}`}
                   >
                     <span>{option.text}</span>
-                    <span className={`text-[10px] font-black px-1.5 py-0.5 rounded border uppercase tracking-tight shrink-0 ${
-                      feedback
-                        ? 'bg-slate-700 text-slate-300'
-                        : 'bg-slate-900 border-slate-700 text-slate-400 group-hover:text-white'
-                    }`}>
-                      {feedback && option.isCorrect ? 'Best Fit' : `Est. ${option.band}`}
-                    </span>
+                    {feedback && selectedAnswer && (
+                      <span className="text-[10px] font-black px-1.5 py-0.5 rounded border uppercase tracking-tight shrink-0 bg-slate-700 text-slate-300">
+                        {option.isCorrect ? 'Best Fit' : `Est. ${option.band}`}
+                      </span>
+                    )}
                   </button>
                 );
               })}
