@@ -32,7 +32,7 @@ export default function AdminWritingTopics() {
       if (editingId) { await updateDoc(doc(db, 'writingTopics', editingId), { ...form, updatedAt: serverTimestamp() }); setNotice('Updated topic successfully.'); }
       else { await addDoc(collection(db, 'writingTopics'), { ...form, createdAt: serverTimestamp(), updatedAt: serverTimestamp() }); setNotice('Add topic successfully.'); }
       setForm(blankTopic); setEditingId(null); await loadTopics();
-    } catch (saveError) { console.error('not the save writing topic:', saveError); setError('Failed to save writing topic.'); }
+    } catch (saveError) { console.error('Failed to save writing topic:', saveError); setError('Failed to save writing topic.'); }
   };
   const edit = (topic) => { setEditingId(topic.id); setForm({ taskType: topic.taskType || 'Task 2', title: topic.title || '', prompt: topic.prompt || '', category: topic.category || '' }); };
   const remove = async (id) => { if (!window.confirm('Are you sure you want to delete this topic?')) return; try { await deleteDoc(doc(db, 'writingTopics', id)); setTopics((current) => current.filter((topic) => topic.id !== id)); setNotice('Deleted topic.'); } catch (deleteError) { console.error(deleteError); setError('Failed to delete topic.'); } };
