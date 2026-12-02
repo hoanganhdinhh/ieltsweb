@@ -1,5 +1,6 @@
-import { collection, doc, getDocs, setDoc } from 'firebase/firestore';
+import { doc, setDoc } from 'firebase/firestore';
 import { db } from '../../firebase';
+import { canSeedQuestions } from './questionSeed';
 
 export const CollocationTetrisGame = [
   {
@@ -37,8 +38,7 @@ export const CollocationTetrisGame = [
 export const COLLOCATION_DATA = CollocationTetrisGame;
 
 export const seedQuestions = async () => {
-  const snapshot = await getDocs(collection(db, 'CollocationTetrisGame'));
-  if (!snapshot.empty) return;
+  if (!(await canSeedQuestions('CollocationTetrisGame'))) return;
 
   await Promise.all(
     CollocationTetrisGame.map((column) =>

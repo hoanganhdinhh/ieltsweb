@@ -1,5 +1,6 @@
 import { db } from "../../firebase";
-import { collection, doc, getDocs, setDoc } from "firebase/firestore";
+import { doc, setDoc } from "firebase/firestore";
+import { canSeedQuestions } from './questionSeed';
 
 const LinkerChainGame = [
   {
@@ -52,8 +53,7 @@ const LinkerChainGame = [
 
 export const seedQuestions = async () => {
   try {
-    const querySnapshot = await getDocs(collection(db, "LinkerChainGame"));
-    if (!querySnapshot.empty) return; // If questions already exist, do not seed again
+    if (!(await canSeedQuestions('LinkerChainGame'))) return;
     
     await Promise.all(
       LinkerChainGame.map((question) =>

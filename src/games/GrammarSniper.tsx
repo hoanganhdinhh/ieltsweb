@@ -68,7 +68,7 @@ export default function GrammarSniper() {
   const correctShotsCount = Object.values(shotWords).filter(status => status === 'correct').length;
   const levelComplete = correctShotsCount === totalErrorsInSentence && totalErrorsInSentence > 0;
 
-  // Hieu ung dich chuyen doan van (Chay chu)
+  // Hieu ung dich chuyen doan van (Text running)
   useEffect(() => {
     if (gameOver || gameWin || levelComplete) return;
 

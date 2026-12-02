@@ -1,5 +1,6 @@
 import { db } from "../../firebase";
-import { collection, doc, getDocs, setDoc } from "firebase/firestore";
+import { doc, setDoc } from "firebase/firestore";
+import { canSeedQuestions } from './questionSeed';
 
 // list vocabulary IELTS Task 2 (Formal vs Informal)
 export const VOCAB_BANK = [
@@ -27,8 +28,7 @@ export const VOCAB_BANK = [
 
 export const seedQuestions = async () => {
   try {
-    const querySnapshot = await getDocs(collection(db, "VocabGamequestions"));
-    if (!querySnapshot.empty) return;
+    if (!(await canSeedQuestions('VocabGamequestions'))) return;
 
     await Promise.all(
       VOCAB_BANK.map((word) =>

@@ -1,5 +1,6 @@
 import { db } from "../../firebase";
-import { collection, addDoc, getDocs } from "firebase/firestore";
+import { collection, addDoc } from "firebase/firestore";
+import { canSeedQuestions } from './questionSeed';
 
 export const GrammarSniperGame = [
   {
@@ -49,8 +50,7 @@ export const GrammarSniper_DATA = GrammarSniperGame;
 
 export const seedQuestions = async () => {
   try {
-    const querySnapshot = await getDocs(collection(db, "GrammarSniperGame"));
-    if (!querySnapshot.empty) return; // If questions already exist, do not seed again
+    if (!(await canSeedQuestions('GrammarSniperGame'))) return;
     
     for (const q of GrammarSniperGame) {
       await addDoc(collection(db, "GrammarSniperGame"), q);

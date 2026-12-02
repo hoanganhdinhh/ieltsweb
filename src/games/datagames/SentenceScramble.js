@@ -1,5 +1,6 @@
 import { db } from "../../firebase";
-import { collection, addDoc, getDocs } from "firebase/firestore";
+import { collection, addDoc } from "firebase/firestore";
+import { canSeedQuestions } from './questionSeed';
 
 const SentenceScrambleGame = [
   {
@@ -24,8 +25,7 @@ const SentenceScrambleGame = [
 
 export const seedQuestions = async () => {
   try {
-    const querySnapshot = await getDocs(collection(db, "SentenceScrambleGame"));
-    if (!querySnapshot.empty) return; // If questions already exist, do not seed again
+    if (!(await canSeedQuestions('SentenceScrambleGame'))) return;
     
     for (const q of SentenceScrambleGame) {
       await addDoc(collection(db, "SentenceScrambleGame"), q);

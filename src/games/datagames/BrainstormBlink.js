@@ -1,5 +1,6 @@
 import { db } from '../../firebase';
-import { addDoc, collection, getDocs } from 'firebase/firestore';
+import { addDoc, collection } from 'firebase/firestore';
+import { canSeedQuestions } from './questionSeed';
 
 const BRAINSTORM_TOPICS = [
   {
@@ -36,9 +37,7 @@ const BRAINSTORM_TOPICS = [
 
 export const seedQuestions = async () => {
   const questionsRef = collection(db, 'BrainstormBlinkGame');
-  const querySnapshot = await getDocs(questionsRef);
-
-  if (!querySnapshot.empty) return;
+  if (!(await canSeedQuestions('BrainstormBlinkGame'))) return;
 
   for (const topic of BRAINSTORM_TOPICS) {
     await addDoc(questionsRef, topic);

@@ -1,5 +1,6 @@
 import { db } from "../../firebase";
-import { collection, doc, getDocs, setDoc } from "firebase/firestore";
+import { doc, setDoc } from "firebase/firestore";
+import { canSeedQuestions } from './questionSeed';
 // data questions for the Punctuation Maze game
 export const PunctuationMazeGame = [
   {
@@ -42,8 +43,7 @@ export const PunctuationMazeGame = [
 
 export const seedQuestions = async () => {
   try {
-    const querySnapshot = await getDocs(collection(db, "PunctuationMazeGame"));
-    if (!querySnapshot.empty) return; // If questions already exist, do not seed again
+    if (!(await canSeedQuestions('PunctuationMazeGame'))) return;
     
     await Promise.all(
       PunctuationMazeGame.map((question) =>

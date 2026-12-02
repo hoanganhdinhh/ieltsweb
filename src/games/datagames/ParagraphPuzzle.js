@@ -1,5 +1,6 @@
 import { db } from "../../firebase";
-import { collection, doc, getDocs, setDoc } from "firebase/firestore";
+import { doc, setDoc } from "firebase/firestore";
+import { canSeedQuestions } from './questionSeed';
 
 const SAMPLE_PUZZLES = [
   {
@@ -33,8 +34,7 @@ const SAMPLE_PUZZLES = [
 
 export const seedQuestions = async () => {
   try {
-    const querySnapshot = await getDocs(collection(db, "ParagraphPuzzleGame"));
-    if (!querySnapshot.empty) return; // If questions already exist, do not seed again
+    if (!(await canSeedQuestions('ParagraphPuzzleGame'))) return;
     
     await Promise.all(
       SAMPLE_PUZZLES.map((puzzle) =>

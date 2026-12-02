@@ -1,5 +1,6 @@
 import { db } from "../../firebase";
-import { collection, addDoc, getDocs } from "firebase/firestore";
+import { collection, addDoc } from "firebase/firestore";
+import { canSeedQuestions } from './questionSeed';
 
 const PickerGame = [
   {
@@ -354,8 +355,7 @@ const PickerGame = [
 
 export const seedQuestions = async () => {
   try {
-    const querySnapshot = await getDocs(collection(db, "PickerGame"));
-    if (!querySnapshot.empty) return; // If questions already exist, do not seed again
+    if (!(await canSeedQuestions('PickerGame'))) return;
     
     for (const q of PickerGame) {
       await addDoc(collection(db, "PickerGame"), q);

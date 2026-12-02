@@ -2,14 +2,15 @@ import React, { useEffect, useState } from 'react';
 import { db } from '../firebase';
 import { seedQuestions } from './datagames/ParagraphPuzzle';
 import { collection, getDocs } from 'firebase/firestore';
-// Dinh nghia kieu data cho mot question
+
+// Define type for each sentence in the puzzle
 interface SentenceItem {
   id: string;
   text: string;
   role: 'Topic Sentence' | 'Explanation' | 'Example' | 'Result';
 }
 
-// Dinh nghia data mot bai tap (Puzzle)
+// Define type for the entire puzzle
 interface PuzzleData {
   id: number;
   topic: string;

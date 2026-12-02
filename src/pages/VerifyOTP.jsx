@@ -36,7 +36,7 @@ export default function VerifyOTP() {
         }
 
         if (data.otp === otp) {
-          // 1. update status verified trong bang users bar true
+          // OTP is correct, update the user's verified status
           await updateDoc(doc(db, "users", uid), { verified: true });
           
           setLoading(false);

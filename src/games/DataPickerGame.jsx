@@ -188,7 +188,7 @@ const DataPickerGame = () => {
               <div style={{ padding: '12px', borderRadius: '8px', border: '1px solid #cbd5e1', backgroundColor: '#f8fafc' }}>
                 <p style={{ margin: '0 0 10px 0', fontSize: '14px' }}><strong>Explanation:</strong> {currentQ.explanation}</p>
                 <button onClick={handleNext} style={{ width: '100%', padding: '10px', backgroundColor: '#1e293b', color: '#fff', border: 'none', borderRadius: '6px', fontWeight: 'bold', cursor: 'pointer' }}>
-                   Next Question →
+                   Next Question
                 </button>
               </div>
             )}

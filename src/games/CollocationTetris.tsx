@@ -113,7 +113,7 @@ export default function CollocationTetris() {
       setHighScore(prev => Math.max(prev, score + 10));
       setFeedback({ message: `correct! +10d: ${block.adjectiveOrVerb} ${targetColumn.noun.split(' ')[0].toLowerCase()}`, isCorrect: true });
       
-      // Chech game over if the column is full (3 blocks)
+      // Check game over if the column is full (3 blocks)
       if (stackedBlocks[targetColumn.id].length >= 3) {
         setIsGameOver(true);
         setIsPlaying(false);
