@@ -75,7 +75,7 @@ export default function IeltsListening() {
     return (
       <div className="listening-state">
         <IconHeadphones size={27} />
-        <p>{tests.length ? 'Choosing a listening test...' : 'No listening tests available. Please create a test in the admin panel.'}</p>
+        <p>{tests.length ? 'Choosing a listening test...' : 'No listening tests available.'}</p>
       </div>
     );
   }

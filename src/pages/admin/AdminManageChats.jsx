@@ -41,7 +41,7 @@ export default function AdminManageChats() {
           };
         }));
       },
-      (error) => console.error('not the load list khach hang:', error)
+      (error) => console.error('Cannot load list of users:', error)
     );
 
     const unsubscribeChats = onSnapshot(
@@ -56,7 +56,7 @@ export default function AdminManageChats() {
           };
         }));
       },
-      (error) => console.error('not the load guest chats:', error)
+      (error) => console.error('Cannot load chats:', error)
     );
 
     return () => {
@@ -81,7 +81,7 @@ export default function AdminManageChats() {
         })));
         messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
       },
-      (error) => console.error('not the load tin receive:', error)
+      (error) => console.error('Cannot load messages:', error)
     );
 
     return unsubscribe;

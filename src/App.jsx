@@ -131,6 +131,7 @@ export default function App() {
             <Route path="/reading" element={<IeltsReading />} />
             <Route path="/listening" element={<IeltsListening />} />
             <Route path="/upgrade" element={<UpgradePage />} />
+
             {/* MENU games */}
             <Route path="/games" element={<PremiumRoute><GameMenu /></PremiumRoute>} />
             
@@ -196,13 +197,13 @@ export default function App() {
         expires={150} // Number of days until the cookie expires
         onAccept={() => {
           startTracking();
-          console.log("Người dùng đã đồng ý cookie!");
+          console.log("User has accepted cookies.");
         }}
         onDecline={() => {// Nếu trước đó khách đã lỡ đồng ý mà giờ đổi sang từ chối, tải lại trang để ngắt script
           if (window.gtag || window.fbq) {
             window.location.reload();
           }
-          console.log("Người dùng đã từ chối cookie.");
+          console.log("User has declined cookies.");
         }}
       >
         We use cookies to enhance your browsing experience and analyze our traffic. Read our{" "}
