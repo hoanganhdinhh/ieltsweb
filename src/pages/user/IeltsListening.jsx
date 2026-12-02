@@ -64,9 +64,9 @@ export default function IeltsListening() {
         score: `${score.correct}/${score.total}`,
         submittedAt: serverTimestamp(),
       });
-      window.alert(`Nop bai successful! result Listening: ${score.correct}/${score.total}`);
+      window.alert(`Listening test submitted successfully: ${score.correct}/${score.total}`);
     } catch (error) {
-      console.error('error save result Listening:', error);
+      console.error('Error saving listening test result:', error);
     }
   };
 
@@ -75,7 +75,7 @@ export default function IeltsListening() {
     return (
       <div className="listening-state">
         <IconHeadphones size={27} />
-        <p>{tests.length ? 'currently select de Listening...' : 'not yet co de Listening nao. please create de trong trang quan tri.'}</p>
+        <p>{tests.length ? 'Choosing a listening test...' : 'No listening tests available. Please create a test in the admin panel.'}</p>
       </div>
     );
   }
@@ -89,7 +89,7 @@ export default function IeltsListening() {
           <div className="listening-header__icon"><IconHeadphones size={21} /></div>
           <div>
             <span>IELTS ACADEMIC LISTENING</span>
-            <select className="listening-test-select" value={currentTestId} onChange={(event) => setCurrentTestId(event.target.value)} aria-label="select de Listening">
+            <select className="listening-test-select" value={currentTestId} onChange={(event) => setCurrentTestId(event.target.value)} aria-label="Select Listening test">
               {tests.map((test) => <option value={test.id} key={test.id}>{test.title} ({test.id})</option>)}
             </select>
           </div>

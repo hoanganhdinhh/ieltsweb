@@ -31,7 +31,7 @@ const formatDate = (timestamp) => {
 
 export default function AdminTransactions() {
   const [transactions, setTransactions] = useState([]);
-  const [filter, setFilter] = useState('verifying'); //Default filter to show "Pending" transactions
+  const [filter, setFilter] = useState('all'); // 'all', 'pending', 'paid', 'rejected', 'verifying'
   const [searchTerm, setSearchTerm] = useState('');
   const [processingId, setProcessingId] = useState(null);
 

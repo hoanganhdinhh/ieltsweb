@@ -43,7 +43,7 @@ export default function SignUp() {
       });
 
       // Send OTP to user's email via backend API (Node.js/Express)
-      const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+      const apiUrl = import.meta.env.VITE_API_URL || 'http://hoanganh.cloud:5003';
       await axios.post(`${apiUrl}/api/send-otp`, { email, otp: otpCode });
 
       // Navigate to VerifyOTP page with email and uid
