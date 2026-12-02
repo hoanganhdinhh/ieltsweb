@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import axios from 'axios';
 
-const speakingApiUrl = import.meta.env.VITE_SPEAKING_API_URL || 'http://hoanganh.cloud:5004';
+const speakingApiUrl = import.meta.env.VITE_SPEAKING_API_URL || 'https://speaking.hoanganh.cloud';
 const defaultQuestion = 'Describe a memorable event in your life.';
 const criterionLabels = {
   FC: 'Fluency & Coherence',
