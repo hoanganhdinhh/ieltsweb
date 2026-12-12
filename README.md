@@ -1,4 +1,4 @@
-# Ielts Engine
+# IELTS Engine
 
 An interactive web application designed to help learners prepare for the IELTS exam through engaging mini-games.
 
@@ -13,9 +13,10 @@ An interactive web application designed to help learners prepare for the IELTS e
 
 ## Tech Stack
 - **Frontend:** React, Tailwind CSS
-- **Backend:** Node.js, FastAPI
+- **Backend:** Node.js, FastAPI/Flask
 - **Database & Auth:** Firebase Auth
-- **Storage & Media:** Firebase Firestore (for listening audio files)
+- **Storage & Media:** Firebase Firestore (for listening audio files, avatar images)
+- **CI/CD:** Git, Docker, Cloudflare Tunnel
 
 ## Getting Started
 
@@ -38,7 +39,7 @@ npm install
 cp .env.example .env
 
 # 5. Run the development server
-npm run dev
+npm run dev:full
 ```
 
 ### Password reset
@@ -89,3 +90,5 @@ Distributed under the **MIT License**. See `LICENSE` for more information.
 - **Developer:** DINH NGUYEN HOANG ANH
 - **GitHub:** [@hoanganhdinh](https://github.com/hoanganhdinh)
 - **Email:** dinhnguyenhoanganh1704@gmail.com
+
+© 2026 Dinh Nguyen Hoang Anh. All rights reserved.
